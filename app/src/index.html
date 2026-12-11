@@ -243,6 +243,11 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 }
 .buyrow:hover{background:var(--panel3);border-color:rgba(216,180,95,.4)}
 .buyrow.dis{opacity:.32;pointer-events:none}
+.undo-buy{
+  display:block;width:100%;margin-top:6px;padding:8px 10px;border-radius:8px;
+  background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px dashed #b03a2e;color:#b03a2e;
+  font-size:11.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:.13s}
+.undo-buy:hover{background:#fdf8ef;border-color:#8f3126}
 .bn{font-weight:600}
 .bp{text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
 .bl{text-align:right;color:var(--muted);font-size:10px}
@@ -423,6 +428,16 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
   background:linear-gradient(180deg,#fff,#d4c4a8);border:1px solid #a89880;color:#3a2f22;
   box-shadow:0 4px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.15);
   transition:.18s var(--ez-out)}
+/* 竖屏窄屏：主页卡片按手机比例收紧 */
+@media (max-width: 480px){
+  .home-inner{padding:24px 20px 28px;min-width:min(320px,88vw);border-radius:12px}
+  .hm-kicker{font-size:10px;letter-spacing:.34em}
+  .hm-title{font-size:clamp(46px,16vw,60px);letter-spacing:.12em;margin:10px 0 4px}
+  .hm-sub{font-size:11px;letter-spacing:.08em;margin-bottom:22px}
+  .hm-btns{gap:8px}
+  .hm-btn{width:min(230px,78vw);padding:11px 0;font-size:13px;border-radius:10px}
+  .hm-foot{font-size:10px}
+}
 .hm-btn:hover{border-color:var(--gold);color:#3a2f22;background:linear-gradient(180deg,#fff,#e2d8c4);transform:translateY(-2px)}
 .hm-btn.primary{background:linear-gradient(180deg,#f4dd8e,#c9a24a);color:#3a2f22;border-color:#8b6f2a;font-weight:700}
 .hm-btn.primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
@@ -811,6 +826,7 @@ body.tiny-cells .cell.lbl{font-size:8px;color:#3E4959}
       <span>债务 <b id="stDebt">¥0</b></span>
     </div>
     <div class="top-actions">
+      <button class="btn" id="btnHome">主页</button>
       <button class="btn" id="btnBank">银行</button>
       <button class="btn" id="btnRules">规则</button>
       <button class="btn" id="btnAbout">关于</button>
@@ -1528,6 +1544,7 @@ function startYear(){
 
   RUN.dp = 0; RUN.playerTurns = 0; RUN.hostileUsed = 0;
   RUN.aiSqueezeCount = 0;
+  RUN.turnBuys = [];
   RUN.deposits = []; RUN.bonds = [];
   RUN.target = targetFor(RUN.year);
   if (RUN.year >= 5) unlock('year5');
@@ -2313,7 +2330,23 @@ function buyShare(cid){
   if (ch.issued >= RULES.shareCap) return toast('该连锁股票已售罄');
   if (p.cash < price) return toast('现金不足');
   p.cash -= price; ch.issued++; p.stocks[cid] = (p.stocks[cid] || 0) + 1; S.buys++;
+  RUN.turnBuys.push({ id: cid, price });
   addLog(`你购入 1 股 <b>${brandOf(cid).zh}</b>（${money(price)}）`);
+  renderAll();
+}
+
+/* 撤回本回合最近一笔购股：按成交价原路退回，股票回池 */
+function undoLastBuy(){
+  if (S.busy || S.over || S.turn !== 0 || S.phase !== 'buy') return;
+  if (!RUN.turnBuys || !RUN.turnBuys.length) return;
+  const last = RUN.turnBuys[RUN.turnBuys.length - 1];
+  const p = S.players[0], ch = S.chains[last.id];
+  p.cash += last.price;
+  p.stocks[last.id] = Math.max(0, (p.stocks[last.id] || 0) - 1);
+  ch.issued = Math.max(0, ch.issued - 1);
+  S.buys = Math.max(0, S.buys - 1);
+  RUN.turnBuys.pop();
+  addLog(`撤回购股：<b>${brandOf(last.id).zh}</b> 1 股，退回 ${money(last.price)}`);
   renderAll();
 }
 async function finishTurn(){
@@ -3044,6 +3077,13 @@ function renderBuy(){
     list.appendChild(btn);
   });
   z.appendChild(list);
+  if (RUN.turnBuys && RUN.turnBuys.length) {
+    const u = document.createElement('button');
+    u.className = 'undo-buy';
+    u.textContent = `↩ 撤回上一笔（退回 ${money(RUN.turnBuys[RUN.turnBuys.length - 1].price)}）`;
+    u.onclick = undoLastBuy;
+    z.appendChild(u);
+  }
 }
 
 /* ---------- 日志 / 浮层 ---------- */
@@ -3424,7 +3464,8 @@ function showModeSelect(){
   m.style.maxWidth = '760px';
   m.innerHTML = `<div class="m-title">选择开局</div>
     <div class="m-sub">除「经典并购」外，让所有对手破产即可通关；卡面上的「成就线」是通关后的额外财富挑战。</div>
-    <div class="mode-grid" id="modeGrid"></div>`;
+    <div class="mode-grid" id="modeGrid"></div>
+    <div class="m-close"><button class="btn" id="mdBack">返回</button></div>`;
   const grid = m.querySelector('#modeGrid');
   MODES.forEach(md => {
     const card = document.createElement('button');
@@ -3447,6 +3488,8 @@ function showModeSelect(){
     grid.appendChild(card);
   });
   ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#mdBack').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
 }
 
 /* ---------- 银行 ---------- */
@@ -3787,6 +3830,12 @@ function showSettle(){
 /* ---------- 事件绑定 ---------- */
 $('#btnRules').onclick = showRules;
 $('#btnAbout').onclick = showAbout;
+$('#btnHome').onclick = () => {
+  if (confirm('回到主页？当前对局会保留（点「重开」才会清空进度）。')) {
+    document.querySelectorAll('.overlay').forEach(o => o.remove());
+    showHome();
+  }
+};
 $('#btnBank').onclick = showBank;
 $('#btnNew').onclick = () => { if (confirm('重开一局？当前进度将清空。')) { document.querySelectorAll('.overlay').forEach(o => o.remove()); showModeSelect(); } };
 document.addEventListener('keydown', e => {
