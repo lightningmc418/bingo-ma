@@ -17,20 +17,17 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: dtolnay/rust-toolchain@stable
+      - name: 安装前端依赖
+        working-directory: app
+        run: npm install
       - name: 生成应用图标
         run: |
           pip install pillow
           python tools/make_icon.py
-          set ICON_FONT=C:/Windows/Fonts/msyhbd.ttc
-          python tools/make_icon.py
-        shell: cmd
         working-directory: .
       - name: 派生全套图标
         working-directory: app
         run: npx tauri icon ../tools/icon-src.png
-      - name: 安装前端依赖
-        working-directory: app
-        run: npm install
       - name: 构建 Windows 安装包
         uses: tauri-apps/tauri-action@v0
         env:
@@ -55,7 +52,9 @@ jobs:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
       - uses: actions/setup-java@v4
         with: { distribution: 'temurin', java-version: '17' }
-      - uses: android-actions/setup-android@v3
+      - name: 安装前端依赖
+        working-directory: app
+        run: npm install
       - name: 生成应用图标
         run: |
           pip install pillow
@@ -64,9 +63,6 @@ jobs:
       - name: 派生安卓图标
         working-directory: app
         run: npx tauri icon ../tools/icon-src.png --project-type android
-      - name: 安装前端依赖
-        working-directory: app
-        run: npm install
       - name: 初始化安卓工程
         working-directory: app
         run: npx tauri android init --ci
