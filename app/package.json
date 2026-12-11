@@ -1,14 +1,13 @@
 {
-  "name": "app",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "bingo-ma",
+  "version": "0.50.0",
+  "description": "宾果 / M&A —— Acquire Roguelike 桌游",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "tauri": "tauri",
+    "build": "tauri build",
+    "android": "tauri android"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.0"
   }
