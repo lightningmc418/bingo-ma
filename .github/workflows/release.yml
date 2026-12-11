@@ -50,6 +50,8 @@ jobs:
       - name: 初始化安卓工程
         working-directory: app
         run: npx tauri android init --ci
+      - name: 沉浸式补丁（透明状态栏/导航条 + 安全区）
+        run: python tools/patch_android.py
       - name: 构建 Android APK
         working-directory: app
         run: npx tauri android build --apk

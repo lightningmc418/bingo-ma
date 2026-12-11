@@ -38,7 +38,8 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
   transition:left .3s cubic-bezier(.3,.7,.3,1),top .32s cubic-bezier(.45,0,.3,1),transform .32s var(--ez)}
 .fly-tile.fly{transform:translate(-50%,-50%) scale(1.08) rotate(3deg)}
 
-.app{height:var(--vh,100vh);display:flex;flex-direction:column}
+.app{height:var(--vh,100vh);display:flex;flex-direction:column;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 
 /* ===== 顶栏 ===== */
@@ -401,7 +402,8 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 /* 主页 */
 .home{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(1300px 760px at 50% -12%, #f7f1e6 0%, #e8dfd1 58%, #ddd2bd 100%);
-  overflow:hidden;transition:opacity .45s}
+  overflow:hidden;transition:opacity .45s;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .home.hide{opacity:0;pointer-events:none}
 .home canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
 #rain.bg-rain{position:fixed;inset:0;z-index:0;width:100%;height:100%;opacity:.62;pointer-events:none}
