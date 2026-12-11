@@ -811,6 +811,7 @@ body.tiny-cells .cell.lbl{font-size:8px;color:#3E4959}
     <div class="top-actions">
       <button class="btn" id="btnBank">银行</button>
       <button class="btn" id="btnRules">规则</button>
+      <button class="btn" id="btnAbout">关于</button>
       <button class="btn" id="btnNew">重开</button>
     </div>
   </header>
@@ -857,6 +858,7 @@ body.tiny-cells .cell.lbl{font-size:8px;color:#3E4959}
       <button class="hm-btn primary" id="hmStart">开始游戏</button>
       <button class="hm-btn" id="hmAch">成 就</button>
       <button class="hm-btn" id="hmRules">规 则</button>
+      <button class="hm-btn" id="hmAbout">关 于</button>
     </div>
     <div class="hm-foot" id="hmFoot"></div>
   </div>
@@ -3183,6 +3185,30 @@ function showRules(){
   ov.onclick = e => { if (e.target === ov) ov.remove(); };
 }
 
+/* ---------- 关于：项目仓库与发行信息 ---------- */
+const REPO_URL = 'https://github.com/lightningmc418/bingo-ma';
+const ABOUT_VERSION = 'v0.50';
+function showAbout(){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `
+  <div class="m-title">关于 · 宾果 / M&A</div>
+  <div class="m-sub">基于经典桌游 Acquire 的 Roguelike 商业大亨 · ${ABOUT_VERSION}</div>
+  <div class="rules-txt">
+    <ul>
+      <li>项目仓库：<a href="${REPO_URL}" target="_blank" rel="noopener" style="color:var(--gold)">${REPO_URL}</a></li>
+      <li>网页版：<a href="https://lightningmc418.github.io/bingo-ma/" target="_blank" rel="noopener" style="color:var(--gold)">lightningmc418.github.io/bingo-ma</a></li>
+      <li>安装包：仓库 <b>Releases</b> 页下载 Windows exe 与 Android apk</li>
+      <li>源码结构：单文件 HTML 游戏本体 + Tauri 2 双端工程 + CI 自动构建</li>
+    </ul>
+    <p style="font-size:11.5px;color:var(--muted)">规则原型来自 Acquire Standard © 其权利人；本作 仅作学习与娱乐用途。</p>
+  </div>
+  <div class="m-close"><button class="btn primary" id="abOk">明白了</button></div>`;
+  ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#abOk').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+}
+
 /* ---------- 主页刻字代码雨：深棕字符 + 白色下沿高光，像刻在纸上 ---------- */
 let homeRainRaf = 0, homeRainOn = false;
 function startHomeRain(){
@@ -3758,6 +3784,7 @@ function showSettle(){
 
 /* ---------- 事件绑定 ---------- */
 $('#btnRules').onclick = showRules;
+$('#btnAbout').onclick = showAbout;
 $('#btnBank').onclick = showBank;
 $('#btnNew').onclick = () => { if (confirm('重开一局？当前进度将清空。')) { document.querySelectorAll('.overlay').forEach(o => o.remove()); showModeSelect(); } };
 document.addEventListener('keydown', e => {
@@ -3773,6 +3800,8 @@ document.addEventListener('keydown', e => {
   if (s1) s1.onclick = () => { hideHome(); showModeSelect(); };
   if (s2) s2.onclick = () => showAchievements();
   if (s3) s3.onclick = () => showRules();
+  const s4 = document.getElementById('hmAbout');
+  if (s4) s4.onclick = () => showAbout();
 })();
 
 /* AI 回合中点击/触摸屏幕 → 加速剩余动画 */
