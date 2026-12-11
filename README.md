@@ -30,3 +30,19 @@ npx tauri android build --apk
 
 - 推送到 `main` 且 `index.html` 变更 → 自动部署 Pages
 - 打 `v*` 标签（或手动 workflow_dispatch）→ CI 自动构建 exe + apk 并发布到 Releases
+
+## APK 发版签名（重要）
+
+CI 出的 apk 是**未签名**的（无法直接安装）。发版流程：
+
+```bash
+# 1. 打 tag 触发 CI → Releases 出现 app-universal-release-unsigned.apk
+# 2. 用正式密钥签名（keystore 在本地，不入库）
+python tools/sign_release.py --latest     # 自动下载最新未签名包并签名
+# 或指定文件
+python tools/sign_release.py <apk路径>
+```
+
+- `keystore/bingo-ma-release.keystore` + `keystore/credentials.txt` 是发布密钥，**务必本地备份**
+- 所有版本更新必须用同一把密钥签名，否则老用户无法覆盖安装
+- 密钥**绝不**提交到仓库或发给任何人

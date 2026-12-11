@@ -2,3 +2,7 @@
 bingo-ma-repo/
 _smoke.js
 preview/
+keystore/
+uber-apk-signer.jar
+*.keystore
+credentials.txt
