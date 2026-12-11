@@ -53,16 +53,9 @@ jobs:
       - name: 构建 Android APK
         working-directory: app
         run: npx tauri android build --apk
-      - name: Debug 签名（未签名 APK 无法安装）
-        run: |
-          curl -sL -o /tmp/uber.jar https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar
-          find app/src-tauri/gen/android -name "*.apk" | while read f; do
-            echo "signing: $f"
-            java -jar /tmp/uber.jar --apks "$f" --overwrite
-          done
-      - name: 上传 APK 到 Release
+      - name: 上传未签名 APK 到 Release（用 tools/sign_release.py 本地正式签名后分发）
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           files: |
-            **/*debugSigned.apk
+            **/*.apk
