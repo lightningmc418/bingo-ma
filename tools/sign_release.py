@@ -27,9 +27,12 @@ def sign(apk):
     tail = [l for l in (r.stdout + r.stderr).splitlines() if 'file:' in l or 'verified' in l or 'error' in l.lower()]
     print('\n'.join(tail[-6:]))
     for l in (r.stdout + r.stderr).splitlines():
-        if l.startswith('\tfile:'):
-            print('\n可分发 APK：', l.strip().split('\tfile: ')[1])
-            return
+        if 'aligned-signed' in l and '.apk' in l:
+            import re
+            m = re.search(r'([A-Za-z]:\\[^\s"]+\.apk|/[^\s"]+\.apk)', l)
+            if m:
+                print('\n可分发 APK：', m.group(1))
+                return
 
 def latest_unsigned():
     proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
