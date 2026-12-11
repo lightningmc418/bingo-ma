@@ -1,0 +1,6 @@
+{
+  "id": "mod-sprint", "name": "极速财年", "author": "官方", "version": "1.0",
+  "desc": "每财年只有 8 个回合，目标线下调 20%。节奏拉满，落子即决策。",
+  "players": 4,
+  "rules": { "turnsPerYear": 8, "targetMul": 0.8 }
+}

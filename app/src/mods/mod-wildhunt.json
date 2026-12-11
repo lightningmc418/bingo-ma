@@ -1,0 +1,6 @@
+{
+  "id": "mod-wildhunt", "name": "荒野绞杀", "author": "官方", "version": "1.0",
+  "desc": "AI 现金 +60%、强度拉满，DP 目标 +10%。为老手准备的无情棋局。",
+  "players": 1,
+  "rules": { "aiCashMul": 1.6, "aiSkill": 5, "targetMul": 1.1 }
+}

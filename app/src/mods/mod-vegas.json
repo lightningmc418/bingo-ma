@@ -1,0 +1,6 @@
+{
+  "id": "mod-vegas", "name": "豪赌之夜", "author": "官方", "version": "1.0",
+  "desc": "起始现金翻倍、债务减半，AI 的钱包也鼓了 40%。更快的连锁扩张，更凶的抢股大战。",
+  "players": 4,
+  "rules": { "cashMul": 2, "debtMul": 0.5, "aiCashMul": 1.4 }
+}

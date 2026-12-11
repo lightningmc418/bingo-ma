@@ -54,14 +54,15 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .topbar .stats b{color:#f5efe6;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .topbar .logo b{color:#f5efe6;text-shadow:0 1px 0 rgba(0,0,0,.3)}
 .topbar .logo span{color:rgba(245,239,230,.66)}
-.topbar #logoMode{border-color:rgba(245,239,230,.4);color:#f5efe6}
+#logoMode{padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.1em}
 .topbar #btnBank{color:#f5efe6}
-.logo{display:flex;align-items:baseline;gap:9px;font-family:Georgia,"Times New Roman",serif;flex:none;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:9px;font-family:Georgia,"Times New Roman",serif;flex:none;white-space:nowrap}
 .logo b,.hm-title,.m-title,.sec-title,.rules-txt h4,.turnbanner,.mc-name{letterpress:0}
 
 .logo b{font-size:19px;letter-spacing:.16em;color:#f5efe6;font-weight:600;text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .logo span{font-size:10.5px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
-.logo i{font-style:normal;font-size:10px;padding:2px 7px;border:1px solid var(--gold-d);color:var(--gold);border-radius:20px;letter-spacing:.1em}
+.logo i{font-style:normal;font-size:11px;padding:3px 10px;border:1px solid rgba(255,255,255,.35);color:#f8f4ec;border-radius:20px;letter-spacing:.1em;background:var(--mc-bg,rgba(0,0,0,.28))}
+#logoMode{color:#f8f4ec !important;background:var(--mc-bg,rgba(0,0,0,.28));text-shadow:0 1px 1px rgba(0,0,0,.45);border-color:rgba(255,255,255,.35) !important}
 .stats{display:flex;gap:20px;font-size:12.5px;color:var(--muted);margin-left:6px;flex:none;white-space:nowrap}
 .stats b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
 .top-actions{margin-left:auto;display:flex;gap:8px;flex:none}
@@ -180,6 +181,15 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
   background:linear-gradient(180deg,#e2d8c4,#d9cdb6);
   box-shadow:inset 0 2px 6px rgba(0,0,0,.15);
 }
+/* 横屏：皮革桌面质感（竖屏用上方简约底色） */
+body:not(.l-portrait) .board-area{padding:8px;
+  background:
+    radial-gradient(120% 85% at 50% 0%, rgba(255,255,255,.13), transparent 55%),
+    radial-gradient(150% 110% at 50% 118%, rgba(0,0,0,.20), transparent 62%),
+    repeating-linear-gradient(47deg, rgba(0,0,0,.02) 0 3px, transparent 3px 7px),
+    linear-gradient(180deg,#c8b998,#ab9878);
+  box-shadow:inset 0 3px 9px rgba(0,0,0,.28),inset 0 -2px 6px rgba(0,0,0,.16);
+}
 ::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:linear-gradient(180deg,#e2d8c4,#d9cdb6);
   box-shadow:inset 0 2px 4px rgba(0,0,0,.15),inset 0 -1px 0 rgba(255,255,255,.5)}
@@ -189,20 +199,66 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#f5f5f5 0%,#cfcfcf 55%,#b5b5b5 100%)}
 ::-webkit-scrollbar-corner{background:#e2d8c4}
 .board{display:grid;gap:3px;margin:auto}
+/* 横屏：木框棋盘 */
+body:not(.l-portrait) .board{padding:8px;border-radius:12px;
+  border:2px solid #57422a;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 13px, rgba(255,255,255,.05) 13px 15px, transparent 15px 27px),
+    linear-gradient(180deg,#94805e,#715d42);
+  box-shadow:0 8px 22px rgba(0,0,0,.34),0 2px 5px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 7px rgba(0,0,0,.32);
+}
 .cell{
   width:var(--cell);height:var(--cell);border-radius:5px;position:relative;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
 }
 .cell.empty{background:linear-gradient(180deg,#e4dac6,#d9cdb6);border:1px solid rgba(97,78,54,.22);
   box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
-.cell.empty.can{background:linear-gradient(180deg,#f2e9d8,#e6dbc5);border-color:#a8822f;cursor:pointer;
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.08),0 0 0 1px rgba(168,130,47,.25)}
+/* 横屏：空格 = 刻进桌面的凹槽（上暗下亮，等待放砖） */
+body:not(.l-portrait) .cell.empty{background:linear-gradient(180deg,#8f7c5e,#a8946f);
+  border:1px solid rgba(58,44,26,.5);
+  box-shadow:inset 0 4px 7px rgba(0,0,0,.42),inset 0 -1px 0 rgba(255,255,255,.16)}
+body:not(.l-portrait) .coord{color:rgba(238,228,206,.55);text-shadow:0 1px 1px rgba(0,0,0,.45)}
+/* 可落子格子：金色脉冲呼吸，横竖屏通用、必须醒目 */
+/* 可落子格子：凹槽内壁金边呼吸（不整格闪，视觉干净） */
+.cell.empty.can{cursor:pointer;animation:canInset 1.4s ease-in-out infinite}
+/* 横屏：深色凹槽底 */
+body:not(.l-portrait) .cell.empty.can{background:linear-gradient(180deg,#8f7c5e,#a8946f)!important;
+  border-color:rgba(58,44,26,.5)!important}
+/* 竖屏：浅色纸面底 */
+body.l-portrait .cell.empty.can{background:linear-gradient(180deg,#f6ecd0,#ecd9a8)!important;
+  border-color:#c9992a!important}
+@keyframes canInset{
+  0%,100%{box-shadow:inset 0 0 0 2px rgba(216,180,95,.4),inset 0 4px 8px rgba(0,0,0,.32)}
+  50%{box-shadow:inset 0 0 0 3px rgba(244,214,124,.95),inset 0 4px 8px rgba(0,0,0,.32),0 0 12px rgba(216,180,95,.3)}
+}
 .cell.lbl{background:none;border:none;font-size:max(7px,calc(var(--cell)*.3));color:#8b7355;font-weight:600;font-variant-numeric:tabular-nums}
+/* 横屏：行列表刻在木框上（刻字 = 深字 + 下缘亮边） */
+body:not(.l-portrait) .cell.lbl{color:#3f301e;font-weight:800;
+  text-shadow:0 1px 0 rgba(255,255,255,.22),0 -1px 1px rgba(0,0,0,.45)}
+/* 格位编号刻进纸砖（横竖屏通用，浅刻） */
+.coord{color:rgba(88,70,46,.6);font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .coord{font-size:max(6px,calc(var(--cell)*.24));color:rgba(97,78,54,.5);font-weight:600;letter-spacing:.02em}
 .tile{position:absolute;inset:0;border-radius:5px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6)}
-.cell.filled .tile{opacity:1;transform:scale(1);inset:-2px;border-radius:7px;
-  box-shadow:0 3px 5px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.16);
+.cell.filled .tile{opacity:1;transform:scale(1) translate(-2px,-3px);inset:-4px;border-radius:8px;
+  /* 叠上去的实物感：加厚实体侧边 + 远落影 */
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.45),
+    inset 0 -3px 4px rgba(0,0,0,.22),
+    inset 2px 0 0 rgba(255,255,255,.16),
+    4px 5px 0 -1px rgba(58,44,26,.55),
+    7px 9px 0 -2px rgba(44,33,18,.5),
+    10px 15px 18px rgba(0,0,0,.42);
   transition:.24s var(--ez-out)}
+/* 成链砖：比单砖更厚更高（集团楼群感） */
+body:not(.l-portrait) .cell.filled .tile.chain{inset:-6px;border-radius:9px;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.5),
+    inset 0 -4px 5px rgba(0,0,0,.26),
+    inset 3px 0 0 rgba(255,255,255,.18),
+    5px 7px 0 -1px rgba(58,44,26,.6),
+    9px 13px 0 -2px rgba(44,33,18,.55),
+    14px 20px 24px rgba(0,0,0,.48)}
 .tile.orphan{background:linear-gradient(180deg,#DED8C6,#B9B19D);border:1px solid #8F887A;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .tile.chain{box-shadow:inset 0 0 0 1px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22)}
 .tile.chain:after{content:'';position:absolute;inset:0;border-radius:5px;pointer-events:none;
@@ -230,6 +286,10 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 /* ===== 操作 ===== */
 #actions{padding:0 14px 12px;display:flex;flex-direction:column;gap:9px}
 #actions .btn{width:100%;text-align:center}
+.actions-row{display:flex;flex-direction:column;gap:9px}
+.actions-row .btn{min-width:0}
+body.l-portrait .actions-row{flex-direction:row}
+body.l-portrait .actions-row .btn{flex:1;padding:8px 6px}
 .hint{font-size:10.5px;color:var(--muted);text-align:center}
 .wait{font-size:12px;color:var(--muted);text-align:center;padding:8px 0}
 
@@ -353,12 +413,12 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .relic-card.r-legend .rc-ic{background:rgba(216,180,95,.18);border-color:rgba(216,180,95,.6)}
 .relic.legend{border-color:var(--gold);box-shadow:0 0 9px rgba(216,180,95,.4)}
 .dpwrap{flex:1 1 160px;min-width:110px;max-width:400px;display:flex;align-items:center;gap:9px;margin:0 4px}
-.dpbar{flex:1;height:9px;border-radius:6px;background:rgba(58,47,34,.35);overflow:hidden;position:relative;border:1px solid #6e5a40;
-  box-shadow:inset 0 2px 4px rgba(0,0,0,.25),inset 0 -1px 0 rgba(255,255,255,.2)}
-.dpbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#3E8E43,#5CB85C);transition:width .45s var(--ez)}
-.dpbar.full i{background:linear-gradient(90deg,#a8822f,#d4b06a)}
-.dptext{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.dptext b{color:var(--gold);font-size:12.5px}
+.dpbar{flex:1;height:13px;border-radius:7px;background:#2A2115;overflow:hidden;position:relative;border:1.5px solid #8a7355;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.18)}
+.dpbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#4CAF50,#7ED07E);box-shadow:0 0 8px rgba(126,208,126,.55);transition:width .45s var(--ez)}
+.dpbar.full i{background:linear-gradient(90deg,#d4b06a,#f2d488);box-shadow:0 0 10px rgba(242,212,136,.65)}
+.dptext{font-size:12.5px;color:#f5efe6;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.4);font-weight:600}
+.dptext b{color:#f2d488;font-size:14.5px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 
 .relics{display:flex;gap:5px;flex:none}
 .relic{
@@ -370,7 +430,17 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .relic:hover{transform:translateY(-2px);border-color:var(--gold)}
 .relic.t-倍率{border-color:rgba(222,80,64,.55);color:#F2857A;background:linear-gradient(180deg,#33201E,#241615)}
 .relic.t-规则{border-color:rgba(61,124,208,.55);color:#84B4EE;background:linear-gradient(180deg,#1C2434,#151C28)}
-.relic.empty{border-style:dashed;border-color:rgba(255,255,255,.12);color:#4A5566;background:none}
+.relic.empty{border-style:dashed;border-color:rgba(255,255,255,.38);color:#e6dcc8;background:rgba(0,0,0,.22);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+
+/* 玩家卡内一次性技能条（竖屏显示） */
+.skillstrip{display:none;gap:6px;margin:3px 0 1px}
+.pcskill{flex:1;font-size:10.5px;font-weight:700;padding:5px 4px;border-radius:7px;cursor:pointer;letter-spacing:.05em;
+  background:linear-gradient(180deg,#f4dd8e,#c9a24a);border:1px solid #8b6f2a;color:#3a2f22;
+  box-shadow:0 2px 4px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.6);transition:.13s}
+.pcskill:active{transform:translateY(1px)}
+body.l-portrait .skillstrip{display:flex}
+body.l-portrait #actions .btn.sk{display:none}
 
 /* 卡牌（遗物商店与结算共用） */
 .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
@@ -762,9 +832,9 @@ body.short2 .logo{display:none}
 /* 竖屏：棋盘在上，面板在下 */
 body.l-portrait .main{flex-direction:column;gap:6px}
 body.l-portrait .board-area{order:1;flex:1 1 auto;min-height:120px}
-body.l-portrait .panel.left{order:2;flex:0 0 auto;width:auto;height:auto;max-height:108px}
+body.l-portrait .panel.left{order:2;flex:0 0 auto;width:auto;height:auto}
 body.l-portrait .panel.right{order:3;flex:0 0 auto;width:auto;height:auto;max-height:44vh;overflow-y:auto}
-body.l-portrait.p-short .panel.left{max-height:96px}
+body.l-portrait.p-short .panel.left{max-height:none}
 body.l-portrait.p-short .panel.right{max-height:40vh}
 body.l-portrait #players{flex-direction:column;flex-wrap:nowrap;overflow-y:auto;gap:4px;padding:6px 8px}
 body.l-portrait .panel.left > .sec:not(:first-child){display:none}
@@ -786,20 +856,30 @@ body.l-portrait .chip{font-size:9px;padding:0 4px 0 7px;min-width:15px}
 .lbl-short{display:none}
 body.l-portrait .lbl-long{display:none}
 body.l-portrait .lbl-short{display:inline}
-body.l-portrait .panel.left{max-height:132px}
+body.l-portrait .panel.left{max-height:none}
 body.l-portrait #chains{display:none}
 body.l-portrait #hand{gap:4px}
-body.l-portrait .htile{width:42px;height:42px;font-size:11.5px}
+body.l-portrait .htile{width:39px;height:39px;font-size:11px}
 body.l-portrait #actions{gap:6px;padding:0 10px 8px}
 body.l-portrait #actions .hint{display:none}
 body.l-portrait .btn{padding:8px 10px}
 body.l-portrait #hand{padding:0 10px 8px}
-body.l-portrait .buylist{max-height:88px}
+body.l-portrait .buylist{max-height:74px}
 body.l-portrait #log,body.l-portrait #logsec{display:none}
-body.l-portrait .topbar{gap:8px;padding:6px 10px;height:auto;min-height:46px;flex-wrap:wrap;row-gap:5px}
-body.l-portrait .logo b{font-size:15px;letter-spacing:.1em}
-body.l-portrait .logo span{display:none}
-body.l-portrait .dpwrap{flex:1 1 100%;max-width:none;margin:0}
+body.l-portrait .topbar{gap:0;padding:5px 10px;height:auto;min-height:46px;display:grid;
+  grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;gap:5px 8px;align-items:center}
+body.l-portrait .logo{grid-column:1;grid-row:1}
+body.l-portrait .top-actions{grid-column:2;grid-row:1;gap:5px;justify-content:flex-end;flex:none}
+body.l-portrait .top-actions .btn{padding:7px 9px;font-size:12px}
+body.l-portrait .dpwrap{grid-column:1/-1;grid-row:2;max-width:none;margin:0}
+body.l-portrait .stats{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+/* 财年行：每项一个凹陷胶囊（横竖屏通用） */
+.stats span{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 10px;
+  background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.13);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.4),inset 0 -1px 0 rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.09);
+  color:#e8dfd1;font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.stats span b{color:#f2d488;font-size:12.5px;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+body.l-portrait .stats span{padding:4px 11px}
 body.l-portrait .relics{display:none}
 body.l-portrait .stats{gap:10px;font-size:10.5px;margin-left:0}
 body.l-portrait .top-actions{margin-left:auto}
@@ -808,12 +888,117 @@ body.l-portrait .btn{padding:5px 9px;font-size:11px}
 /* 格极小：隐藏格内坐标，避免糊成一团 */
 body.tiny-cells .cell.empty .coord{display:none}
 body.tiny-cells .cell.lbl{font-size:8px;color:#3E4959}
+/* ===== 创意工坊（全屏拟物大厅，SC2 游戏大厅网格排版） ===== */
+.ws-full{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;color:#3a2f22;
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(255,255,255,.12), transparent 55%),
+    radial-gradient(140% 100% at 50% 115%, rgba(0,0,0,.24), transparent 62%),
+    repeating-linear-gradient(47deg, rgba(0,0,0,.018) 0 3px, transparent 3px 7px),
+    linear-gradient(180deg,#c8b998,#a3916f);
+  box-shadow:inset 0 3px 10px rgba(0,0,0,.28)}
+.ws-top{display:flex;align-items:center;gap:14px;padding:14px 28px 12px;
+  background:linear-gradient(180deg,#8b7355,#715d42);
+  border-bottom:2px solid #57422a;
+  box-shadow:0 3px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.28)}
+.ws-logo{font-family:Georgia,serif;font-size:21px;letter-spacing:.2em;color:#3f301e;font-weight:700;
+  text-shadow:0 1px 0 rgba(255,255,255,.22),0 -1px 1px rgba(0,0,0,.35)}   /* 刻字：深字 + 下缘亮边 */
+.ws-seat-sum{font-size:11px;color:rgba(245,239,230,.85);letter-spacing:.06em;margin-left:4px}
+.seat-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.seat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;
+  background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #c9b896;border-radius:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.seat-row.off{opacity:.45}
+.seat-n{font-size:12px;font-weight:700;color:#5c4a33;letter-spacing:.08em}
+.seat-opts{display:flex;gap:5px}
+.ws-top-sub{flex:1;font-size:11px;color:rgba(245,239,230,.6);letter-spacing:.06em}
+.ws-folder-state{font-size:10.5px;color:#f5efe6;border:1px solid rgba(255,255,255,.3);
+  border-radius:14px;padding:3px 11px;background:rgba(0,0,0,.24);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.ws-body{flex:1;display:flex;gap:16px;padding:16px 28px;min-height:0}
+.ws-main{flex:1.6;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+.ws-tabs{display:flex;gap:8px}
+.ws-tab{flex:0 0 auto;padding:7px 18px;border-radius:18px;cursor:pointer;font-size:12px;letter-spacing:.16em;font-weight:600;
+  background:linear-gradient(180deg,#f7f2e9,#e2d6c0);border:1px solid #a89880;color:#5c4a33;
+  box-shadow:0 2px 4px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.7);transition:.14s}
+.ws-tab.on{background:linear-gradient(180deg,#f4dd8e,#c9a24a);color:#3a2f22;font-weight:700;border-color:#8b6f2a}
+.ws-grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));
+  gap:14px;align-content:start;padding:4px}
+.ws-card{display:block;text-align:left;padding:0;border-radius:12px;cursor:pointer;overflow:hidden;position:relative;
+  background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #b8a884;
+  box-shadow:0 3px 7px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.75);transition:.15s}
+.ws-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 7px 14px rgba(0,0,0,.28)}
+.ws-card.sel{border:2px solid #c9a24a;box-shadow:0 0 0 1px rgba(201,162,74,.5),0 0 16px rgba(216,180,95,.45),0 4px 10px rgba(0,0,0,.25)}
+.ws-cover{height:84px;position:relative;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25)}
+.ws-cover::after{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(112deg, rgba(255,255,255,.06) 0 3px, transparent 3px 9px)}
+.ws-cover span{font-family:Georgia,serif;font-size:26px;font-weight:700;color:#fff;letter-spacing:.1em;
+  text-shadow:0 2px 5px rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.3)}
+.ws-cover .ws-tag{position:absolute;top:6px;right:6px}
+.ws-card-name{padding:8px 11px 2px;font-weight:700;font-size:13.5px;color:#3a2f22}
+.ws-card-sub{padding:1px 11px 9px;font-size:10px;color:#8b7355;letter-spacing:.03em}
+.ws-import-row{display:flex;gap:8px}
+.ws-import-row .btn{flex:1}
+.ws-import-box{background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #b8a884;border-radius:10px;
+  padding:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.ws-side{flex:1;min-width:310px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.ws-detail{flex:1;overflow-y:auto;background:linear-gradient(180deg,#f7f2e9,#e8dfd1);
+  border:1px solid #b8a884;border-radius:14px;padding:20px 22px;
+  box-shadow:0 5px 12px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.75)}
+.ws-head{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+.ws-hero{width:60px;height:60px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;letter-spacing:.08em;
+  text-shadow:0 2px 4px rgba(0,0,0,.4);position:relative;overflow:hidden;flex:none;
+  box-shadow:0 3px 7px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+.ws-hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(112deg, rgba(255,255,255,.07) 0 3px, transparent 3px 9px)}
+.ws-hero span{position:relative;z-index:1}
+.ws-name{font-size:21px;font-weight:700;letter-spacing:.05em;color:#3a2f22}
+.ws-author{font-size:11px;color:#8b7355;margin-top:4px;letter-spacing:.05em}
+.ws-desc{font-size:12.5px;line-height:1.8;color:#5c4a33;margin-bottom:14px}
+.ws-rules{border-top:1px dashed #b8a884;padding-top:12px}
+.ws-rules-t{font-size:10px;letter-spacing:.28em;color:#8b7355;margin-bottom:8px}
+.ws-rule{display:flex;justify-content:space-between;font-size:12px;padding:5px 9px;color:#5c4a33;border-radius:6px}
+.ws-rule:nth-child(even){background:rgba(120,95,60,.08)}
+.ws-rule b{color:#8b6f2a}
+.ws-file{margin-top:12px;font-size:10.5px;color:#a08e70;font-family:Consolas,monospace}
+.ws-del{margin-top:12px;color:#b03a2e;border-color:#b03a2e}
+.ws-empty{color:#8b7355;font-size:11.5px;text-align:center;padding:24px 0;letter-spacing:.1em}
+.ws-json{width:100%;margin-top:8px;font-family:Consolas,monospace;font-size:11px;padding:8px;border-radius:8px;
+  border:1px solid #b8a884;background:#fdf8ef;color:#3a2f22;resize:vertical}
+.ws-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 28px 16px;
+  background:linear-gradient(180deg,#8b7355,#715d42);border-top:2px solid #57422a;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
+.ws-humans{display:flex;align-items:center;gap:10px;font-size:12px;color:#f5efe6;letter-spacing:.14em}
+.ws-humans > div{display:flex;gap:6px}
+.ws-bottom-btns{display:flex;gap:10px}
+.ws-folder-hint{font-size:10.5px;color:#5c4a33;letter-spacing:.04em;margin-top:2px;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+
+/* 竖屏：创意工坊上下堆叠（网格在上、详情在下、底栏换行） */
+body.l-portrait .ws-top{flex-wrap:wrap;gap:6px;padding:10px 14px 8px}
+body.l-portrait .ws-logo{font-size:16.5px}
+body.l-portrait .ws-top-sub{display:none}
+body.l-portrait .ws-folder-state{font-size:9.5px;padding:3px 9px}
+body.l-portrait .ws-body{flex-direction:column;overflow-y:auto;padding:10px 14px;gap:10px}
+body.l-portrait .ws-main{flex:0 0 auto}
+body.l-portrait .ws-grid{flex:none;grid-template-columns:repeat(2,1fr);max-height:32vh}
+body.l-portrait .ws-card:hover{transform:none}
+body.l-portrait .ws-side{flex:1 0 auto;min-width:0}
+body.l-portrait .ws-detail{padding:14px 16px}
+body.l-portrait .ws-tab{padding:6px 12px;font-size:11px;letter-spacing:.1em}
+body.l-portrait .ws-import-row .btn{padding:8px 10px;font-size:12px}
+body.l-portrait .ws-folder-hint{font-size:9.5px}
+body.l-portrait .ws-bottom{flex-wrap:wrap;gap:8px;padding:10px 14px 12px}
+body.l-portrait .ws-humans{width:100%;justify-content:flex-start;gap:8px}
+body.l-portrait .ws-bottom-btns{width:100%}
+body.l-portrait .ws-bottom-btns .btn{flex:1}
+body.l-portrait .ws-name{font-size:18px}
+body.l-portrait .ws-hero{width:48px;height:48px;font-size:16px}
+body.l-portrait .ws-desc{font-size:11.5px;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><b>宾果</b><span>M&A</span><i id="logoMode">稳健开局</i></div>
+    <div class="logo"><i id="logoMode">稳健开局</i></div>
     <div class="dpwrap">
       <div class="dpbar"><i id="dpFill"></i></div>
       <div class="dptext"><b id="dpCur">0</b> / <span id="dpTar">8,000</span></div>
@@ -827,7 +1012,6 @@ body.tiny-cells .cell.lbl{font-size:8px;color:#3E4959}
     </div>
     <div class="top-actions">
       <button class="btn" id="btnHome">主页</button>
-      <button class="btn" id="btnBank">银行</button>
       <button class="btn" id="btnRules">规则</button>
       <button class="btn" id="btnAbout">关于</button>
       <button class="btn" id="btnNew">重开</button>
@@ -874,6 +1058,9 @@ body.tiny-cells .cell.lbl{font-size:8px;color:#3E4959}
     <div class="hm-sub">并购、杠杆、破产 —— 直到所有对手出局</div>
     <div class="hm-btns">
       <button class="hm-btn primary" id="hmStart">开始游戏</button>
+      <button class="hm-btn" id="hmNet">多人游戏</button>
+      <button class="hm-btn" id="hmStory">剧情模式</button>
+      <button class="hm-btn" id="hmWorkshop">创意工坊</button>
       <button class="hm-btn" id="hmAch">成 就</button>
       <button class="hm-btn" id="hmRules">规 则</button>
       <button class="hm-btn" id="hmAbout">关 于</button>
@@ -882,13 +1069,25 @@ body.tiny-cells .cell.lbl{font-size:8px;color:#3E4959}
   </div>
 </div>
 <script>
+/* ===== 引擎横幅与基础工具 ===== */
 /* =========================================================================
-   宾果 · M&A  —  单文件原型
+   宾果 · M&A  —  单文件原型（模块化源码，tools/build_game.py 拼接）
    ========================================================================= */
 
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/* ---------- 多人助手：当前行动者 ---------- */
+const CP = () => S.players[S.turn];                      // 当前行动玩家（人或 AI）
+const isHumanTurn = () => !!S.players[S.turn] && !S.players[S.turn].isAI;
+const FH = () => S.players[RUN.firstHuman || 0];         // 1 号位（首个真人座位，桌面共担资金/债务的承担者）
+
+/* ---------- 跨模块待生效配置（多人人数 / 创意工坊 Mod） ---------- */
+let PENDING_HUMANS = 1;                                  // 下局人类玩家数（大厅/工坊设置）
+let PENDING_MOD = null;                                  // 下局应用的 Mod（工坊选择）
+
+;
+/* ===== 金额动效 ===== */
 /* ===== 金额动效：金额越大，颜色越醒目、跳动越明显 ===== */
 let _prevCash = null;
 function cashTier(d){
@@ -927,7 +1126,7 @@ function popCashStat(){
 }
 function trackCash(){
   if (!S.players || !S.players[0]) return;
-  const cur = S.players[0].cash;
+  const cur = (isHumanTurn() ? CP() : S.players[0]).cash;
   if (_prevCash !== null) {
     const d = Math.round(cur - _prevCash);
     if (Math.abs(d) >= 800) {
@@ -953,6 +1152,8 @@ function spawnRing(el){
 const aiWait = ms => sleep(S.fastAI ? Math.max(40, ms * 0.3) : ms);
 const money = n => '¥' + Math.round(n).toLocaleString('en-US');
 
+;
+/* ===== 连锁品牌 ===== */
 /* ---------- 连锁品牌（原创矢量重绘，配色参照经典版观感） ---------- */
 const SYMS = {
   tower:'<rect x="9" y="33" width="30" height="9" rx="1"/><rect x="13" y="23" width="22" height="8" rx="1"/><rect x="18" y="13" width="12" height="8" rx="1"/>',
@@ -998,6 +1199,8 @@ const brandTile = (id, size) => {
   return `<span class="cico bt" style="${st}"><span class="sym">${symSVG(b.sym)}</span></span>`;
 };
 
+;
+/* ===== 规则参数与局内状态 ===== */
 /* ---------- 规则参数（可调） ---------- */
 const RULES = {
   startCash: 6000,
@@ -1014,10 +1217,13 @@ const RULES = {
   turnsPerYear: 12,              // 每财年每人行动上限（棋盘先满则提前结算）
   aiCount: 2
 };
+const BASE_RULES = JSON.parse(JSON.stringify(RULES));   // 创意工坊 Mod 会改写 RULES，每局开始先复位
 
 /* ---------- 局内状态（Roguelike 层） ---------- */
 const RUN = {
   year: 1, dp: 0, target: 8000, totalDP: 0,
+  humans: 1,                                 // 人类玩家数（本地多人 2-4）
+  seatTurns: [],                             // 每个人类座位本财年已用回合
   playerTurns: 0, relics: [], hostileUsed: 0, hostileThisTurn: false,
   mergerMul: 1, buyPenalty: 0,
   credit: 300, debt: 0, deposits: [], bonds: [], debtPaid: 0, capitalized: 0, arrears: 0,
@@ -1036,6 +1242,9 @@ const NEWS = [
   { id:'crunch', kind:'bad',  title:'信贷紧缩',   text:'本年度购股上限 −1',               buyPenalty:1 },
   { id:'subsidy',kind:'good', title:'财政补贴',   text:'当局发放补贴，立即获得 ¥2,000',   grant:2000 }
 ];
+
+;
+/* ===== 新闻事件/成就/模式/监管年/遗物 ===== */
 /* ---------- 成就 ---------- */
 const ACH_KEY = 'acq_ach_v1';
 const ACHIEVEMENTS = [
@@ -1054,7 +1263,15 @@ const ACHIEVEMENTS = [
   { id:'bond_default',name:'踩雷',       desc:'持有的债券发生违约' },
   { id:'dp50k',       name:'五万点',     desc:'单财年 DP 突破 50,000' },
   { id:'classic_champ', name:'经典冠军',   desc:'在经典并购模式拿下净资产第一' },
-  { id:'tycoon',      name:'富可敌国',   desc:'通关时净资产越过该模式的财富成就线' }
+  { id:'tycoon',      name:'富可敌国',   desc:'通关时净资产越过该模式的财富成就线' },
+  { id:'multi',       name:'多人同乐',   desc:'开启一局本地多人对局' },
+  { id:'modded',      name:'模组玩家',   desc:'用创意工坊的 Mod 开一局' },
+  { id:'party8',      name:'高朋满座',   desc:'开一局 8 人对局' },
+  { id:'concede',     name:'商业认输',   desc:'在现金不足时主动选择破产' },
+  { id:'relicfull',   name:'藏品齐身',   desc:'集满全部 5 个遗物槽位' },
+  { id:'squeeze_use', name:'银行杀手',   desc:'使用一次断贷施压技能' },
+  { id:'hostile2',    name:'收购狂人',   desc:'同一局发动 2 次敌意收购' },
+  { id:'overachieve', name:'超额达标',   desc:'单财年 DP 超过目标线的 150%' }
 ];
 function achLoad(){
   try { return JSON.parse(localStorage.getItem(ACH_KEY) || '{}'); } catch (e) { return {}; }
@@ -1165,6 +1382,8 @@ function dpFactors(kind, size){
   return parts;
 }
 
+;
+/* ===== 定价/现价/银行 ===== */
 /* ---------- 定价：按规模分档，41 格以上无限增长 ---------- */
 const TIER_OFF = [0, 100, 200];
 function priceOf(size, tier){
@@ -1207,7 +1426,7 @@ function bankHintOn(){
   if (RUN.classic || !RUN.mode) return false;
   if (!S.players || !S.players[0]) return false;
   if (creditLimit() - RUN.debt <= 0) return false;      // 没额度，提示也没用
-  const p = S.players[0];
+  const p = FH();
   const need = upkeepOf(p) + interestDue();
   const prices = activeChains().map(id => chainPrice(id)).filter(v => v > 0);
   const minShare = prices.length ? Math.min(...prices) : 0;
@@ -1234,7 +1453,7 @@ function paintAmbient(){
 /* 每回合开始结息：付不出的部分并入本金（复利），超额授信则强制平仓 */
 function chargeInterest(){
   if (RUN.classic || !RUN.debt) return;
-  const p = S.players[0];
+  const p = FH();
   const due = interestDue();
   if (due <= 0) return;
   const pay = Math.min(p.cash, due);
@@ -1280,16 +1499,16 @@ function borrowAmt(v){
   const amt = Math.min(v, room);
   if (amt <= 0) return 0;
   RUN.debt += amt;
-  S.players[0].cash += amt;
+  FH().cash += amt;
   creditDelta(-3);
   addLog(`<b>贷款</b>：借入 ${money(amt)}，欠款 ${money(RUN.debt)}`);
   return amt;
 }
 function repayAmt(v){
-  const amt = Math.min(v, RUN.debt, S.players[0].cash);
+  const amt = Math.min(v, RUN.debt, FH().cash);
   if (amt <= 0) return 0;
   RUN.debt -= amt;
-  S.players[0].cash -= amt;
+  FH().cash -= amt;
   creditDelta(5);
   if (RUN.debt <= 0) unlock('debt_clear');
   addLog(`<b>还款</b>：偿还 ${money(amt)}，欠款 ${money(RUN.debt)}`);
@@ -1299,8 +1518,8 @@ function depositCost(){ return 3000; }
 function depositRate(){ return 0.12; }
 function buyDeposit(){
   const c = depositCost();
-  if (S.players[0].cash < c) return toast('现金不足');
-  S.players[0].cash -= c;
+  if (FH().cash < c) return toast('现金不足');
+  FH().cash -= c;
   RUN.deposits.push({ amt:c, left:3 });
   creditDelta(8);
   addLog(`<b>理财</b>：投入 ${money(c)}，锁定 3 回合，到期 +12%`);
@@ -1312,8 +1531,8 @@ function bondTurns(){ return 4; }
 function bondableChains(){ return activeChains().filter(id => !RUN.bonds.some(b => b.chainId === id)); }
 function buyBond(chainId){
   const f = bondFace();
-  if (S.players[0].cash < f) return toast('现金不足');
-  S.players[0].cash -= f;
+  if (FH().cash < f) return toast('现金不足');
+  FH().cash -= f;
   RUN.bonds.push({ chainId, face:f, coupon:bondCoupon(), left:bondTurns() });
   creditDelta(4);
   addLog(`<b>认购债券</b>：${brandOf(chainId).zh} 公司债 ${money(f)}，每回合票息 ${money(bondCoupon())}，4 回合后还本；该连锁被并购则违约`);
@@ -1321,7 +1540,7 @@ function buyBond(chainId){
 }
 /* 每回合理财/债券结算 */
 function tickFinance(){
-  const me = S.players[0];
+  const me = FH();
   for (let i = RUN.deposits.length - 1; i >= 0; i--) {
     const d = RUN.deposits[i];
     d.left--;
@@ -1356,6 +1575,8 @@ function tickFinance(){
   }
 }
 
+;
+/* ===== 运营成本/新闻机制 ===== */
 /* ---------- 运营成本：现金的常规出口 ---------- */
 function upkeepOf(p){
   if (RUN.classic) return 0;
@@ -1423,7 +1644,7 @@ function applyNews(n){
   if (t.freeze && n.chainId) S.chains[n.chainId].frozen = 1;
   if (t.mergerMul) RUN.mergerMul = t.mergerMul;
   if (t.buyPenalty) RUN.buyPenalty = 1;
-  if (t.grant) S.players[0].cash += t.grant;
+  if (t.grant) FH().cash += t.grant;
   addLog(`<b>新闻</b>：${n.text}`);
   toast(n.text);
 }
@@ -1451,6 +1672,8 @@ function tickNews(){
   }
 }
 
+;
+/* ===== 状态/坐标/初始化 ===== */
 /* ---------- 状态 ---------- */
 const S = {
   cols:12, rows:9, cells:new Map(), deck:[], players:[],
@@ -1478,9 +1701,32 @@ const threshold = () => RULES.safeAt + S.thresholdBonus + (hasRelic('antitrust')
 const activeChains = () => S.unlocked.filter(id => S.chains[id].size > 0);
 const availableBrands = () => S.unlocked.filter(id => S.chains[id].size === 0);
 
-/* ---------- 初始化：一局 Roguelike = 若干财年 ---------- */
-function newRun(modeId){
-  RUN.mode = MODES.find(m => m.id === modeId) || MODES[0];
+/* ---------- 初始化：一局 Roguelike = 若干财年 ----------
+   humans: 人类数量（座位连续排布）；seats: 显式座位数组（'human'|'ai'，可交错，最多 8 位） */
+function newRun(modeId, humans, seats){
+  /* 创意工坊：先复位基础规则，再应用 Mod 补丁 */
+  Object.assign(RULES, JSON.parse(JSON.stringify(BASE_RULES)));
+  RUN.mod = null;
+  if (typeof PENDING_MOD !== 'undefined' && PENDING_MOD) {
+    RUN.mod = PENDING_MOD;
+    const pr = PENDING_MOD.rules || {};
+    if (pr.turnsPerYear != null) RULES.turnsPerYear = pr.turnsPerYear;
+    if (pr.shareCap != null) RULES.shareCap = pr.shareCap;
+    if (pr.buyMax != null) RULES.buyMax = pr.buyMax;
+    if (pr.playMax != null) RULES.playMax = pr.playMax;
+    if (pr.aiCount != null) RULES.aiCount = pr.aiCount;
+    if (pr.board) { RULES.board.cols = pr.board[0]; RULES.board.rows = pr.board[1]; }
+    PENDING_MOD = null;
+  }
+  RUN.mode = applyModToMode(MODES.find(m => m.id === modeId) || MODES[0], RUN.mod);
+  if (Array.isArray(seats) && seats.length) {
+    RUN.seats = seats.filter(s => s === 'human' || s === 'ai').slice(0, 8);
+  } else {
+    const h = Math.max(1, Math.min(8, humans || 1));
+    const aiN = Math.max(0, ((RUN.mode && RUN.mode.aiCount) || RULES.aiCount) - (h - 1));
+    RUN.seats = Array(h).fill('human').concat(Array(aiN).fill('ai'));
+  }
+  RUN.humans = RUN.seats.filter(s => s === 'human').length;
   RUN.year = 1; RUN.dp = 0; RUN.totalDP = 0; RUN.playerTurns = 0;
   RUN.relics = []; RUN.hostileUsed = 0; RUN.over = false; RUN.bestYear = 0;
   RUN.credit = RUN.mode.credit;
@@ -1496,7 +1742,7 @@ function newRun(modeId){
 }
 /* 净资产（含债务）：这是终局的唯一衡量口径 */
 function myNet(){
-  return netWorth(S.players[0]) - (RUN.debt || 0);
+  return netWorth(FH()) - (RUN.debt || 0);
 }
 function targetFor(year){
   if (RUN.mode && RUN.mode.classic) return 0;
@@ -1526,25 +1772,37 @@ function startYear(){
   S.everFounded = new Set();
 
   RUN.reg = (!RUN.classic && RUN.year % 3 === 0) ? REGS[Math.floor(Math.random() * REGS.length)] : null;
-  const startCash = S.carryCash + (hasRelic('parachute') ? 2500 : 0);
-  const aiBase = ((RUN.mode && RUN.mode.aiCash) || 5000) + 1000 * (RUN.year - 1);
-  const aiCash = Math.round(aiBase * (RUN.reg && RUN.reg.aiCashCut ? RUN.reg.aiCashCut : 1));
-  S.players = [
-    { id:0, name:'你', isAI:false, cash:startCash, hand:[], stocks:{}, color:'#D8B45F' }
-  ];
-  const aiN = (RUN.mode && RUN.mode.aiCount) || RULES.aiCount;
+  const HUMCOL = ['#D8B45F', '#4a7fb5', '#5c8a4a', '#b03a2e', '#7d5aa0', '#a06a8f', '#3e7a3e', '#c9a24a'];
   const POOL = ['沈万山', '吕慕白', '顾北辰', '孟千棠', '陆云舟', '宋知远', '韩清野', '白景舟', '苏鸿儒', '唐书白'];
   for (let i = POOL.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [POOL[i], POOL[j]] = [POOL[j], POOL[i]]; }
-  const AICOL = ['#4a7fb5', '#b03a2e', '#7d5aa0', '#5c8a4a', '#a06a8f'];
-  for (let i = 0; i < aiN; i++) {
-    S.players.push({ id:i + 1, name:POOL[i] || ('对手 ' + (i + 1)), isAI:true, cash:aiCash, hand:[], stocks:{}, color:AICOL[i] || '#8b7355' });
-  }
+  const AICOL = ['#8b7355', '#a06a8f', '#7d5aa0', '#5c8a4a', '#4a7fb5', '#b03a2e'];
+  const aiBase = ((RUN.mode && RUN.mode.aiCash) || 5000) + 1000 * (RUN.year - 1);
+  const aiCash = Math.round(aiBase * (RUN.reg && RUN.reg.aiCashCut ? RUN.reg.aiCashCut : 1));
+  S.players = [];
+  let humIdx = 0, aiIdx = 0;
+  RUN.seats.forEach((kind, idx) => {
+    if (kind === 'human') {
+      // 多人局：各自带走上财年现金；单人局沿用 carryCash
+      const carry = RUN.humans > 1 ? (RUN.seatCash ? RUN.seatCash[humIdx] : RUN.mode.cash)
+                                   : (humIdx === 0 ? S.carryCash : RUN.mode.cash);
+      const cash = carry + (humIdx === 0 && hasRelic('parachute') ? 2500 : 0);
+      S.players.push({ id:idx, name: RUN.humans > 1 ? ('玩家' + (humIdx + 1)) : '你', isAI:false,
+                       cash: Math.max(0, Math.round(cash)), hand:[], stocks:{}, color:HUMCOL[humIdx % HUMCOL.length] });
+      humIdx++;
+    } else {
+      S.players.push({ id:idx, name:POOL[aiIdx % POOL.length] || ('对手 ' + (aiIdx + 1)), isAI:true,
+                       cash:aiCash, hand:[], stocks:{}, color:AICOL[aiIdx % AICOL.length] });
+      aiIdx++;
+    }
+  });
+  RUN.firstHuman = S.players.findIndex(p => !p.isAI);
   const hs = handSizeNow();
-  S.players.forEach(p => { for (let i = 0; i < hs; i++) { const t = S.deck.pop(); if (t) p.hand.push(t); } p.cashShown = p.cash; });
+  S.players.forEach(p => { for (let i = 0; i < hs; i++) { const t = S.deck.pop(); if (t) p.hand.push(t); } p.cashShown = p.cash });
 
   RUN.dp = 0; RUN.playerTurns = 0; RUN.hostileUsed = 0;
   RUN.aiSqueezeCount = 0;
   RUN.turnBuys = [];
+  RUN.seatTurns = new Array(S.players.length).fill(0);
   RUN.deposits = []; RUN.bonds = [];
   RUN.target = targetFor(RUN.year);
   if (RUN.year >= 5) unlock('year5');
@@ -1556,9 +1814,14 @@ function startYear(){
     : `<b>第 ${RUN.year} 财年</b> 开始 · 目标 ${RUN.target.toLocaleString('en-US')} DP · 棋盘 ${S.cols}×${S.rows}`);
   if (RUN.reg) { addLog(`<b>监管年</b>：${RUN.reg.name} — ${RUN.reg.desc}`); toast(`监管年：${RUN.reg.name}`); }
   if (aiLevel() > 0) addLog(`<b>对手强度</b> Lv.${aiLevel()}　${['','会算分红账','多买一股','懂得留现金','会打敌意收购','全力绞杀'][aiLevel()] || ''}`);
+  if (RUN.humans > 1) unlock('multi');
+  if (RUN.humans >= 8) unlock('party8');
+  if (RUN.mod) unlock('modded');
   buildBoard(); renderAll(); startTurn();
 }
 
+;
+/* ===== 现金不足/经典终局 ===== */
 /* ---------- 现金不足：不自动抛售，由玩家选择 ---------- */
 function askShortfall(p, cost){
   return new Promise(resolve => {
@@ -1627,7 +1890,7 @@ function askShortfall(p, cost){
 
     function done(kind){
       ov.remove();
-      if (kind === 'concede') { resolve({ concede:true }); return; }
+      if (kind === 'concede') { unlock('concede'); resolve({ concede:true }); return; }
       if (kind === 'sell') {
         for (const id in sel) {
           const n = sel[id];
@@ -1697,23 +1960,33 @@ function showClassicResult(ranked, rank){
   m.querySelector('#clSame').onclick = () => { ov.remove(); stopFireworks(); newRun('classic'); };
 }
 
+;
+/* ===== 财年结算 ===== */
 /* ---------- 财年结算 ---------- */
 function endYear(){
   S.gen++; S.busy = true; S.over = true;
-  const p = S.players[0];
-  let liq = 0, div = 0;
-  for (const id in p.stocks) {
-    const n = p.stocks[id] || 0;
-    if (!n) continue;
-    const ch = S.chains[id];
-    if (ch && ch.size) {
-      const pr = Math.round(chainPrice(id) * (ch.frozen > 0 ? 0.6 : 1));
-      liq += n * pr;
-      div += n * pr * 0.5;          // 年终结息：持股越久越值钱，给被动打法一条下限
+  const p0 = FH();
+  const humans = S.players.filter(x => !x.isAI);
+  let liqSum = 0, divSum = 0, feeSum = 0;
+  /* 多人局：每个座位各自清算持股，分红计入共享 DP */
+  humans.forEach(p => {
+    let liq = 0;
+    for (const id in p.stocks) {
+      const n = p.stocks[id] || 0;
+      if (!n) continue;
+      const ch = S.chains[id];
+      if (ch && ch.size) liq += n * Math.round(chainPrice(id) * (ch.frozen > 0 ? 0.6 : 1));
+      p.stocks[id] = 0;
     }
-    p.stocks[id] = 0;
-  }
-  // 财年末：理财与债券强制到期
+    const fee = Math.round(liq * 0.08);      // 清算手续费 8%
+    liq -= fee;
+    let div = Math.round(liq * 0.5);         // 分红按"实际到手"的净额计算
+    if (RUN.reg && RUN.reg.noDiv) div = 0;
+    RUN.dp += div;
+    p.cash += liq;
+    liqSum += liq; divSum += div; feeSum += fee;
+  });
+  // 财年末：理财与债券强制到期（桌面共担资金 → 归 1 号位）
   let fin = 0, finBad = 0;
   RUN.deposits.forEach(d => { fin += Math.round(d.amt * (1 + depositRate() * d.left / 3)); });
   RUN.bonds.forEach(b => {
@@ -1721,23 +1994,19 @@ function endYear(){
     if (ch && ch.size > 0) fin += b.face;
     else finBad += b.face;
   });
-  p.cash += fin;
+  p0.cash += fin;
   RUN.deposits = []; RUN.bonds = [];
   if (fin) addLog(`<b>金融到期</b>：收回 ${money(fin)}`);
   if (finBad) addLog(`<b>违约核销</b>：${money(finBad)} 本金归零`);
-  const fee = Math.round(liq * 0.08);      // 清算手续费 8%
-  liq -= fee;
-  div = Math.round(liq * 0.5);             // 分红按"实际到手"的净额计算，与面板显示一致
-  if (RUN.reg && RUN.reg.noDiv) div = 0;
-  RUN.dp += div;
-  p.cash += liq;
-  S.carryCash = p.cash;
+  const liq = liqSum, div = divSum, fee = feeSum;
+  S.carryCash = p0.cash;
+  RUN.seatCash = humans.map(p => Math.round(p.cash));   // 各座位现金带入下财年
   RUN.totalDP += RUN.dp;
   renderAll();
-  // 年末董事会：先结清"记账"欠款（现金不足则转入债务）
+  // 年末董事会：先结清"记账"欠款（现金不足则转入债务；桌面共担 → 由 1 号位支付）
   if (RUN.arrears > 0) {
-    const pay = Math.min(p.cash, RUN.arrears);
-    p.cash -= pay;
+    const pay = Math.min(p0.cash, RUN.arrears);
+    p0.cash -= pay;
     const rest = RUN.arrears - pay;
     if (rest > 0) {
       RUN.debt = (RUN.debt || 0) + rest;
@@ -1746,8 +2015,10 @@ function endYear(){
       addLog(`<b>记账欠款</b>：${money(pay)} 已从现金扣除`);
     }
     RUN.arrears = 0;
+    RUN.seatCash[0] = Math.round(p0.cash);
   }
   const ok = RUN.dp >= RUN.target;
+  if (ok && !RUN.classic && RUN.dp >= RUN.target * 1.5) unlock('overachieve');
   addLog(`<b>财年 ${RUN.year} 结束</b>：结息 +${div.toLocaleString('en-US')} DP · 合计 ${RUN.dp.toLocaleString('en-US')} / ${RUN.target.toLocaleString('en-US')} · 清算 ${money(liq)}（手续费 ${money(fee)}）`);
   showYearEnd(ok, liq, div);
 }
@@ -1761,6 +2032,8 @@ function gameOver(){
   showRunOver();
 }
 
+;
+/* ===== 棋盘构建 ===== */
 /* ---------- 棋盘构建 ---------- */
 function buildBoard(){
   const b = $('#board');
@@ -1787,12 +2060,14 @@ function fitBoard(){
   const area = document.querySelector('.board-area');
   if (!area) return;
   const gap = 3;
-  const availW = Math.max(90, area.clientWidth - 10);
-  const availH = Math.max(90, area.clientHeight - 10);
+  const portrait = document.body.classList.contains('l-portrait');
+  // 横屏扣除：area padding 16 + 滚动条槽 11 + 木框 20 + 余量 6
+  const availW = Math.max(90, area.clientWidth - (portrait ? 4 : 53));
+  const availH = Math.max(90, area.clientHeight - (portrait ? 4 : 42));
   const cw = (availW - gap * S.cols) / (S.cols + 1);
   const ch = (availH - gap * S.rows) / (S.rows + 1);
   let cell = Math.floor(Math.min(cw, ch));
-  cell = Math.max(12, Math.min(58, cell));
+  cell = Math.max(12, Math.min(72, cell));
   if (cell !== _lastCell) {
     _lastCell = cell;
     document.documentElement.style.setProperty('--cell', cell + 'px');
@@ -1800,6 +2075,8 @@ function fitBoard(){
   document.body.classList.toggle('tiny-cells', cell < 18);
 }
 
+;
+/* ===== 自适应布局控制器 ===== */
 /* ---- 自适应布局控制器：按视口尺寸自动切换分栏模式 ---- */
 let _lastCell = 0, _layoutRaf = 0, _ro = null;
 function applyLayout(){
@@ -1822,8 +2099,8 @@ function applyLayout(){
   // 竖屏分级
   body.classList.toggle('p-short', portrait && h < 720);
 
-  let L = mode === 'wide' ? 306 : (mode === 'mid' ? 244 : 196);
-  let R = mode === 'wide' ? 372 : (mode === 'mid' ? 300 : 250);
+  let L = mode === 'wide' ? 282 : (mode === 'mid' ? 246 : 210);
+  let R = mode === 'wide' ? 282 : (mode === 'mid' ? 246 : 210);
   if (!portrait && h < 500) { L = 152; R = 214; }
   else if (!portrait && h < 620) { L = Math.min(L, 178); R = Math.min(R, 236); }
   if (portrait) {
@@ -1875,8 +2152,8 @@ function paintBoard(){
     const k = d.dataset.k, cell = S.cells.get(k);
     const tile = d.querySelector('.tile');
     const coord = d.querySelector('.coord');
-    const humanCanPlay = S.turn === 0 && !S.busy && S.phase === 'play' && S.plays < RULES.playMax
-                         && S.players[0].hand.includes(k);
+    const humanCanPlay = isHumanTurn() && !S.busy && S.phase === 'play' && S.plays < RULES.playMax
+                         && CP().hand.includes(k);
     d.classList.remove('empty', 'filled', 'can');
     if (cell.placed) {
       d.classList.add('filled');
@@ -1909,6 +2186,8 @@ function shade(hex, amt){
   return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
 }
 
+;
+/* ===== 连通/放置/核心动作/出牌 ===== */
 /* ---------- 连通与放置 ---------- */
 function orphanGroup(startKey){
   const seen = new Set([startKey]), stack = [startKey], out = [];
@@ -2289,29 +2568,29 @@ async function flyTileToCell(k){
 }
 async function humanPlace(k){
   if (S.busy || S.over) return;
-  if (S.turn !== 0 || S.phase !== 'play') return;
+  if (!isHumanTurn() || S.phase !== 'play') return;
   if (S.plays >= RULES.playMax) return;
-  if (!S.players[0].hand.includes(k)) return;
+  if (!CP().hand.includes(k)) return;
   if (!S.cells.get(k) || S.cells.get(k).placed) return;
   if (mergeIllegal(k)) { toast('这条链会让两家安全公司合并，规则不允许'); return; }
   S.busy = true;
   const gen = S.gen;
   await flyTileToCell(k);
   if (gen !== S.gen) return;
-  await doPlay(0, k);
+  await doPlay(S.turn, k);
   if (gen !== S.gen) return;
   if (S.plays >= RULES.playMax) S.phase = 'buy';
   S.busy = false;
   renderAll();
 }
 function onCellClick(k){
-  if (S.turn !== 0 || S.phase !== 'play' || S.busy) return;
-  if (S.players[0].hand.includes(k) && !S.cells.get(k).placed) humanPlace(k);
+  if (!isHumanTurn() || S.phase !== 'play' || S.busy) return;
+  if (CP().hand.includes(k) && !S.cells.get(k).placed) humanPlace(k);
 }
 function discardDead(k){
-  if (S.busy || S.turn !== 0 || S.phase !== 'play') return;
+  if (S.busy || !isHumanTurn() || S.phase !== 'play') return;
   if (!S.cells.get(k) || !S.cells.get(k).placed) return;
-  const p = S.players[0];
+  const p = CP();
   const i = p.hand.indexOf(k); if (i < 0) return;
   p.hand.splice(i, 1);
   const t = S.deck.pop(); if (t) p.hand.push(t);
@@ -2319,12 +2598,14 @@ function discardDead(k){
   renderAll();
 }
 
+;
+/* ===== 买股/回合/扩张 ===== */
 /* ---------- 买股 / 回合 ---------- */
 function buyShare(cid){
-  if (S.busy || S.over || S.turn !== 0 || S.phase !== 'buy') return;
-  if (S.players[0].squeeze > 1) return toast('融资渠道被切断，本回合无法购股');
+  if (S.busy || S.over || !isHumanTurn() || S.phase !== 'buy') return;
+  if (CP().squeeze > 1) return toast('融资渠道被切断，本回合无法购股');
   if (S.buys >= buyMaxNow()) return;
-  const p = S.players[0], ch = S.chains[cid];
+  const p = CP(), ch = S.chains[cid];
   const price = chainPrice(cid);
   if (!canTrade(cid)) return toast('该连锁已停牌，暂不可交易');
   if (ch.issued >= RULES.shareCap) return toast('该连锁股票已售罄');
@@ -2337,10 +2618,10 @@ function buyShare(cid){
 
 /* 撤回本回合最近一笔购股：按成交价原路退回，股票回池 */
 function undoLastBuy(){
-  if (S.busy || S.over || S.turn !== 0 || S.phase !== 'buy') return;
+  if (S.busy || S.over || !isHumanTurn() || S.phase !== 'buy') return;
   if (!RUN.turnBuys || !RUN.turnBuys.length) return;
   const last = RUN.turnBuys[RUN.turnBuys.length - 1];
-  const p = S.players[0], ch = S.chains[last.id];
+  const p = CP(), ch = S.chains[last.id];
   p.cash += last.price;
   p.stocks[last.id] = Math.max(0, (p.stocks[last.id] || 0) - 1);
   ch.issued = Math.max(0, ch.issued - 1);
@@ -2432,26 +2713,23 @@ function triggerFinale(){
   if (RUN.over || S.over) return;
   RUN.over = true; S.over = true;
   S.gen++; S.busy = true;
-  const p = S.players[0];
   let liq = 0, div = 0;
-  for (const id in p.stocks) {
-    const n = p.stocks[id] || 0;
-    if (!n) continue;
-    const ch = S.chains[id];
-    if (ch && ch.size) {
-      const pr = Math.round(chainPrice(id) * (ch.frozen > 0 ? 0.6 : 1));
-      liq += n * pr;
-      div += n * pr * 0.5;
+  S.players.filter(x => !x.isAI).forEach(p => {          // 多人局：全员清算
+    for (const id in p.stocks) {
+      const n = p.stocks[id] || 0;
+      if (!n) continue;
+      const ch = S.chains[id];
+      if (ch && ch.size) liq += n * Math.round(chainPrice(id) * (ch.frozen > 0 ? 0.6 : 1));
+      p.stocks[id] = 0;
     }
-    p.stocks[id] = 0;
-  }
+  });
   const fee = Math.round(liq * 0.08);
   liq -= fee;
   div = Math.round(liq * 0.5);
   if (RUN.reg && RUN.reg.noDiv) div = 0;
   RUN.dp += div;
-  p.cash += liq;
-  S.carryCash = p.cash;
+  FH().cash += liq;                              // 清算款归桌面 → 1 号位
+  S.carryCash = FH().cash;
   renderAll();
   const net = myNet();
   const line = RUN.mode ? RUN.mode.winNet : 0;
@@ -2464,8 +2742,9 @@ function triggerFinale(){
 }
 function startTurn(){
   S.phase = 'play'; S.plays = 0; S.buys = 0;
+  RUN.turnBuys = [];                           // 撤回只限本回合：新回合清空，防止跨回合退款
   RUN.hostileThisTurn = false; RUN.squeezeUsed = false; RUN.aiSqueezedTurn = false;
-  if (S.turn === 0) S.fastAI = false;          // 加速状态保持整轮，回到你才复位
+  if (S.turn === RUN.firstHuman) S.fastAI = false;   // 加速状态保持整轮，回到 1 号位才复位
   S.players.forEach(x => x.thinking = false);
   let sk = 0;
   while (S.players[S.turn].bankrupt && sk++ < S.players.length) S.turn = (S.turn + 1) % S.players.length;
@@ -2473,14 +2752,19 @@ function startTurn(){
   if (RUN.over) return;
   if (RUN.classic) {
     if (classicOver()) { endClassic(); return; }
-  } else if (S.turn === 0) {
-    if (RUN.playerTurns >= RULES.turnsPerYear || emptyCount() === 0) { endYear(); return; }
+  } else if (S.turn === RUN.firstHuman) {
+    // 财年节奏：每个人类座位各打满 turnsPerYear 回合；回到 1 号位且全员用尽 → 结年
+    const allUsed = S.players.every((pl, i) => pl.isAI || (RUN.seatTurns[i] || 0) >= RULES.turnsPerYear);
+    if ((RUN.playerTurns > 0 && allUsed) || emptyCount() === 0) { endYear(); return; }
     if (RUN.playerTurns > 0) tickFinance();
     RUN.playerTurns++;
+    RUN.seatTurns[S.turn] = (RUN.seatTurns[S.turn] || 0) + 1;
     chargeInterest();
     if (RUN.over) return;
     S.roundNo++;
     tickNews();
+  } else if (!p.isAI) {
+    RUN.seatTurns[S.turn] = (RUN.seatTurns[S.turn] || 0) + 1;
   }
   renderAll();
   if (S.over) return;
@@ -2490,10 +2774,11 @@ function startTurn(){
   } else {
     S.busy = false;
     const hm0 = document.getElementById('home');
-    if (!(hm0 && !hm0.classList.contains('hide'))) showTurnBanner('你的回合');
+    if (!(hm0 && !hm0.classList.contains('hide'))) showTurnBanner(RUN.humans > 1 ? `${p.name} 的回合` : '你的回合');
+    const who = RUN.humans > 1 ? `<b>${p.name}</b>` : '<b>你</b>';
     addLog(RUN.classic
-      ? `—— 第 ${S.turnNo} 回合 · 轮到<b>你</b> ——`
-      : `—— 第 ${RUN.playerTurns}/${RULES.turnsPerYear} 回合 · 轮到<b>你</b> ——`);
+      ? `—— 第 ${S.turnNo} 回合 · 轮到${who} ——`
+      : `—— 第 ${(RUN.seatTurns[S.turn] || 0)}/${RULES.turnsPerYear} 回合 · 轮到${who} ——`);
     renderAll();
   }
 }
@@ -2527,6 +2812,8 @@ function expandBoard(){
   addLog(`<b>棋盘扩张</b>：${S.cols}×${S.rows}`);
 }
 
+;
+/* ===== AI ===== */
 /* ---------- AI ---------- */
 function aiLevel(){
   const off = (RUN.mode && RUN.mode.lvOffset) || 0;
@@ -2781,11 +3068,13 @@ async function aiHostile(p){
   await absorbChain(best[0], best[1]);
 }
 
+;
+/* ===== 手牌拖拽/净资产 ===== */
 /* ---------- 手牌拖拽 ---------- */
 let _drag = null, _suppressClick = false;
 function initDrag(){
   document.addEventListener('pointerdown', e => {
-    if (S.turn !== 0 || S.busy || S.over || S.phase !== 'play') return;
+    if (!isHumanTurn() || S.busy || S.over || S.phase !== 'play') return;
     const t = e.target.closest && e.target.closest('.htile');
     if (!t || t.classList.contains('dead') || t.disabled) return;
     const k = t.dataset.k; if (!k) return;
@@ -2860,8 +3149,12 @@ function netWorth(p){
   return n;
 }
 
+;
+/* ===== 渲染 ===== */
 /* ---------- 渲染 ---------- */
 function renderAll(){
+  const prPanel = document.querySelector('.panel.right');
+  const _st0 = prPanel ? prPanel.scrollTop : 0;   // 竖屏连点购股：保留滚动位置
   paintBoard();
   renderPlayers();
   renderChains();
@@ -2875,7 +3168,7 @@ function renderAll(){
   const tar = $('#dpTar'); if (tar) tar.textContent = Math.round(RUN.target).toLocaleString('en-US');
   const y = $('#stYear'); if (y) y.textContent = RUN.year;
   const t = $('#stTurn'); if (t) t.textContent = RUN.classic ? String(S.turnNo) : `${RUN.playerTurns}/${RULES.turnsPerYear}`;
-  const c = $('#stCash'); if (c) c.textContent = money(S.players[0].cash);
+  const c = $('#stCash'); if (c) c.textContent = money((isHumanTurn() ? CP() : S.players[0]).cash);
   trackCash();
   paintAmbient();
   const db = $('#stDebt');
@@ -2885,12 +3178,13 @@ function renderAll(){
     db.style.color = v > 0 ? '#E2675A' : '';
     db.title = v > 0 ? `利率 ${(loanRate() * 100).toFixed(1)}%/回合，每回合利息 ${money(interestDue())}` : '无负债';
   }
-  const lm = $('#logoMode'); if (lm && RUN.mode) { lm.textContent = RUN.mode.name; lm.style.borderColor = RUN.mode.color; lm.style.color = RUN.mode.color; }
-  const bb = $('#btnBank');
-  if (bb) {
-    const on = bankHintOn();
-    bb.classList.toggle('hint', on);
-    bb.title = on ? '现金吃紧，可以向银行借款周转' : '信贷 / 理财 / 公司债';
+  const lm = $('#logoMode'); if (lm && RUN.mode) {
+    lm.textContent = RUN.mode.name;
+    lm.style.setProperty('--mc-bg', RUN.mode.color);   // 模式色做实底
+    // 按底色亮度自动配深/浅文字，保证可读
+    const h = RUN.mode.color.replace('#', '');
+    const r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
+    lm.style.color = (r * 0.299 + g * 0.587 + b * 0.114) > 150 ? '#3a2f22' : '#fff';
   }
   renderRelics();
   renderNews();
@@ -2899,10 +3193,12 @@ function renderAll(){
   const hi = $('#handInfo');
   if (hi) {
     const up = document.body.classList.contains('l-portrait');
+    const hp = isHumanTurn() ? CP() : S.players[0];
     hi.textContent = (up && !RUN.classic)
-      ? `${S.players[0].hand.length} 张 · 维护 ${money(upkeepOf(S.players[0]))}`
-      : `出牌 ${S.plays}/${RULES.playMax} · 购股 ${S.buys}/${buyMaxNow()} · ${S.players[0].hand.length} 张`;
+      ? `${hp.hand.length} 张 · 维护 ${money(upkeepOf(hp))}`
+      : `出牌 ${S.plays}/${RULES.playMax} · 购股 ${S.buys}/${buyMaxNow()} · ${hp.hand.length} 张`;
   }
+  if (prPanel) prPanel.scrollTop = _st0;
 }
 function showTurnBanner(txt){
   const d = document.createElement('div');
@@ -2950,30 +3246,43 @@ function renderPlayers(){
         }).join('') || '<span class="none">无持股</span>');
     const cashShown = fog ? (p.cashShown != null ? p.cashShown : p.cash) : p.cash;
     const cashLabel = fog ? '现金(上回合)' : '现金';
-    const netShow = (p.isAI || RUN.classic) ? netWorth(p) : myNet();
+    const netShow = (p.isAI || RUN.classic) ? netWorth(p) : netWorth(p) - (RUN.debt || 0);
     const assetRow = fog
       ? '<div class="pc-row asset"><span>总资产</span><b class="nw">—</b></div>'
       : `<div class="pc-row asset"><span>净资产</span><b class="nw${netShow < 0 ? ' neg' : ''}">${money(netShow)}</b></div>`;
     const upRow = (p.isAI || RUN.classic) ? '' : `<div class="pc-row up"><span>运营成本</span><b>${money(upkeepOf(p))}/回合</b></div>`;
     const tight = !p.isAI && p.cash < upkeepOf(p) + (RUN.debt || 0) * loanRate();
     if (tight) c.classList.add('danger');
+    /* 一次性遗物技能条：竖屏放在当前行动玩家的卡片里，有遗物才出现，用完即消失 */
+    let skillHtml = '';
+    if (!p.isAI && i === S.turn && isHumanTurn() && !S.over) {
+      const sk = [];
+      if (hasRelic('squeeze')) sk.push('<button class="pcskill" data-sk="squeeze">断贷施压</button>');
+      const bannedH = RUN.reg && RUN.reg.id === 'noHostile';
+      if (hasRelic('hostile') && !RUN.classic && !bannedH) sk.push('<button class="pcskill" data-sk="hostile">敌意收购</button>');
+      if (sk.length) skillHtml = `<div class="skillstrip">${sk.join('')}</div>`;
+    }
     c.innerHTML =
       `<div class="pc-top">
          <span class="pc-av" style="background:${p.color};color:${p.color}"></span>
          <span class="pc-name">${p.name}</span>
          ${i === S.turn ? `<span class="pc-turn${p.thinking ? ' thinking' : ''}">${p.thinking ? '思考中' : '行动中'}</span>` : ''}
        </div>
+       ${skillHtml}
        <div class="pc-row cash"><span><em class="lbl-long">${cashLabel}</em><em class="lbl-short" title="上回合结束时的现金">现金*</em></span><b>${money(cashShown)}</b></div>
        ${assetRow}
        ${upRow}
        <div class="pc-stocks">${chips}</div>`;
     wrap.appendChild(c);
+    c.querySelectorAll('.pcskill').forEach(btn => {
+      btn.onclick = () => { if (S.busy || S.over) return; btn.dataset.sk === 'squeeze' ? showSqueeze() : showHostile(); };
+    });
   });
 }
 function renderChains(){
   const wrap = $('#chains'); wrap.innerHTML = '';
   S.unlocked.forEach(id => {
-    const b = brandOf(id), ch = S.chains[id], mine = S.players[0].stocks[id] || 0;
+    const b = brandOf(id), ch = S.chains[id], mine = (isHumanTurn() ? CP() : S.players[0]).stocks[id] || 0;
     const founded = ch.size > 0;
     const d = document.createElement('div');
     d.className = 'crow' + (founded ? '' : ' off');
@@ -2989,7 +3298,7 @@ function renderChains(){
 }
 function renderHand(){
   const wrap = $('#hand'); wrap.innerHTML = '';
-  const p = S.players[0];
+  const p = isHumanTurn() ? CP() : S.players[0];   // 显示当前行动玩家的手牌（AI 回合时观战 1 号位）
   if (!p.hand.length) { wrap.innerHTML = '<div class="none" style="padding:4px 0">手牌已空，回合结束时补牌</div>'; return; }
   const sorted = [...p.hand].sort((a, b) => {
     const [ac, ar] = a.split('_').map(Number), [bc, br] = b.split('_').map(Number);
@@ -3001,7 +3310,7 @@ function renderHand(){
     btn.className = 'htile' + (dead ? ' dead' : '');
     btn.dataset.k = k;
     btn.textContent = tileName(k);
-    const canPlay = !dead && S.turn === 0 && S.phase === 'play' && S.plays < RULES.playMax && !S.busy;
+    const canPlay = !dead && isHumanTurn() && S.phase === 'play' && S.plays < RULES.playMax && !S.busy;
     if (dead) { btn.title = '该格已被占，点击弃掉换 1 张新牌'; btn.onclick = () => discardDead(k); }
     else if (canPlay) { btn.title = '拖到棋盘，或直接点击落子'; btn.onclick = () => { if (_suppressClick) return; humanPlace(k); }; }
     else btn.disabled = true;
@@ -3011,24 +3320,39 @@ function renderHand(){
 function renderActions(){
   const a = $('#actions'); a.innerHTML = '';
   if (S.over) return;
-  if (S.turn !== 0) {
+  if (!isHumanTurn()) {
     const p = S.players[S.turn];
-    a.innerHTML = `<div class="wait">${p.name} 正在行动…</div><div class="hint">等待对手出牌 / 并购 / 购股</div>`;
+    a.innerHTML = `<div class="wait">${p.name} 正在行动…</div><div class="hint">等待出牌 / 并购 / 购股</div>`;
     return;
   }
   const b = document.createElement('button');
   b.className = 'btn primary';
+  const row = document.createElement('div');
+  row.className = 'actions-row';
+  const bank = document.createElement('button');
+  // 多人局：银行/债务为桌面共担，仅 1 号位可操作
+  if (S.turn !== RUN.firstHuman && RUN.humans > 1) { /* 非 1 号位人类回合不放银行按钮 */ }
+  else {
+    bank.id = 'btnBank';
+    bank.className = 'btn';
+    bank.textContent = '银行';
+    bank.onclick = () => { if (S.busy) return; showBank(); };
+    const on = bankHintOn();
+    bank.classList.toggle('hint', on);
+    bank.title = on ? '现金吃紧，可以向银行借款周转' : '信贷 / 理财 / 公司债';
+  }
   if (S.phase === 'play') {
     b.textContent = '结束出牌 → 进入购股';
     b.onclick = () => { if (S.busy) return; S.phase = 'buy'; renderAll(); };
-    a.appendChild(b);
+    row.appendChild(b); row.appendChild(bank);
+    a.appendChild(row);
     a.appendChild(Object.assign(document.createElement('div'), { className:'hint', textContent:`已出 ${S.plays}/${RULES.playMax} 张，点击手牌落子` }));
     const pairs = hostilePairs();
     if (RUN.classic) return;
     if (!hasRelic('hostile')) return;
     if (hasRelic('squeeze')) {
       const sb = document.createElement('button');
-      sb.className = 'btn';
+      sb.className = 'btn sk';
       sb.textContent = '断贷施压（一次性）';
       const sOff = !S.players.some(x => x.isAI && !x.bankrupt);
       if (sOff) sb.style.opacity = '.4';
@@ -3037,7 +3361,7 @@ function renderActions(){
     }
     const banned = RUN.reg && RUN.reg.id === 'noHostile';
     const hb = document.createElement('button');
-    hb.className = 'btn';
+    hb.className = 'btn sk';
     hb.textContent = banned ? '敌意收购 · 本年已被禁止' : '敌意收购（一次性）';
     const disabled = banned || !pairs.length;
     if (disabled) hb.style.opacity = '.4';
@@ -3046,16 +3370,18 @@ function renderActions(){
   } else {
     b.textContent = '结束回合 · 补 1 张牌';
     b.onclick = () => { if (S.busy || S.resolving) return; finishTurn(); };
-    a.appendChild(b);
+    row.appendChild(b); row.appendChild(bank);
+    a.appendChild(row);
     a.appendChild(Object.assign(document.createElement('div'), { className:'hint', textContent:`已购 ${S.buys}/${buyMaxNow()} 股` }));
   }
 }
 function renderBuy(){
   const z = $('#buyzone'); z.innerHTML = '';
-  if (!(S.turn === 0 && S.phase === 'buy' && !S.over)) { z.style.display = 'none'; return; }
+  if (!(isHumanTurn() && S.phase === 'buy' && !S.over)) { z.style.display = 'none'; return; }
+  const cp = CP();
   z.style.display = 'block';
   const t = document.createElement('div');
-  t.className = 'sec-title'; t.textContent = '购入股票';
+  t.className = 'sec-title'; t.textContent = RUN.humans > 1 ? `购入股票 · ${cp.name}` : '购入股票';
   z.appendChild(t);
   const list = document.createElement('div'); list.className = 'buylist';
   const ids = activeChains();
@@ -3072,7 +3398,7 @@ function renderBuy(){
     if (!canTrade(id)) {
       btn.classList.add('dis');
       btn.querySelector('.bp').textContent = '停牌';
-    } else if (S.buys >= buyMaxNow() || S.players[0].cash < price || left <= 0) btn.classList.add('dis');
+    } else if (S.buys >= buyMaxNow() || cp.cash < price || left <= 0) btn.classList.add('dis');
     else btn.onclick = () => buyShare(id);
     list.appendChild(btn);
   });
@@ -3086,6 +3412,8 @@ function renderBuy(){
   }
 }
 
+;
+/* ===== 日志/弹窗/关于/代码雨 ===== */
 /* ---------- 日志 / 浮层 ---------- */
 function addLog(html){
   S.log.unshift(html);
@@ -3133,7 +3461,7 @@ function showRules(){
   <div class="rules-txt">
     <h4>每一财年</h4>
     <ul>
-      <li>10×8 中盘（80 格），你与 2 名 AI 各行动至多 <code>12 回合</code>，先手是你；<b>棋盘一旦填满，财年立即结算</b>。</li>
+      <li>10×8 中盘（80 格），单人局为你与 2 名 AI；多人局最多 8 个座位（真人/AI 自由搭配）。每个真人各行动至多 <code>12 回合</code>；<b>棋盘一旦填满，财年立即结算</b>。</li>
       <li>流程：打出 1–3 张地块 → 购入至多 3 股 → 补 1 张牌。</li>
       <li>两格以上连通即<b>建链</b>，开业者获赠该公司 1 股（库存无股则没有）；接 1 家并入，接 2 家以上触发<b>并购</b>。</li>
       <li>并购：规模大者存续，多数股 <code>10×股价</code>、少数股 <code>5×股价</code>；被并购方股份 <code>2:1</code> 转换，余数折现。</li>
@@ -3194,7 +3522,7 @@ function showRules(){
     <h4>利息与稀有度</h4>
     <ul>
       <li>年终持仓清算要付 <b>8% 手续费</b>——囤股到年底不是免费变现，这也是现金的主要收口之一。</li>
-      <li>遗物分普通／稀有／传奇三档，<b>槽位只有 5 个</b>，买了就占位，得取舍。</li>
+      <li>遗物分普通／稀有／传奇三档，<b>槽位只有 5 个</b>；<b>满格后仍可购入</b>——弹窗选择替换掉一件持有遗物（被替换的立即失去效果，不可恢复）。一次性遗物用完直接腾出空位，当年即可补购。</li>
       <li>传奇遗物：国会游说（全倍率 ×1.5）、做空机构（每次并购额外按被并购方规模给 DP）。</li>
     </ul>
     <h4>新闻事件</h4>
@@ -3209,6 +3537,20 @@ function showRules(){
       <li>现金不足时会弹窗让你选择：<b>按市价卖出持股</b> / <b>向银行借款</b>（计息） / <b>先记账</b>（年末一次性扣款），也可以 <b>商业认输</b> 直接以破产结束本局。</li>
       <li>现金因此不是用来囤的，而是下一回合的履约准备。</li>
     </ul>
+    <h4>多人同屏（本地热座）</h4>
+    <ul>
+      <li>主页「多人游戏」：预设 1–4 人，或<b>自定义座位</b>——最多 8 个位置，每个位置可设为真人 / AI / 空位，真人与 AI 可以任意穿插。</li>
+      <li>每个人的<b>现金、手牌、持股、净资产独立</b>；遗物、债务、理财与债券为<b>桌面共担</b>，由 1 号位（首个真人座位）采购与结算。</li>
+      <li>银行按钮只在 1 号位回合出现；AI 抽贷也只针对 1 号位。每个真人各自打满 12 回合 / 财年，回到 1 号位且全员用尽即结算。</li>
+      <li>胜负：所有人一起朝共享 DP 目标推进；终局时按净资产排名分高下（经典模式直接排名）。</li>
+    </ul>
+    <h4>创意工坊（Mod）</h4>
+    <ul>
+      <li>主页「创意工坊」：内置 4 个 Mod（豪赌之夜 / 极速财年 / 荒野绞杀 / 大都会），也可导入自定义 Mod。</li>
+      <li>两种导入方式：把 JSON 放进游戏目录的 <code>mods/</code> 文件夹（网页 / 桌面版自动扫描加载），或游戏内粘贴 / 选文件导入（存本地）。</li>
+      <li>Mod 规则补丁可改：起始现金、初始债务、财年回合、DP 目标、AI 现金与强度、棋盘尺寸、单链股数、购股上限等。</li>
+      <li><b>Mod 全自由开局</b>：点开始直接按 Mod 规则开打，不再选难度；人数最多 8 人，与本地多人完全兼容。</li>
+    </ul>
     <h4>战争迷雾</h4>
     <ul>
       <li>你看不到对手的持股与总资产，只能看到其<b>上回合结束时的现金</b>。</li>
@@ -3216,7 +3558,7 @@ function showRules(){
     </ul>
     <h4>财年结算与构筑</h4>
     <ul>
-      <li>达标后，持仓按现价自动清算为现金，进入董事会：从 3 件遗物中挑 1 件。</li>
+      <li>达标后，持仓按现价自动清算为现金，进入董事会：3 件候选中最多购入 <code>2 件</code>（可花现金刷新候选）；多人局由 1 号位代为采购，遗物全员共享。</li>
       <li>遗物分三类：资源（现金/手牌/购股上限）、倍率（乘在 DP 上）、规则（解除迷雾、放宽安全线、改换股比例，以及<b>一次性技能</b>：敌意收购、断贷施压、白手套挡调查）。</li>
       <li>目标逐年 ×1.38（再乘模式系数：稳健 ×1.12、负债/地狱 ×1.28）：第 1 财年 6,000 DP，第 2 财年约 8,500，第 3 财年约 11,500，第 4 财年约 16,000……</li>
     </ul>
@@ -3229,7 +3571,7 @@ function showRules(){
 
 /* ---------- 关于：项目仓库与发行信息 ---------- */
 const REPO_URL = 'https://github.com/lightningmc418/bingo-ma';
-const ABOUT_VERSION = 'v0.53';
+const ABOUT_VERSION = 'v0.60';
 function showAbout(){
   const ov = document.createElement('div'); ov.className = 'overlay';
   const m = document.createElement('div'); m.className = 'modal';
@@ -3237,13 +3579,24 @@ function showAbout(){
   <div class="m-title">关于 · 宾果 / M&A</div>
   <div class="m-sub">基于经典桌游 Acquire 的 Roguelike 商业大亨 · ${ABOUT_VERSION}</div>
   <div class="rules-txt">
+    <h4>本版本亮点</h4>
+    <ul>
+      <li><b>本地多人</b>：最多 8 座位，真人 / AI 任意搭配，同屏轮流竞速</li>
+      <li><b>创意工坊</b>：mods 文件夹一键加载 + 自定义 Mod 导入，规则全自由开局</li>
+      <li><b>拟物棋盘</b>：皮革桌面 + 木框 + 凹槽/落砖/楼群三级立体层次，行列刻字</li>
+      <li><b>竖屏全面适配</b>：连点购股不回顶、顶栏重排、技能按钮进玩家卡</li>
+      <li><b>遗物满格替换购买</b>与一次性技能快捷按钮</li>
+    </ul>
+    <h4>项目信息</h4>
     <ul>
       <li>项目仓库：<a href="${REPO_URL}" target="_blank" rel="noopener" style="color:var(--gold)">${REPO_URL}</a></li>
       <li>网页版：<a href="https://lightningmc418.github.io/bingo-ma/" target="_blank" rel="noopener" style="color:var(--gold)">lightningmc418.github.io/bingo-ma</a></li>
-      <li>安装包：仓库 <b>Releases</b> 页下载 Windows exe 与 Android apk</li>
-      <li>源码结构：单文件 HTML 游戏本体 + Tauri 2 双端工程 + CI 自动构建</li>
+      <li>安装包：仓库 <b>Releases</b> 页下载 Windows exe 与 Android apk（CI 自动构建）</li>
+      <li>源码结构：<code>src/</code> 模块化源码（24 个 JS 模块 + HTML/CSS 壳）→ <code>build_game.py</code> 拼接单文件 → <code>publish.py</code> 一键发版；Tauri 2 双端工程 + GitHub Actions</li>
+      <li>后端接口预留：<code>NetAPI</code>（本地热座已实现，云端多人只需实现同一接口）</li>
+      <li>制作工具：WorkBuddy Agent 结对开发</li>
     </ul>
-    <p style="font-size:11.5px;color:var(--muted)">规则原型来自 Acquire Standard © 其权利人；本作 仅作学习与娱乐用途。</p>
+    <p style="font-size:11.5px;color:var(--muted)">规则原型来自 Acquire Standard © 其权利人；本作仅作学习与娱乐用途。</p>
   </div>
   <div class="m-close"><button class="btn primary" id="abOk">明白了</button></div>`;
   ov.appendChild(m); document.body.appendChild(ov);
@@ -3359,6 +3712,9 @@ function showHome(){
   hm.style.display = '';
   startHomeRain();
 }
+
+;
+/* ===== 胜利/烟花 ===== */
 /* ---------- 胜利 ---------- */
 function showFinale(net, div, liq, tycoon, line){
   const ov = document.createElement('div'); ov.className = 'overlay';
@@ -3457,6 +3813,8 @@ function fireworks(ms){
   _fxRaf = requestAnimationFrame(loop);
 }
 
+;
+/* ===== 模式选择/银行/敌意收购 ===== */
 /* ---------- 模式选择 ---------- */
 function showModeSelect(){
   const ov = document.createElement('div'); ov.className = 'overlay';
@@ -3484,7 +3842,7 @@ function showModeSelect(){
            <span>信用 <b>${md.credit}</b></span>
            <span>成就线 <b>${money(md.winNet)}</b></span>`}</div>
       <div class="md-go">开始</div>`;
-    card.onclick = () => { ov.remove(); newRun(md.id); };
+    card.onclick = () => { ov.remove(); newRun(md.id, PENDING_HUMANS || 1); PENDING_HUMANS = 1; };
     grid.appendChild(card);
   });
   ov.appendChild(m); document.body.appendChild(ov);
@@ -3642,6 +4000,7 @@ function doSqueeze(p){
   p.squeeze = 3;
   p.noLiquidate = true;
   RUN.squeezedName = p.name;
+  unlock('squeeze_use');
   addLog(`<b>断贷施压</b>：使用一次性技能切断 ${p.name} 的融资渠道，本回合运营成本 ×3 且不得购股与抛股补缴`);
   toast(`断贷：${p.name} 本回合融资被切断`);
   renderAll();
@@ -3652,6 +4011,7 @@ async function doHostile(survId, absId){
   if (!hasRelic('hostile')) return;
   RUN.relics = RUN.relics.filter(x => x !== 'hostile');      // 一次性：用后消失
   RUN.hostileUsed++;
+  if (RUN.hostileUsed >= 2) unlock('hostile2');
   RUN.hostileThisTurn = true;
   unlock('hostile');
   let inv;
@@ -3669,6 +4029,8 @@ async function doHostile(survId, absId){
   renderAll();
 }
 
+;
+/* ===== 财年结算/商店/终局 ===== */
 /* ---------- 财年结算 / 商店 / 终局 ---------- */
 function showYearEnd(ok, liq, div){
   const ov = document.createElement('div'); ov.className = 'overlay';
@@ -3709,7 +4071,6 @@ function drawOffers(pool, n){
   return out;
 }
 function showShop(){
-  const slotsLeft = RELIC_SLOTS - RUN.relics.length;
   let bought = 0, rerolls = 0;
   const MAXBUY = 2;
   const rerollCost = () => 500 + 350 * rerolls + 150 * (RUN.year - 1);
@@ -3730,12 +4091,12 @@ function showShop(){
 
   function paint(){
     const cash = S.players[0].cash;
-    const free = slotsLeft - bought;
+    const free = RELIC_SLOTS - RUN.relics.length;   // 实时计算：一次性遗物用完会腾出空位
     const cost = rerollCost();
-    const canReroll = free > 0 && cash >= cost && RELICS.some(r => !RUN.relics.includes(r.id));
-    sub.textContent = slotsLeft <= 0
-      ? `遗物槽已满（${RELIC_SLOTS}/${RELIC_SLOTS}），本财年无法再购入`
-      : `遗物槽 ${RUN.relics.length}/${RELIC_SLOTS} ｜ 最多购入 ${Math.min(MAXBUY, free)} 件 ｜ 持有 ${money(cash)}`;
+    const canReroll = cash >= cost && bought < MAXBUY && offers.length;
+    sub.textContent = free <= 0
+      ? `遗物槽已满 ${RELIC_SLOTS}/${RELIC_SLOTS} ｜ 可购入新遗物并替换持有的 ｜ 持有 ${money(cash)}`
+      : `遗物槽 ${RUN.relics.length}/${RELIC_SLOTS} ｜ 本次采购还可购 ${Math.max(0, MAXBUY - bought)} 件 ｜ 持有 ${money(cash)}`;
     reBtn.textContent = `刷新 · ${money(cost)}`;
     reBtn.style.opacity = canReroll ? '1' : '.4';
 
@@ -3747,37 +4108,76 @@ function showShop(){
     offers.forEach(r => {
       const owned = RUN.relics.includes(r.id);
       const price = Math.round(relicPrice(r) * (1 + 0.6 * bought));
-      const ok = free > 0 && !owned && cash >= price;
+      const full = free <= 0;
+      const quota = bought >= MAXBUY;
+      const ok = !owned && !quota && cash >= price;
       const card = document.createElement('button');
       card.className = 'relic-card t-' + r.tag + ' r-' + r.rarity;
       if (!ok) card.style.opacity = '.45';
+      const pickTxt = owned ? '已购入'
+        : quota ? '本次采购额度已用完'
+        : full ? (cash >= price ? '替换持有遗物 · ' + money(price) : '现金不足')
+        : (cash >= price ? '购入 · ' + money(price) : '现金不足');
       card.innerHTML = `<div class="rc-tag">${RARITY_NAME[r.rarity]} · ${r.tag}</div>
         <div class="rc-ic">${r.short}</div>
         <div class="rc-name">${r.name}</div>
         <div class="rc-desc">${r.desc}</div>
-        <div class="rc-pick">${owned ? '已购入' : (free <= 0 ? '槽位已满' : (cash >= price ? '购入 · ' + money(price) : '现金不足'))}</div>`;
+        <div class="rc-pick">${pickTxt}</div>`;
       card.onclick = () => {
-        if (owned) return;
-        if (free <= 0) { toast('遗物槽已满，需取舍'); return; }
+        if (owned || quota) return;
         if (S.players[0].cash < price) { toast('现金不足'); return; }
-        S.players[0].cash -= price;
-        S.carryCash = S.players[0].cash;
-        RUN.relics.push(r.id);
-        bought++;
-        addLog(`<b>购入遗物</b>：${r.name}（${RARITY_NAME[r.rarity]}，${money(price)}）`);
-        offers = offers.filter(x => x.id !== r.id);
-        paint();
+        if (full) { askReplace(r, price); return; }
+        doBuy(r, price);
       };
       grid.appendChild(card);
     });
+  }
+
+  function doBuy(r, price, replaced){
+    S.players[0].cash -= price;
+    S.carryCash = S.players[0].cash;
+    RUN.relics.push(r.id);
+    if (RUN.relics.length >= RELIC_SLOTS) unlock('relicfull');
+    bought++;
+    addLog(`<b>购入遗物</b>：${r.name}（${RARITY_NAME[r.rarity]}，${money(price)}）${replaced ? '，替换 ' + replaced : ''}`);
+    offers = offers.filter(x => x.id !== r.id);
+    paint();
+  }
+
+  /* 满格时：选择要替换掉的持有遗物 */
+  function askReplace(newRelic, price){
+    const rov = document.createElement('div'); rov.className = 'overlay';
+    const rm = document.createElement('div'); rm.className = 'modal';
+    rm.innerHTML = `<div class="m-title">替换遗物</div>
+      <div class="m-sub">装备 <b>${newRelic.name}</b> 需要移除一件持有遗物（移除后立即失去效果，不可恢复）</div>
+      <div class="shop-grid" id="repGrid"></div>
+      <div class="m-close"><button class="btn" id="repCancel">取消</button></div>`;
+    const rg = rm.querySelector('#repGrid');
+    RUN.relics.forEach(id => {
+      const r = RELIC_MAP[id]; if (!r) return;
+      const card = document.createElement('button');
+      card.className = 'relic-card t-' + r.tag + ' r-' + r.rarity;
+      card.innerHTML = `<div class="rc-tag">${RARITY_NAME[r.rarity]} · ${r.tag}</div>
+        <div class="rc-ic">${r.short}</div>
+        <div class="rc-name">${r.name}</div>
+        <div class="rc-desc">${r.desc}</div>
+        <div class="rc-pick">移除并装备新遗物</div>`;
+      card.onclick = () => {
+        RUN.relics = RUN.relics.filter(x => x !== id);
+        rov.remove();
+        doBuy(newRelic, price, r.name);
+      };
+      rg.appendChild(card);
+    });
+    rov.appendChild(rm); document.body.appendChild(rov);
+    rm.querySelector('#repCancel').onclick = () => rov.remove();
+    rov.onclick = e => { if (e.target === rov) rov.remove(); };
   }
   paint();
   ov.appendChild(m); document.body.appendChild(ov);
 
   reBtn.onclick = () => {
     const cost = rerollCost();
-    const free = slotsLeft - bought;
-    if (free <= 0) return toast('遗物槽已满，无需刷新');
     if (S.players[0].cash < cost) return toast('现金不足，无法刷新');
     S.players[0].cash -= cost;
     S.carryCash = S.players[0].cash;
@@ -3827,6 +4227,8 @@ function showSettle(){
   m.querySelector('#stClose').onclick = () => ov.remove();
 }
 
+;
+/* ===== 事件绑定/启动 ===== */
 /* ---------- 事件绑定 ---------- */
 $('#btnRules').onclick = showRules;
 $('#btnAbout').onclick = showAbout;
@@ -3836,11 +4238,11 @@ $('#btnHome').onclick = () => {
     showHome();
   }
 };
-$('#btnBank').onclick = showBank;
+/* 银行入口已移至行动区（结束出牌/结束回合按钮旁），由 renderActions 绑定 */
 $('#btnNew').onclick = () => { if (confirm('重开一局？当前进度将清空。')) { document.querySelectorAll('.overlay').forEach(o => o.remove()); showModeSelect(); } };
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') return;
-  if (e.code === 'Space' && S.turn === 0 && !S.busy && !S.over && !S.resolving) { e.preventDefault(); if (S.phase === 'play') { S.phase = 'buy'; renderAll(); } else finishTurn(); }
+  if (e.code === 'Space' && isHumanTurn() && !S.busy && !S.over && !S.resolving) { e.preventDefault(); if (S.phase === 'play') { S.phase = 'buy'; renderAll(); } else finishTurn(); }
 });
 
 /* ---------- 主页按钮 ---------- */
@@ -3848,16 +4250,33 @@ document.addEventListener('keydown', e => {
   const s1 = document.getElementById('hmStart');
   const s2 = document.getElementById('hmAch');
   const s3 = document.getElementById('hmRules');
-  if (s1) s1.onclick = () => { hideHome(); showModeSelect(); };
+  const sN = document.getElementById('hmNet');
+  const sT = document.getElementById('hmStory');
+  const sW = document.getElementById('hmWorkshop');
+  if (s1) s1.onclick = () => { hideHome(); PENDING_HUMANS = 1; PENDING_MOD = null; showModeSelect(); };
   if (s2) s2.onclick = () => showAchievements();
   if (s3) s3.onclick = () => showRules();
+  if (sN) sN.onclick = () => { hideHome(); showNetLobby(); };
+  if (sT) sT.onclick = () => {
+    // 剧情模式占位：章节化关卡（预设棋局 + 剧情文本 + 通关条件），规划中
+    const ov = document.createElement('div'); ov.className = 'overlay';
+    const m = document.createElement('div'); m.className = 'modal';
+    m.style.maxWidth = '460px';
+    m.innerHTML = `<div class="m-title">剧情模式</div>
+      <div class="m-sub">章节化关卡正在筹备：预设棋局、剧情演出与专属通关条件。<br>敬请期待后续版本。</div>
+      <div class="m-close"><button class="btn primary" id="spOk">好的</button></div>`;
+    ov.appendChild(m); document.body.appendChild(ov);
+    m.querySelector('#spOk').onclick = () => ov.remove();
+    ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  };
+  if (sW) sW.onclick = () => { hideHome(); showWorkshop(); };
   const s4 = document.getElementById('hmAbout');
   if (s4) s4.onclick = () => showAbout();
 })();
 
 /* AI 回合中点击/触摸屏幕 → 加速剩余动画 */
 document.addEventListener('pointerdown', () => {
-  if (S.busy && S.turn !== 0) S.fastAI = true;
+  if (S.busy && !isHumanTurn()) S.fastAI = true;
 }, { passive: true });
 
 /* ---------- 启动 ---------- */
@@ -3865,6 +4284,392 @@ initDrag();
 newRun('normal');     // 先铺好牌桌作为背景，主页盖在上面
 initLayout();
 showHome();
+
+;
+/* ===== 网络接口层：本地多人现在直连本地状态；未来云端接入只需实现同一接口 ===== */
+/* ---------- 后端接口预留（云端多人/云存档的接缝） ----------
+   未来接入云端服务器时，实现 CloudNet 的三个方法并替换 NetAPI.driver：
+   1. createRoom(opts)  → 服务端建房，返回 { roomId, seat }
+   2. joinRoom(roomId)  → 加入房间，返回 { seat, players }
+   3. syncState(state)  → 推送本地行动；服务端广播给其他座位
+   客户端其余代码只依赖 NetAPI 暴露的事件（onSeatTurn / onStateUpdate），
+   不感知传输方式（本地热座 / WebSocket / HTTP 轮询）。
+*/
+const NetAPI = {
+  driver: 'local',                       // 'local' = 本地热座；未来 'cloud'
+  roomId: null,
+  seat: 0,
+
+  async createRoom(opts){
+    // 本地多人：无需建房，直接返回
+    this.driver = 'local';
+    this.roomId = null;
+    this.seat = 0;
+    return { ok:true, roomId:null, seat:0, driver:this.driver };
+  },
+  async joinRoom(/* roomId */){
+    return { ok:false, error:'本地模式无需加入房间；云端房间功能尚未开通' };
+  },
+  async syncState(/* state */){
+    return { ok:true };                  // 本地热座：状态就在内存里，无需同步
+  },
+  onSeatTurn(/* cb */){},                // 云端模式：远端玩家行动到达时回调
+  onStateUpdate(/* cb */){},
+};
+
+/* ---------- 多人大厅 ---------- */
+function showNetLobby(){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.style.maxWidth = '560px';
+  m.innerHTML = `<div class="m-title">多人游戏 · 本地同屏</div>
+    <div class="m-sub">同一台设备轮流操作。每个人的现金 / 手牌 / 持股独立，遗物与债务为团队共担（由 1 号位采购与结算），AI 座位自动减少。</div>
+    <div class="m-note" style="margin:10px 0">
+      <div style="font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:6px">选择人类玩家数</div>
+      <div id="humGrid" style="display:flex;gap:10px;justify-content:center"></div>
+    </div>
+    <div class="m-note" style="font-size:11px;color:var(--muted)">
+      联机规划：当前为本地热座，后端接口（NetAPI）已预留 —— 之后接入云端服务器即可升级为在线多人，游戏逻辑不用重写。
+    </div>
+    <div class="m-close">
+      <button class="btn" id="lbCancel">取消</button>
+      <button class="btn primary" id="lbNext">选择开局模式 →</button>
+    </div>`;
+  ov.appendChild(m); document.body.appendChild(ov);
+  const grid = m.querySelector('#humGrid');
+  let picked = 2;
+  [2, 3, 4].forEach(n => {
+    const b = document.createElement('button');
+    b.className = 'btn' + (n === picked ? ' primary' : '');
+    b.textContent = n + ' 人';
+    b.onclick = () => {
+      picked = n;
+      grid.querySelectorAll('.btn').forEach(x => x.classList.remove('primary'));
+      b.classList.add('primary');
+    };
+    grid.appendChild(b);
+  });
+  m.querySelector('#lbNext').onclick = () => {
+    PENDING_HUMANS = picked;
+    ov.remove();
+    showModeSelect();
+  };
+  m.querySelector('#lbCancel').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+}
+
+;
+/* ===== 创意工坊（全屏拟物大厅，SC2 游戏大厅网格排版）===== */
+/* ---------- Mod 数据源（三级） ----------
+   1. mods/ 文件夹（在线网页版 & 桌面版自动 fetch 加载 —— 类似 MC 的 mods 文件夹丢文件）
+   2. 构建时嵌入副本（单文件直开时兜底，build_game.py 扫描 mods/ 注入）
+   3. 用户导入（游戏内导入 JSON / 文件，存 localStorage）
+   Mod JSON 字段：id/name/author/version/desc/players/rules(规则补丁)，示例见 mods/mod-vegas.json
+*/
+const EMBEDDED_MODS = [{"id": "mod-bigboard", "name": "大都会", "author": "官方", "version": "1.0", "desc": "14×10 大棋盘 + 单链 30 股。更多连锁、更长的战线。", "players": 4, "rules": {"board": [14, 10], "shareCap": 30}, "_file": "mod-bigboard.json"}, {"id": "mod-sprint", "name": "极速财年", "author": "官方", "version": "1.0", "desc": "每财年只有 8 个回合，目标线下调 20%。节奏拉满，落子即决策。", "players": 4, "rules": {"turnsPerYear": 8, "targetMul": 0.8}, "_file": "mod-sprint.json"}, {"id": "mod-vegas", "name": "豪赌之夜", "author": "官方", "version": "1.0", "desc": "起始现金翻倍、债务减半，AI 的钱包也鼓了 40%。更快的连锁扩张，更凶的抢股大战。", "players": 4, "rules": {"cashMul": 2, "debtMul": 0.5, "aiCashMul": 1.4}, "_file": "mod-vegas.json"}, {"id": "mod-wildhunt", "name": "荒野绞杀", "author": "官方", "version": "1.0", "desc": "AI 现金 +60%、强度拉满，DP 目标 +10%。为老手准备的无情棋局。", "players": 1, "rules": {"aiCashMul": 1.6, "aiSkill": 5, "targetMul": 1.1}, "_file": "mod-wildhunt.json"}];
+let FOLDER_MODS = [];                    // mods/ 文件夹在线加载结果
+let USER_MODS = [];
+try { USER_MODS = JSON.parse(localStorage.getItem('bm_mods') || '[]'); } catch(e) { USER_MODS = []; }
+
+/* 扫描游戏目录的 mods/ 文件夹（file:// 直开会失败，静默降级到嵌入副本） */
+async function loadModsFolder(){
+  try {
+    const idx = await fetch('./mods/index.json', { cache:'no-store' });
+    if (!idx.ok) throw new Error('no index');
+    const manifest = await idx.json();
+    const names = manifest.mods || [];
+    const loaded = await Promise.all(names.map(async n => {
+      try {
+        const r = await fetch('./mods/' + n, { cache:'no-store' });
+        if (!r.ok) return null;
+        const md = await r.json();
+        md._file = n;
+        md._folder = true;
+        return md;
+      } catch(e) { return null; }
+    }));
+    FOLDER_MODS = loaded.filter(Boolean);
+  } catch(e) { FOLDER_MODS = []; }
+  return FOLDER_MODS;
+}
+function folderModsLive(){ return FOLDER_MODS.length > 0; }
+
+/* 三级合并：文件夹（最高优先） > 嵌入副本 > 用户导入；按 id 去重 */
+function allMods(){
+  const seen = new Set(), out = [];
+  for (const md of FOLDER_MODS.concat(EMBEDDED_MODS).concat(USER_MODS)) {
+    if (seen.has(md.id)) continue;
+    seen.add(md.id);
+    out.push(md);
+  }
+  return out;
+}
+function saveUserMods(){ localStorage.setItem('bm_mods', JSON.stringify(USER_MODS)); }
+
+/* 把 Mod 规则补丁应用到开局模式（返回补丁后的模式副本，不动原模式） */
+function applyModToMode(mode, mod){
+  const m = Object.assign({}, mode);
+  const r = (mod && mod.rules) || {};
+  if (r.cashMul != null) m.cash = Math.round((mode.cash || 5000) * r.cashMul);
+  if (r.debtMul != null && mode.debt) m.debt = Math.round(mode.debt * r.debtMul);
+  if (r.creditMul != null) m.credit = Math.round((mode.credit || 300) * r.creditMul);
+  if (r.targetMul != null) m.targetMul = (mode.targetMul || 1) * r.targetMul;
+  if (r.aiCashMul != null) m.aiCash = Math.round((mode.aiCash || 5000) * r.aiCashMul);
+  if (r.aiSkill != null) m.aiSkill = r.aiSkill;
+  if (r.turnsPerYear != null) m.turnsPerYear = r.turnsPerYear;
+  return m;
+}
+
+/* ---------- 全屏拟物大厅 ---------- */
+const WS_HERO_COLS = [['#a8822f', '#6e5a40'], ['#3e7a3e', '#2c5230'], ['#b03a2e', '#7a2a20'], ['#4a7fb5', '#2f5580'], ['#7d5aa0', '#57406e']];
+function wsHeroCol(md){
+  let h = 0;
+  for (const ch of md.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return WS_HERO_COLS[h % WS_HERO_COLS.length];
+}
+let _wsSel = null, _wsFilter = 'all', _wsHumans = 1, _wsSeats = null;
+async function showWorkshop(){
+  await loadModsFolder();                       // 每次进入工坊都扫一遍 mods/ 文件夹（丢文件即生效）
+  if (!_wsSel || !allMods().some(x => x.id === _wsSel)) {
+    _wsSel = (allMods()[0] || {}).id || null;
+  }
+  const ov = document.createElement('div');
+  ov.className = 'ws-full';
+  ov.innerHTML = `
+    <div class="ws-top">
+      <span class="ws-logo">创 意 工 坊</span>
+      <span class="ws-top-sub">基于原版画风的新玩法 · 丢进 mods 文件夹即自动加载</span>
+      <span class="ws-folder-state" id="wsFolderState"></span>
+    </div>
+    <div class="ws-body">
+      <div class="ws-main">
+        <div class="ws-tabs">
+          <button class="ws-tab" data-f="all">全 部</button>
+          <button class="ws-tab" data-f="official">内 置</button>
+          <button class="ws-tab" data-f="custom">自定义</button>
+        </div>
+        <div class="ws-grid" id="wsList"></div>
+        <div class="ws-import-row">
+          <button class="btn" id="wsImportBtn">＋ 导入 Mod</button>
+          <button class="btn" id="wsRefresh">↻ 扫描文件夹</button>
+        </div>
+        <div class="ws-import-box" id="wsImportBox" style="display:none">
+          <textarea id="wsJson" class="ws-json" rows="6" placeholder='粘贴 Mod JSON，例如：{"id":"my-mod","name":"我的模组","rules":{"cashMul":3}}'></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+            <input type="file" id="wsFile" accept=".json,application/json" style="display:none">
+            <button class="btn" id="wsFromFile">从文件载入</button>
+            <button class="btn primary" id="wsDoImport">注册 Mod</button>
+          </div>
+        </div>
+        <div class="ws-folder-hint">Mod 文件夹：把 JSON 放进游戏目录的 mods/ 文件夹（网页 / 桌面版自动扫描），或在上方直接导入。</div>
+      </div>
+      <div class="ws-side">
+        <div class="ws-detail" id="wsDetail"></div>
+        <div class="ws-bottom-btns">
+          <button class="btn" id="wsBack" style="flex:1">返回主页</button>
+          <button class="btn primary" id="wsStart" style="flex:1.4">开始游戏 →</button>
+        </div>
+      </div>
+    </div>
+    <div class="ws-bottom">
+      <div class="ws-humans">
+        <span>玩家数</span>
+        <div id="wsHumBtns"></div>
+        <span class="ws-seat-sum" id="wsSeatSum"></span>
+      </div>
+      <div class="ws-bottom-btns"></div>
+    </div>`;
+  document.body.appendChild(ov);
+
+  function modSrc(md){
+    if (FOLDER_MODS.some(x => x.id === md.id)) return ['mods 文件夹', 'fo'];
+    if (md.builtin || EMBEDDED_MODS.some(x => x.id === md.id)) return ['内置', 'bi'];
+    return ['自定义', 'us'];
+  }
+  function paintList(){
+    const list = ov.querySelector('#wsList');
+    list.innerHTML = '';
+    const isOfficial = md => md.builtin || EMBEDDED_MODS.some(x => x.id === md.id) || FOLDER_MODS.some(x => x.id === md.id);
+    allMods().filter(md => _wsFilter === 'all'
+      || (_wsFilter === 'official' && isOfficial(md))
+      || (_wsFilter === 'custom' && !isOfficial(md)))
+      .forEach(md => {
+      const [srcName, srcCls] = modSrc(md);
+      const [c1, c2] = wsHeroCol(md);
+      const card = document.createElement('button');
+      card.className = 'ws-card' + (md.id === _wsSel ? ' sel' : '');
+      card.innerHTML = `<div class="ws-cover" style="background:linear-gradient(135deg,${c1},${c2})"><span>${md.name.slice(0, 2)}</span><i class="ws-tag ${srcCls}">${srcName}</i></div>
+        <div class="ws-card-name">${md.name}</div>
+        <div class="ws-card-sub">${md.author} · ${md.players || 1} 人</div>`;
+      card.onclick = () => { _wsSel = md.id; _wsHumans = Math.max(1, Math.min(4, md.players || 1)); paintList(); paintDetail(); paintHumans(); };
+      list.appendChild(card);
+    });
+    if (!list.children.length) list.innerHTML = '<div class="ws-empty">没有符合条件的模组</div>';
+  }
+  function paintDetail(){
+    const md = allMods().find(x => x.id === _wsSel);
+    const d = ov.querySelector('#wsDetail');
+    if (!md) { d.innerHTML = '<div class="ws-empty">左侧选择一个模组</div>'; return; }
+    const rs = md.rules || {};
+    const rows = [
+      ['起始现金', rs.cashMul ? '×' + rs.cashMul : '—'],
+      ['初始债务', rs.debtMul ? '×' + rs.debtMul : '—'],
+      ['财年回合', rs.turnsPerYear || '—'],
+      ['DP 目标', rs.targetMul ? '×' + rs.targetMul : '—'],
+      ['AI 现金', rs.aiCashMul ? '×' + rs.aiCashMul : '—'],
+      ['AI 强度', rs.aiSkill || '—'],
+      ['棋盘', rs.board ? rs.board[0] + '×' + rs.board[1] : '—'],
+      ['单链股数', rs.shareCap || '—'],
+      ['购股上限', rs.buyMax || '—'],
+    ];
+    const [srcName] = modSrc(md);
+    const [c1, c2] = wsHeroCol(md);
+    d.innerHTML = `<div class="ws-head">
+        <div class="ws-hero" style="background:linear-gradient(135deg,${c1},${c2})"><span>${md.name.slice(0, 2)}</span></div>
+        <div>
+          <div class="ws-name">${md.name}</div>
+          <div class="ws-author">作者 ${md.author} · v${md.version} · ${srcName} · 建议 ${md.players || 1} 人</div>
+        </div>
+      </div>
+      <div class="ws-desc">${md.desc || ''}</div>
+      <div class="ws-rules"><div class="ws-rules-t">规 则 补 丁</div>
+        ${rows.map(([k, v]) => `<div class="ws-rule"><span>${k}</span><b>${v}</b></div>`).join('')}
+      </div>
+      ${(!md.builtin && !EMBEDDED_MODS.some(x => x.id === md.id) && !md._folder) ? `<button class="btn ws-del" id="wsDel">删除此 Mod</button>` : ''}
+      ${md._file ? `<div class="ws-file">文件：mods/${md._file}</div>` : ''}`;
+    const del = d.querySelector('#wsDel');
+    if (del) del.onclick = () => {
+      USER_MODS = USER_MODS.filter(x => x.id !== md.id);
+      saveUserMods();
+      if (_wsSel === md.id) _wsSel = (allMods()[0] || {}).id || null;
+      paintList(); paintDetail();
+    };
+  }
+  function paintHumans(){
+    const hb = ov.querySelector('#wsHumBtns');
+    hb.innerHTML = '';
+    [1, 2, 3, 4].forEach(n => {
+      const b = document.createElement('button');
+      b.className = 'btn' + (!_wsSeats && n === _wsHumans ? ' primary' : '');
+      b.style.padding = '5px 13px';
+      b.textContent = n + ' 人';
+      b.onclick = () => { _wsSeats = null; _wsHumans = n; paintHumans(); };
+      hb.appendChild(b);
+    });
+    const cb = document.createElement('button');
+    cb.className = 'btn' + (_wsSeats ? ' primary' : '');
+    cb.style.padding = '5px 13px';
+    cb.textContent = '自定义';
+    cb.onclick = () => showSeatEditor();
+    hb.appendChild(cb);
+    const sum = ov.querySelector('#wsSeatSum');
+    if (_wsSeats) {
+      const h = _wsSeats.filter(s => s === 'human').length;
+      const a = _wsSeats.filter(s => s === 'ai').length;
+      sum.textContent = `真人 ${h} · AI ${a}`;
+    } else {
+      sum.textContent = '';
+    }
+  }
+  /* 座位编辑器：最多 8 位，每个位置独立配置 真人 / AI / 空位 */
+  function showSeatEditor(){
+    const draft = (_wsSeats || ['human', 'human', 'ai', 'ai']).slice(0, 8);
+    while (draft.length < 8) draft.push('empty');
+    const eov = document.createElement('div'); eov.className = 'overlay';
+    const em = document.createElement('div'); em.className = 'modal';
+    em.style.maxWidth = '460px';
+    em.innerHTML = `<div class="m-title">自定义座位</div>
+      <div class="m-sub">最多 8 个位置，每个位置可设为真人（同屏轮流）或 AI，空位则不参与对局。至少需要 1 名真人。</div>
+      <div class="seat-list" id="seatList"></div>
+      <div class="m-close">
+        <button class="btn" id="seatCancel">取消</button>
+        <button class="btn primary" id="seatOk">确定</button>
+      </div>`;
+    eov.appendChild(em); document.body.appendChild(eov);
+    const list = em.querySelector('#seatList');
+    const KIND = [['human', '真人'], ['ai', 'AI'], ['empty', '空位']];
+    function paint(){
+      list.innerHTML = '';
+      draft.forEach((k, i) => {
+        const row = document.createElement('div');
+        row.className = 'seat-row' + (k === 'empty' ? ' off' : '');
+        row.innerHTML = `<span class="seat-n">座位 ${i + 1}</span><div class="seat-opts"></div>`;
+        KIND.forEach(([v, label]) => {
+          const b = document.createElement('button');
+          b.className = 'btn seat-opt' + (k === v ? ' primary' : '');
+          b.style.padding = '5px 10px';
+          b.textContent = label;
+          b.onclick = () => { draft[i] = v; paint(); };
+          row.querySelector('.seat-opts').appendChild(b);
+        });
+        list.appendChild(row);
+      });
+    }
+    paint();
+    em.querySelector('#seatCancel').onclick = () => eov.remove();
+    em.querySelector('#seatOk').onclick = () => {
+      const used = draft.filter(k => k !== 'empty');
+      if (!used.some(k => k === 'human')) { toast('至少需要 1 名真人玩家'); return; }
+      _wsSeats = used.length ? used : null;
+      eov.remove();
+      paintHumans();
+    };
+    eov.onclick = e => { if (e.target === eov) eov.remove(); };
+  }
+  function paintFolderState(){
+    const el = ov.querySelector('#wsFolderState');
+    el.textContent = folderModsLive()
+      ? `mods 文件夹：已加载 ${FOLDER_MODS.length} 个`
+      : 'mods 文件夹：未检测到（使用内置副本）';
+  }
+  paintList(); paintDetail(); paintHumans(); paintFolderState();
+
+  ov.querySelectorAll('.ws-tab').forEach(t => {
+    t.classList.toggle('on', t.dataset.f === _wsFilter);
+    t.onclick = () => { _wsFilter = t.dataset.f; ov.querySelectorAll('.ws-tab').forEach(x => x.classList.toggle('on', x === t)); paintList(); };
+  });
+  const ibox = ov.querySelector('#wsImportBox');
+  ov.querySelector('#wsImportBtn').onclick = () => { ibox.style.display = ibox.style.display === 'none' ? 'block' : 'none'; };
+  ov.querySelector('#wsRefresh').onclick = async () => {
+    await loadModsFolder();
+    paintFolderState(); paintList(); paintDetail();
+    toast(folderModsLive() ? `mods 文件夹：加载 ${FOLDER_MODS.length} 个模组` : 'mods 文件夹未检测到（单文件模式用内置副本）');
+  };
+  ov.querySelector('#wsFromFile').onclick = () => ov.querySelector('#wsFile').click();
+  ov.querySelector('#wsFile').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { ov.querySelector('#wsJson').value = rd.result; };
+    rd.readAsText(f);
+  };
+  ov.querySelector('#wsDoImport').onclick = () => {
+    try {
+      const md = JSON.parse(ov.querySelector('#wsJson').value);
+      if (!md.id || !md.name) throw new Error('缺少 id 或 name 字段');
+      md.author = md.author || '自定义'; md.version = md.version || '1.0';
+      md.players = Math.max(1, Math.min(4, md.players || 1));
+      USER_MODS = USER_MODS.filter(x => x.id !== md.id);
+      USER_MODS.push(md);
+      saveUserMods();
+      _wsSel = md.id;
+      ibox.style.display = 'none';
+      ov.querySelector('#wsJson').value = '';
+      paintList(); paintDetail();
+      toast(`Mod「${md.name}」已注册`);
+    } catch(err) { toast('导入失败：' + err.message); }
+  };
+  ov.querySelector('#wsBack').onclick = () => { ov.remove(); showHome(); };
+  ov.querySelector('#wsStart').onclick = () => {
+    const md = allMods().find(x => x.id === _wsSel);
+    if (!md) return;
+    PENDING_MOD = md;
+    // Mod 全自由：跳过难度选择，直接按 Mod 规则开局（未自定义座位时按人数自动配 AI）
+    const seats = _wsSeats || null;
+    ov.remove();
+    newRun('normal', _wsHumans, seats);
+    _wsSeats = null;
+  };
+}
 </script>
 </body>
 </html>

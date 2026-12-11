@@ -1,0 +1,6 @@
+{
+  "id": "mod-bigboard", "name": "大都会", "author": "官方", "version": "1.0",
+  "desc": "14×10 大棋盘 + 单链 30 股。更多连锁、更长的战线。",
+  "players": 4,
+  "rules": { "board": [14, 10], "shareCap": 30 }
+}
