@@ -46,3 +46,12 @@ python tools/sign_release.py <apk路径>
 - `keystore/bingo-ma-release.keystore` + `keystore/credentials.txt` 是发布密钥，**务必本地备份**
 - 所有版本更新必须用同一把密钥签名，否则老用户无法覆盖安装
 - 密钥**绝不**提交到仓库或发给任何人
+
+## 快速发版
+
+```bash
+# 改 acquire-rogue.html 后：
+python tools/publish.py              # 只更新网页版
+python tools/publish.py v0.51        # 更新网页版 + CI 出安装包
+python tools/sign_release.py --latest # CI 完成后签名 apk
+```
