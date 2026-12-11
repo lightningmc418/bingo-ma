@@ -1,0 +1,81 @@
+name: Release 双端安装包 (exe + apk)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  desktop:
+    name: Windows exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: dtolnay/rust-toolchain@stable
+      - name: 生成应用图标
+        run: |
+          pip install pillow
+          python tools/make_icon.py
+          set ICON_FONT=C:/Windows/Fonts/msyhbd.ttc
+          python tools/make_icon.py
+        shell: cmd
+        working-directory: .
+      - name: 派生全套图标
+        working-directory: app
+        run: npx tauri icon ../tools/icon-src.png
+      - name: 安装前端依赖
+        working-directory: app
+        run: npm install
+      - name: 构建 Windows 安装包
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: app
+          tagName: ${{ github.ref_name }}
+          releaseName: '宾果 / M&A ${{ github.ref_name }}'
+          releaseBody: 'Windows 安装包（exe）与 Android 安装包（apk）见下方 Assets。网页版直接访问 Pages 链接。'
+          releaseDraft: false
+          prerelease: false
+
+  android:
+    name: Android apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - uses: actions/setup-java@v4
+        with: { distribution: 'temurin', java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - name: 生成应用图标
+        run: |
+          pip install pillow
+          python tools/make_icon.py
+        working-directory: .
+      - name: 派生安卓图标
+        working-directory: app
+        run: npx tauri icon ../tools/icon-src.png --project-type android
+      - name: 安装前端依赖
+        working-directory: app
+        run: npm install
+      - name: 初始化安卓工程
+        working-directory: app
+        run: npx tauri android init --ci
+      - name: 构建 Android APK
+        working-directory: app
+        run: npx tauri android build --apk
+      - name: 上传 APK 到 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: |
+            **/*.apk

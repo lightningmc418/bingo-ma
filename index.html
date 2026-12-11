@@ -1,0 +1,3790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>宾果 · M&A</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#e8dfd1; --panel:#f5efe6; --panel2:#efe7d8; --panel3:#e2d8c4;
+  --line:rgba(97,78,54,.28); --line2:rgba(97,78,54,.42);
+  --text:#3a2f22; --muted:#8b7355; --gold:#a8822f; --gold-d:#8b6f2a;
+  --ok:#3e7a3e; --bad:#b03a2e;
+  --cell:44px; --r:10px;
+  /* G2（曲率）连续缓动：加速度平滑过渡，无速度/曲率突变 */
+  --ez:cubic-bezier(.45,.05,.55,.95);
+  --ez-io:cubic-bezier(.65,.05,.35,1);
+  --ez-out:cubic-bezier(.24,.62,.36,1);
+  --ez-in:cubic-bezier(.5,0,.72,.5);
+  --leather:#8b7355; --wood:#d4c4a8; --metal:#c0c0c0; --paper:#f5f5dc;
+}
+.engraved{color:#5f4d38;text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 0 rgba(0,0,0,.1)}
+html,*,::before,::after{corner-shape:superellipse(2.4)}
+body{height:100%}
+body{
+  background:radial-gradient(1300px 760px at 50% -12%, #f7f1e6 0%, #e8dfd1 58%, #ddd2bd 100%); 
+  color:var(--text); overflow:hidden; user-select:none;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+.fly-tile{position:fixed;z-index:280;width:52px;height:52px;border-radius:7px;pointer-events:none;
+  background:linear-gradient(180deg,#F4EFDf,#D8D0BA);color:#241F14;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center;border:1px solid #96907F;
+  box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 2px rgba(216,180,95,.45);
+  transform:translate(-50%,-50%) translateY(-16px) scale(1.18) rotate(-4deg);
+  transition:left .3s cubic-bezier(.3,.7,.3,1),top .32s cubic-bezier(.45,0,.3,1),transform .32s var(--ez)}
+.fly-tile.fly{transform:translate(-50%,-50%) scale(1.08) rotate(3deg)}
+
+.app{height:var(--vh,100vh);display:flex;flex-direction:column}
+
+
+/* ===== 顶栏 ===== */
+.topbar{
+  height:56px;flex:none;display:flex;align-items:center;gap:20px;padding:0 18px;
+  border-bottom:1px solid #6e5a40;
+  background:linear-gradient(180deg,#a08a68,#8b7355 70%,#7d6647);
+  box-shadow:0 4px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.2);
+  color:#f5efe6;
+}
+.topbar .stats{color:rgba(245,239,230,.78)}
+.topbar .stats b{color:#f5efe6;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.topbar .logo b{color:#f5efe6;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.topbar .logo span{color:rgba(245,239,230,.66)}
+.topbar #logoMode{border-color:rgba(245,239,230,.4);color:#f5efe6}
+.topbar #btnBank{color:#f5efe6}
+.logo{display:flex;align-items:baseline;gap:9px;font-family:Georgia,"Times New Roman",serif;flex:none;white-space:nowrap}
+.logo b,.hm-title,.m-title,.sec-title,.rules-txt h4,.turnbanner,.mc-name{letterpress:0}
+
+.logo b{font-size:19px;letter-spacing:.16em;color:#f5efe6;font-weight:600;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.logo span{font-size:10.5px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
+.logo i{font-style:normal;font-size:10px;padding:2px 7px;border:1px solid var(--gold-d);color:var(--gold);border-radius:20px;letter-spacing:.1em}
+.stats{display:flex;gap:20px;font-size:12.5px;color:var(--muted);margin-left:6px;flex:none;white-space:nowrap}
+.stats b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex:none}
+.btn{
+  padding:8px 16px;border-radius:9px;font-size:13px;font-weight:500;white-space:nowrap;
+  background:linear-gradient(180deg,#e8e8e8 0%,#c0c0c0 55%,#a8a8a8 100%);
+  border:1px solid #888;color:#2e2e2e;transition:all .2s var(--ez-out);
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.2);
+  text-shadow:0 1px 0 rgba(255,255,255,.55);
+}
+.btn:hover{background:linear-gradient(180deg,#efefef 0%,#c9c9c9 55%,#b2b2b2 100%);transform:translateY(-1px);
+  box-shadow:0 6px 12px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(1px);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.3),inset 0 -1px 0 rgba(255,255,255,.4)}
+.btn:hover{background:linear-gradient(180deg,#ffffff,#e2d8c4);transform:translateY(-1px);
+  box-shadow:0 6px 12px rgba(0,0,0,.2),0 4px 6px rgba(0,0,0,.18)}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.2)}
+.btn::after{
+  content:'';position:absolute;top:-20%;left:-46%;width:34%;height:140%;
+  transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+  transition:left .5s var(--ez);pointer-events:none;
+}
+.btn:hover::after{left:128%}
+.btn:hover{background:var(--panel3);border-color:rgba(255,255,255,.24)}
+.btn.primary{background:linear-gradient(180deg,#f4dd8e 0%,#d4b25c 50%,#c9a24a 100%);color:#3a2f22;border-color:#8b6f2a;font-weight:700;
+  box-shadow:0 4px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.2)}
+.btn.primary::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent)}
+.btn.primary:hover{filter:brightness(1.08)}
+
+/* ===== 主布局 ===== */
+.main{flex:1;display:flex;gap:var(--gap,10px);padding:var(--pad,10px);min-height:0}
+.panel{
+  background:linear-gradient(180deg,#f5efe6,#e8dfd1);
+  border:1px solid #c9b896;border-radius:var(--r);
+  box-shadow:0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23);
+  display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;
+}
+.panel.left{width:var(--aside-l,306px);flex:none}
+.panel.right{width:var(--aside-r,372px);flex:none}
+.sec{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:none}
+.sec-title{
+  font-size:11px;letter-spacing:.16em;color:#6b5a3e;text-transform:uppercase;
+  margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.sec-title em{font-style:normal;letter-spacing:0;color:var(--gold);font-size:11px}
+
+/* ===== 玩家卡 ===== */
+#players{padding:8px;display:flex;flex-direction:column;gap:6px;flex:0 1 auto;overflow-y:auto;overscroll-behavior:contain}
+
+.pcard{
+  background:rgba(255,255,255,.5);border:1px solid rgba(97,78,54,.22);border-radius:9px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  padding:7px 9px;transition:.2s;
+}
+.pcard.active{border-color:rgba(216,180,95,.55);background:rgba(216,180,95,.07);box-shadow:0 0 0 1px rgba(216,180,95,.15) inset}
+.pc-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.pc-av{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.pc-name{font-size:13px;font-weight:600}
+.pcard.ai .pc-name{color:#6b5a3e}
+.pc-turn{margin-left:auto;font-size:9.5px;letter-spacing:.1em;color:#f5efe6;
+  background:linear-gradient(180deg,#a08a68,#8b7355);border:1px solid #6e5a40;
+  padding:1px 6px;border-radius:4px;text-shadow:0 1px 0 rgba(0,0,0,.3);
+  box-shadow:0 1px 2px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2)}
+.pc-turn.thinking{animation:thinkPulse 1s var(--ez-io) infinite}
+.wait{color:#6b5a3e}
+@keyframes thinkPulse{0%,100%{opacity:.45;border-color:rgba(216,180,95,.25)}50%{opacity:1;border-color:rgba(216,180,95,.7)}}
+.pcard:has(.pc-turn.thinking){border-color:rgba(216,180,95,.45)}
+.pc-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);line-height:1.6}
+.pc-row b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
+.pc-row b.nw{color:var(--gold)}
+.pc-stocks{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.chip{
+  position:relative;font-size:9.5px;padding:1px 6px 1px 9px;border-radius:3px;
+  color:rgba(0,0,0,.82);font-weight:800;min-width:18px;text-align:center;line-height:1.45;
+  font-variant-numeric:tabular-nums;border:1px solid rgba(0,0,0,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.45);
+}
+.chip:before{content:'';position:absolute;left:2px;top:2px;bottom:2px;width:2px;border-radius:2px;background:rgba(0,0,0,.5)}
+.pcard.bankrupt{opacity:.42;filter:grayscale(1)}
+.pcard.bankrupt .pc-name:after{content:' · 已破产';color:#E2675A;font-size:10px;font-weight:500}
+.none{font-size:10.5px;color:#8b7355}
+
+/* ===== 连锁列表 ===== */
+#chains{flex:1;overflow-y:auto;padding:6px 8px}
+
+.crow{
+  display:flex;align-items:center;gap:7px;
+  padding:6px 7px;border-radius:7px;font-size:11.5px;line-height:1.5;
+}
+.crow:nth-child(odd){background:rgba(255,255,255,.02)}
+.crow.off{opacity:.35}
+.cdot{flex:none;width:10px;height:10px;border-radius:3px}
+.cico{flex:none;position:relative;width:19px;height:19px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22), 0 1px 2px rgba(0,0,0,.2)}
+.cico:after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.075) 0 5px,rgba(255,255,255,0) 5px 10px)}
+.cico .sym{width:64%;height:64%;display:flex;align-items:center;justify-content:center;line-height:0;opacity:.42;color:#0B0B0B}
+.cname{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cname .en{font-weight:600;font-size:11.5px}
+.cname .zh{font-style:normal;color:var(--muted);font-size:9.5px;margin-left:4px;font-weight:400}
+.csize{flex:none;width:26px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.csize.safe{color:var(--ok);font-weight:700}
+.cprice{flex:none;width:58px;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums;font-size:10.5px}
+.cprice.down{color:#b03a2e}
+.cprice.up{color:#3e7a3e}
+.csafe{flex:none;width:24px;font-size:8.5px;color:var(--ok);letter-spacing:.05em;text-align:center}
+.csafe.frozen{color:#E2675A}
+.cmine{flex:none;width:30px;font-size:10px;color:#4a7fb5;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== 棋盘 ===== */
+.board-area{flex:1;display:flex;overflow:auto;padding:3px;position:relative;min-width:0;min-height:0;scrollbar-gutter:stable;
+  background:linear-gradient(180deg,#e2d8c4,#d9cdb6);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.15);
+}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:linear-gradient(180deg,#e2d8c4,#d9cdb6);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.15),inset 0 -1px 0 rgba(255,255,255,.5)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#efefef 0%,#c0c0c0 55%,#a8a8a8 100%);
+  border:1px solid #888;border-radius:6px;
+  box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.15)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#f5f5f5 0%,#cfcfcf 55%,#b5b5b5 100%)}
+::-webkit-scrollbar-corner{background:#e2d8c4}
+.board{display:grid;gap:3px;margin:auto}
+.cell{
+  width:var(--cell);height:var(--cell);border-radius:5px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.cell.empty{background:linear-gradient(180deg,#e4dac6,#d9cdb6);border:1px solid rgba(97,78,54,.22);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.cell.empty.can{background:linear-gradient(180deg,#f2e9d8,#e6dbc5);border-color:#a8822f;cursor:pointer;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.08),0 0 0 1px rgba(168,130,47,.25)}
+.cell.lbl{background:none;border:none;font-size:max(7px,calc(var(--cell)*.3));color:#8b7355;font-weight:600;font-variant-numeric:tabular-nums}
+.coord{font-size:max(6px,calc(var(--cell)*.24));color:rgba(97,78,54,.5);font-weight:600;letter-spacing:.02em}
+.tile{position:absolute;inset:0;border-radius:5px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6)}
+.cell.filled .tile{opacity:1;transform:scale(1);inset:-2px;border-radius:7px;
+  box-shadow:0 3px 5px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.16);
+  transition:.24s var(--ez-out)}
+.tile.orphan{background:linear-gradient(180deg,#DED8C6,#B9B19D);border:1px solid #8F887A;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.tile.chain{box-shadow:inset 0 0 0 1px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22)}
+.tile.chain:after{content:'';position:absolute;inset:0;border-radius:5px;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.075) 0 5px,rgba(255,255,255,0) 5px 10px)}
+.tile .sym{width:64%;height:64%;display:flex;align-items:center;justify-content:center;line-height:0;opacity:.42;color:#0B0B0B}
+.tile.flash{animation:pop .5s}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+
+/* ===== 手牌 ===== */
+#hand{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
+.htile{
+  width:54px;height:54px;border-radius:8px;background:linear-gradient(180deg,#E8E3D4,#C4BCA8);
+  color:#241F14;font-weight:800;font-size:15px;letter-spacing:.03em;
+  border:1px solid #96907F;box-shadow:0 2px 0 #b3a98f, 0 3px 8px rgba(0,0,0,.25);
+  transition:.15s;display:flex;align-items:center;justify-content:center;
+}
+.htile:hover{transform:translateY(-3px);box-shadow:0 5px 0 #7B7566,0 7px 14px rgba(0,0,0,.5)}
+.htile:active{transform:translateY(0)}
+.htile.dead{
+  background:repeating-linear-gradient(45deg,#e2d8c4,#e2d8c4 6px,#d4c9b2 6px,#d4c9b2 12px);
+  color:#a89880;border-color:#c9b896;box-shadow:none;text-decoration:line-through
+}
+.htile.dead:hover{transform:none}
+
+/* ===== 操作 ===== */
+#actions{padding:0 14px 12px;display:flex;flex-direction:column;gap:9px}
+#actions .btn{width:100%;text-align:center}
+.hint{font-size:10.5px;color:var(--muted);text-align:center}
+.wait{font-size:12px;color:var(--muted);text-align:center;padding:8px 0}
+
+/* ===== 购股 ===== */
+#buyzone{padding:0 12px 10px}
+.buylist{display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto}
+.buyrow{
+  display:grid;grid-template-columns:17px 1fr 62px 56px;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+  font-size:11.5px;transition:.13s;width:100%;text-align:left
+}
+.buyrow:hover{background:var(--panel3);border-color:rgba(216,180,95,.4)}
+.buyrow.dis{opacity:.32;pointer-events:none}
+.bn{font-weight:600}
+.bp{text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
+.bl{text-align:right;color:var(--muted);font-size:10px}
+
+/* ===== 日志 ===== */
+#log{flex:1;overflow-y:auto;padding:10px 14px;font-size:11.5px;line-height:1.72;color:#4a3f30;min-height:60px}
+#log div{padding:2px 0;border-bottom:1px solid rgba(97,78,54,.12)}
+#log b{color:var(--gold);font-weight:600}
+
+/* ===== 浮层提示 ===== */
+#toastwrap{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:30}
+.toast{
+  background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #a89880;color:#3a2f22;
+  padding:7px 16px;border-radius:20px;font-size:12px;box-shadow:0 6px 12px rgba(0,0,0,.2),0 4px 6px rgba(0,0,0,.18);
+  animation:tin .3s var(--ez-out);
+}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ===== 模态框 ===== */
+.overlay{
+  position:fixed;inset:0;background:rgba(58,47,34,.42);
+  display:flex;align-items:center;justify-content:center;z-index:300
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:scale(.975)}to{transform:scale(1)}}
+.modal{
+  background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #c9b896;
+  box-shadow:0 10px 20px rgba(0,0,0,.19),0 6px 6px rgba(0,0,0,.23);
+  border-radius:16px;padding:22px 24px;max-width:780px;width:92%;max-height:88vh;overflow-y:auto;animation:pop .18s var(--ez-out);
+  box-shadow:0 30px 80px rgba(0,0,0,.7)
+}
+.m-title{text-shadow:0 1px 0 rgba(255,255,255,.8);font-size:16px;font-weight:700;margin-bottom:4px;letter-spacing:.04em}
+.m-sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}
+.brand-card{
+  background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #c9b896;border-radius:10px;
+  box-shadow:0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23);
+  padding:10px 8px 9px;text-align:center;transition:.16s;position:relative;overflow:hidden
+}
+.brand-card:before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c)}
+.brand-card:hover{transform:translateY(-3px);border-color:var(--c);background:#fdf8ef;
+  box-shadow:0 6px 12px rgba(0,0,0,.2),0 4px 6px rgba(0,0,0,.18)}
+.bc-ic{width:34px;height:34px;margin:4px auto 6px;color:var(--c)}
+.bc-en{font-family:Georgia,serif;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.bc-zh{font-size:10px;color:var(--muted);margin-top:1px}
+.bc-pr{font-size:9.5px;color:var(--gold);margin-top:5px}
+
+.rules-txt{font-size:13px;line-height:1.9;color:#3a2f22}
+.rules-txt h4{color:#6b5a3e;font-size:12px;letter-spacing:.1em;margin:16px 0 6px;text-transform:uppercase;
+  text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.rules-txt h4:first-child{margin-top:0}
+.rules-txt ul{padding-left:16px}
+.rules-txt li{margin-bottom:3px}
+.rules-txt code{background:rgba(97,78,54,.1);padding:1px 5px;border-radius:3px;font-size:11px;color:#6b5a3e}
+.m-close{margin-top:18px;display:flex;justify-content:flex-end;gap:8px}
+
+.rank{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.rrow{display:grid;grid-template-columns:26px 1fr 96px 96px;gap:10px;align-items:center;background:var(--panel2);padding:9px 12px;border-radius:9px;border:1px solid var(--line);font-size:12.5px}
+.rrow.me{border-color:rgba(216,180,95,.5);background:rgba(216,180,95,.08)}
+.rk{color:var(--gold);font-weight:800;font-family:Georgia,serif}
+.rn{font-weight:600}
+.rv{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.rv b{color:var(--text)}
+
+/* ================= ROGUE HUD ================= */
+.newsbar{
+  height:32px;flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;
+  border-bottom:1px solid #c9b896;background:linear-gradient(180deg,#f5efe6,#e8dfd1);
+  font-size:12px;overflow:hidden;
+}
+.nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.nw:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--muted);flex:none}
+.nw.now{color:var(--text)}
+.nw.now.bad:before{background:#E2675A}
+.nw.now.good:before{background:#3e7a3e}
+.nw.now.bad{color:#b03a2e}
+.nw.now.good{color:#8FD79A}
+.nw.next{color:var(--gold);opacity:.9}
+.nw.next:before{background:var(--gold);opacity:.7}
+.nw.calmer{color:#57616F}
+.nw.calmer:before{background:#3A4452}
+.bustdot{color:#E2675A;font-weight:700}
+
+/* 计分分解弹层 */
+#scoreLayer{position:absolute;top:6px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:35;pointer-events:none}
+.scorepop{background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #a89880;border-radius:12px;padding:9px 16px;min-width:196px;color:#3a2f22;box-shadow:0 6px 12px rgba(0,0,0,.25),0 4px 6px rgba(0,0,0,.18);animation:spIn .22s var(--ez-out)}
+.scorepop.out{opacity:0;transform:translateY(-8px);transition:.4s}
+@keyframes spIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+.sp-title{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.sp-base{font-size:12px;color:var(--text);margin-bottom:3px}
+.sp-row{display:flex;gap:8px;font-size:11.5px;color:var(--gold);line-height:1.5}
+.sp-row i{font-style:normal;color:#8B94A5;font-size:11px}
+.sp-total{display:flex;align-items:baseline;gap:6px;border-top:1px solid rgba(97,78,54,.2);margin-top:6px;padding-top:6px}
+.sp-total span{font-size:11px;color:var(--muted)}
+.sp-total b{font-size:19px;color:#3e7a3e;font-variant-numeric:tabular-nums}
+.sp-total em{font-style:normal;font-size:10px;color:var(--muted)}
+
+/* 稀有度 */
+.relic-card.r-rare{border-color:rgba(61,124,208,.35)}
+.relic-card.r-rare .rc-tag{color:#84B4EE}
+.relic-card.r-legend{border-color:rgba(216,180,95,.55);box-shadow:inset 0 0 0 1px rgba(216,180,95,.14)}
+.relic-card.r-legend .rc-tag{color:var(--gold)}
+.relic-card.r-legend .rc-ic{background:rgba(216,180,95,.18);border-color:rgba(216,180,95,.6)}
+.relic.legend{border-color:var(--gold);box-shadow:0 0 9px rgba(216,180,95,.4)}
+.dpwrap{flex:1 1 160px;min-width:110px;max-width:400px;display:flex;align-items:center;gap:9px;margin:0 4px}
+.dpbar{flex:1;height:9px;border-radius:6px;background:rgba(58,47,34,.35);overflow:hidden;position:relative;border:1px solid #6e5a40;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.25),inset 0 -1px 0 rgba(255,255,255,.2)}
+.dpbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#3E8E43,#5CB85C);transition:width .45s var(--ez)}
+.dpbar.full i{background:linear-gradient(90deg,#a8822f,#d4b06a)}
+.dptext{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dptext b{color:var(--gold);font-size:12.5px}
+
+.relics{display:flex;gap:5px;flex:none}
+.relic{
+  width:30px;height:30px;border-radius:8px;background:linear-gradient(180deg,#fff,#d4c4a8);
+  border:1px solid #c9b896;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)
+  border:1px solid rgba(216,180,95,.45);display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--gold);cursor:help;transition:.15s;
+}
+.relic:hover{transform:translateY(-2px);border-color:var(--gold)}
+.relic.t-倍率{border-color:rgba(222,80,64,.55);color:#F2857A;background:linear-gradient(180deg,#33201E,#241615)}
+.relic.t-规则{border-color:rgba(61,124,208,.55);color:#84B4EE;background:linear-gradient(180deg,#1C2434,#151C28)}
+.relic.empty{border-style:dashed;border-color:rgba(255,255,255,.12);color:#4A5566;background:none}
+
+/* 卡牌（遗物商店与结算共用） */
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.relic-card{animation:cardIn .24s var(--ez-out);
+  background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #c9b896;border-radius:12px;
+  box-shadow:0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23);
+  padding:14px 12px;text-align:center;transition:.16s;display:flex;flex-direction:column;gap:6px;
+}
+.relic-card:hover{transform:translateY(-3px);border-color:var(--gold);background:#fdf8ef}
+@keyframes cardIn{from{opacity:0;transform:translateY(7px) scale(.97)}to{opacity:1;transform:none}}
+.rc-tag{font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.rc-ic{width:38px;height:38px;margin:2px auto 0;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:700;color:var(--gold);background:rgba(216,180,95,.1);border:1px solid rgba(216,180,95,.3)}
+.relic-card.t-倍率 .rc-ic{color:#F2857A;background:rgba(222,80,64,.1);border-color:rgba(222,80,64,.35)}
+.relic-card.t-规则 .rc-ic{color:#84B4EE;background:rgba(61,124,208,.1);border-color:rgba(61,124,208,.35)}
+.rc-name{font-size:13px;font-weight:600;color:var(--text)}
+.rc-desc{font-size:11.5px;color:var(--muted);line-height:1.6;min-height:38px}
+.rc-pick{font-size:10px;color:var(--gold);letter-spacing:.1em}
+
+.hero-line{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.hero-stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:110px}
+.hero-stat span{display:block;font-size:10px;color:var(--muted);letter-spacing:.1em;margin-bottom:3px}
+.hero-stat .fs{display:block;font-style:normal;font-size:9.5px;color:#8b7355;margin-top:2px;letter-spacing:0}
+.hero-stat b{font-size:17px;font-variant-numeric:tabular-nums;color:var(--text)}
+.hero-stat b.ok{color:#3e7a3e}
+.hero-stat b.bad{color:#b03a2e}
+
+.hostile-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #c9b896;border-radius:9px;padding:10px 12px;font-size:12.5px;color:#3a2f22;transition:.16s;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23);margin-bottom:8px}
+.hostile-row:hover{border-color:#b03a2e;background:#fdf8ef;transform:translateY(-1px);
+  box-shadow:0 6px 12px rgba(0,0,0,.2),0 4px 6px rgba(0,0,0,.18)}
+.hostile-row .vs{color:var(--muted);font-size:10px}
+.hostile-row .cost{margin-left:auto;color:#a8822f;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 主页 */
+.home{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1300px 760px at 50% -12%, #f7f1e6 0%, #e8dfd1 58%, #ddd2bd 100%);
+  overflow:hidden;transition:opacity .45s}
+.home.hide{opacity:0;pointer-events:none}
+.home canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+#rain.bg-rain{position:fixed;inset:0;z-index:0;width:100%;height:100%;opacity:.62;pointer-events:none}
+.home:after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 58% at 50% 44%,rgba(120,95,60,.10) 0%,rgba(120,95,60,.30) 80%)}
+.home-inner{position:relative;z-index:2;text-align:center;padding:38px 60px 42px;
+  background:linear-gradient(180deg,rgba(245,239,230,.94),rgba(232,223,209,.9));
+  border:1px solid #c9b896;border-radius:14px;
+  box-shadow:0 10px 20px rgba(0,0,0,.19),0 6px 6px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.8);
+  min-width:min(430px,86vw)}
+.hm-kicker{font-size:11px;letter-spacing:.42em;color:#8b7355}
+.hm-title{text-shadow:0 1px 0 rgba(255,255,255,.85);font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,7vw,72px);letter-spacing:.16em;
+  color:#a8822f;margin:12px 0 6px;font-weight:600;text-shadow:0 1px 0 rgba(255,255,255,.85),0 2px 26px rgba(168,130,47,.18)}
+.hm-sub{font-size:12.5px;color:#8b7355;letter-spacing:.12em;margin-bottom:36px}
+.hm-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.hm-btn{width:min(270px,74vw);padding:12px 0;border-radius:11px;font-size:14px;letter-spacing:.16em;
+  background:linear-gradient(180deg,#fff,#d4c4a8);border:1px solid #a89880;color:#3a2f22;
+  box-shadow:0 4px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.15);
+  transition:.18s var(--ez-out)}
+.hm-btn:hover{border-color:var(--gold);color:#3a2f22;background:linear-gradient(180deg,#fff,#e2d8c4);transform:translateY(-2px)}
+.hm-btn.primary{background:linear-gradient(180deg,#f4dd8e,#c9a24a);color:#3a2f22;border-color:#8b6f2a;font-weight:700}
+.hm-btn.primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.hm-foot{margin-top:30px;font-size:10.5px;color:#8b7355;letter-spacing:.1em}
+
+/* 成就 */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px;max-height:56vh;overflow-y:auto;padding-right:4px}
+.ach{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;text-align:left}
+.ach.on{border-color:#a8822f;background:rgba(168,130,47,.12)}
+.ach.lock{opacity:.55}
+.ach-name{font-size:12px;font-weight:600;color:var(--text)}
+.ach.on .ach-name{color:var(--gold)}
+.ach-desc{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.ach-tag{float:right;font-size:9px;color:#8b7355}
+
+/* 开局模式 */
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:6px}
+.mode-card{background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #c9b896;border-radius:12px;
+  box-shadow:0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23);
+  padding:18px 16px;text-align:left;display:flex;flex-direction:column;gap:9px;transition:.16s;position:relative;overflow:hidden}
+.mode-card:before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--mc)}
+.mode-card:hover{transform:translateY(-3px);border-color:var(--mc);background:#fdf8ef;
+  box-shadow:0 6px 12px rgba(0,0,0,.2),0 4px 6px rgba(0,0,0,.18)}
+.md-tag{font-size:9.5px;letter-spacing:.14em;color:var(--mc);text-transform:uppercase}
+.md-name{font-size:16px;font-weight:600;color:var(--text)}
+.md-desc{font-size:12px;color:var(--muted);line-height:1.75;min-height:64px}
+.md-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:11px;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:9px}
+.md-stats b{color:var(--text);font-variant-numeric:tabular-nums}
+.md-stats b.bad{color:#E2675A}
+.md-go{margin-top:auto;font-size:11px;color:var(--mc);letter-spacing:.12em}
+
+/* 银行 */
+.bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.bank-col{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.bk-h{font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.bk-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);line-height:1.9}
+.bk-row b{color:var(--text);font-variant-numeric:tabular-nums}
+.bk-btns{display:flex;gap:8px;margin-top:10px}
+.bk-btns .btn{flex:1;text-align:center}
+.bk-note{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:8px}
+.bk-note-inline{font-size:10.5px;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px}
+.bk-item{font-size:11.5px;color:var(--text);background:rgba(97,78,54,.07);border:1px solid rgba(97,78,54,.14);border-radius:6px;padding:6px 9px;margin-bottom:5px}
+.bk-none{font-size:11.5px;color:#8b7355;margin-bottom:8px}
+.bk-bond{margin-bottom:6px}
+
+
+/* ================= 结算动效 ================= */
+@keyframes mShake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(3px)}
+  30%,50%,70%{transform:translateX(-6px)}
+  40%,60%{transform:translateX(6px)}
+}
+.modal.shake{animation:mShake .62s cubic-bezier(.36,.07,.19,.97) both}
+.modal.shake-red{animation:mShake .5s cubic-bezier(.36,.07,.19,.97) both;border-color:rgba(226,103,90,.7);box-shadow:0 0 40px rgba(226,103,90,.22)}
+
+.modal.celebrate{
+  border:2px solid transparent;
+  background-image:linear-gradient(180deg,#f7f2e9,#e8dfd1),
+                   linear-gradient(110deg,#a8822f,#d4b06a,#3e7a3e,#d4b06a,#a8822f);
+  background-origin:border-box;
+  background-clip:padding-box, border-box;
+  background-size:100% 100%, 280% 100%;
+  animation:borderFlow 2.8s linear infinite, mShake .62s cubic-bezier(.36,.07,.19,.97) both;
+  box-shadow:0 0 42px rgba(216,180,95,.28);
+}
+@keyframes borderFlow{
+  0%{background-position:0 0, 0% 50%}
+  100%{background-position:0 0, 280% 50%}
+}
+.fx-canvas{position:fixed;inset:0;z-index:400;pointer-events:none}
+
+.toast.ach{
+  border-color:#a8822f;color:#a8822f;
+  animation:achPop .55s cubic-bezier(.2,1.4,.4,1), achGlow 1.2s var(--ez-out);
+}
+@keyframes achPop{0%{transform:scale(.8) translateY(-6px);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes achGlow{0%{box-shadow:0 0 0 0 rgba(216,180,95,.7)}100%{box-shadow:0 0 0 14px rgba(216,180,95,0)}}
+
+.m-note{margin-top:14px;font-size:12px;line-height:1.75;color:var(--muted);
+  background:rgba(255,255,255,.035);border-left:2px solid rgba(216,180,95,.5);border-radius:0 8px 8px 0;padding:9px 12px}
+.m-note b{color:var(--gold)}
+
+/* 银行按钮：现金告急时高亮提示 */
+#btnBank.hint{
+  color:#F6E0A6;
+  border-color:rgba(216,180,95,.75);
+  background:linear-gradient(110deg,#33280F,#6E5320,#3D2F12,#6E5320,#33280F);
+  background-size:240% 100%;
+  animation:bankFlow 2.4s linear infinite, bankGlow 1.9s var(--ez-io) infinite;
+}
+#btnBank.hint:hover{filter:brightness(1.12)}
+@keyframes bankFlow{0%{background-position:0% 50%}100%{background-position:240% 50%}}
+@keyframes bankGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(216,180,95,.5)}
+  55%{box-shadow:0 0 0 7px rgba(216,180,95,0)}
+}
+
+/* 负债氛围：黄 → 红 两级全屏渐变 */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .8s var(--ez)}
+.ambient.warn{
+  opacity:1;
+  box-shadow:inset 0 0 18vmax 4vmax rgba(232,176,66,.46),
+             inset 0 -4vmax 13vmax -2vmax rgba(232,176,66,.32);
+  animation:ambPulseSoft 3.6s var(--ez-io) infinite;
+}
+@keyframes ambPulseSoft{0%,100%{opacity:.72}50%{opacity:1}}
+.ambient.danger{
+  opacity:1;
+  box-shadow:inset 0 0 21vmax 5.5vmax rgba(226,84,62,.46),
+             inset 0 -5vmax 14vmax -2vmax rgba(226,84,62,.36);
+  animation:ambPulse 2.6s var(--ez-io) infinite;
+}
+@keyframes ambPulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* 现金不足 · 卖股选择 */
+.sell-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:240px;overflow-y:auto}
+.srow{display:grid;grid-template-columns:16px auto 1fr auto 22px auto 66px;align-items:center;gap:8px;
+  background:#efe7d8;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11.5px}
+.srow .cico.bt{border-radius:5px}
+.srow .sn{font-weight:600}
+.srow .sq{color:var(--muted);font-size:10.5px}
+.srow .sbtn{width:24px;height:24px;border-radius:6px;background:var(--panel2);border:1px solid var(--line2);
+  color:var(--text);font-size:14px;line-height:1;cursor:pointer}
+.srow .sbtn:hover{border-color:var(--gold);color:var(--gold)}
+.srow .sc{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.srow .sv{text-align:right;color:#3e7a3e;font-variant-numeric:tabular-nums}
+
+/* ===== 卡牌风动效：浮动数字 / 冲击环 / 震屏 ===== */
+.float-money{
+  position:fixed;z-index:260;pointer-events:none;font-weight:800;
+  transform:translate(-50%,0);white-space:nowrap;
+  text-shadow:0 1px 3px rgba(255,255,255,.85);animation:fmUp 1.35s var(--ez-out) forwards;
+}
+.float-money.t1{font-size:13px;color:#6b5a3e}
+.float-money.t2{font-size:16px;color:#a8822f;text-shadow:0 1px 3px rgba(255,255,255,.8)}
+.float-money.t3{font-size:21px;color:#c9722a;animation:fmJump 1.3s var(--ez-out) forwards}
+.float-money.t4{font-size:25px;color:#b03a2e;text-shadow:0 2px 6px rgba(255,255,255,.8);animation:fmJump .95s var(--ez-out) forwards}
+@keyframes fmUp{
+  0%{opacity:0;transform:translate(-50%,8px) scale(.7)}
+  15%{opacity:1;transform:translate(-50%,0) scale(1.18)}
+  100%{opacity:0;transform:translate(-50%,-36px) scale(1)}
+}
+@keyframes fmJump{
+  0%{opacity:0;transform:translate(-50%,6px) scale(.55)}
+  16%{opacity:1;transform:translate(-50%,-6px) scale(1.3)}
+  30%{transform:translate(-50%,2px) scale(1.05)}
+  58%{transform:translate(-50%,-24px) scale(1.18)}
+  100%{opacity:0;transform:translate(-50%,-44px) scale(1)}
+}
+.fx-ring{
+  position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+  border:2px solid rgba(216,180,95,.85);z-index:120;pointer-events:none;
+  animation:ringPop .55s cubic-bezier(.2,.8,.4,1) forwards;
+}
+@keyframes ringPop{0%{transform:scale(.35);opacity:.95}100%{transform:scale(4.6);opacity:0}}
+.app.shake{animation:scrShake .5s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes scrShake{
+  10%,90%{transform:translate(-2px,0)}
+  20%,80%{transform:translate(3px,1px)}
+  30%,50%,70%{transform:translate(-6px,-1px)}
+  40%,60%{transform:translate(6px,1px)}
+}
+#stCash.pop{animation:numPop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes numPop{0%{transform:scale(.75)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+#stCash{display:inline-block}
+
+/* 并购选择 */
+.merge-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.mopt{background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #c9b896;border-radius:12px;
+  box-shadow:0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23);
+  padding:14px;text-align:left;transition:.16s;cursor:pointer}
+.mopt:hover{border-color:var(--gold);background:#fdf8ef;transform:translateY(-2px);
+  box-shadow:0 6px 12px rgba(0,0,0,.2),0 4px 6px rgba(0,0,0,.18)}
+.mopt:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.mo-h{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:3px}
+.mo-b{font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.mo-r{font-size:12px;color:var(--text);margin-top:7px}
+.mo-r b{color:#3e7a3e;font-variant-numeric:tabular-nums}
+
+/* 债务结算块 */
+.debt-box{margin-top:12px;background:rgba(226,103,90,.06);border:1px solid rgba(226,103,90,.22);
+  border-radius:10px;padding:10px 13px}
+.db-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);line-height:1.95}
+.db-row b{color:#E9958B;font-variant-numeric:tabular-nums}
+.db-row b.bad{color:#E2675A}
+
+/* ================= 经典模式 ================= */
+body.mode-classic .dpwrap,
+body.mode-classic .relics,
+body.mode-classic .newsbar,
+body.mode-classic #btnBank{display:none}
+body.mode-classic .stats span:nth-child(4){display:none}
+body.mode-classic .m-note{margin-top:12px}
+
+/* ================= 交互动效 ================= */
+.htile{touch-action:none;cursor:grab;will-change:transform}
+.htile.dragging{opacity:.28;transform:scale(.94)}
+body.dragging{cursor:grabbing}
+.dragghost{
+  position:fixed;z-index:500;pointer-events:none;width:52px;height:52px;
+  transform:translate(-50%,-50%) rotate(-5deg) scale(1.1);
+  border-radius:7px;background:linear-gradient(180deg,#F2EDDD,#D6CEB8);
+  color:#241F14;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;
+  border:1px solid #96907F;box-shadow:0 14px 28px rgba(0,0,0,.55), 0 0 0 2px rgba(216,180,95,.45);
+}
+.cell.can{transition:box-shadow .16s, transform .12s, border-color .16s}
+.cell.dropok{
+  border-color:var(--gold)!important;
+  box-shadow:0 0 0 2px rgba(216,180,95,.7), 0 0 26px rgba(216,180,95,.45)!important;
+  transform:scale(1.07);z-index:2;
+}
+body.dragging .cell.can:not(.dropok){opacity:.5}
+
+.cell.flash{box-shadow:0 0 0 2px rgba(216,180,95,.9), 0 0 24px rgba(216,180,95,.5)!important;z-index:3}
+.cell.flash .tile{animation:placePop .44s cubic-bezier(.2,1.4,.4,1)}
+@keyframes placePop{0%{transform:scale(.55);opacity:.35}60%{transform:scale(1.09)}100%{transform:scale(1)}}
+
+.turnbanner{position:fixed;left:50%;top:36%;z-index:190;pointer-events:none;transform:translate(-50%,-50%);font-size:19px;letter-spacing:.34em;color:#a8822f;background:linear-gradient(180deg,#f7f2e9,#e8dfd1);border:1px solid #c9b896;border-radius:12px;padding:11px 24px 11px 30px;box-shadow:0 10px 20px rgba(0,0,0,.19),0 6px 6px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.8);animation:tbIn .32s var(--ez-out);}
+.turnbanner.out{opacity:0;transform:translate(-50%,-50%) scale(1.1);transition:.45s}
+@keyframes tbIn{from{opacity:0;transform:translate(-50%,-50%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+.dpbar.pulse{animation:dpPulse .65s var(--ez-out)}
+@keyframes dpPulse{0%{box-shadow:0 0 0 0 rgba(111,203,120,.55)}100%{box-shadow:0 0 0 12px rgba(111,203,120,0)}}
+
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.btn.primary:disabled{background:linear-gradient(180deg,#e9e2d2,#d4c9b2);color:#a89880;border-color:#c9b896}
+.pc-row b.neg{color:#E2675A}
+.pcard.danger{border-color:rgba(226,103,90,.5);animation:dangerPulse 1.7s var(--ez-io) infinite}
+@keyframes dangerPulse{0%,100%{box-shadow:0 0 0 0 rgba(226,103,90,0)}50%{box-shadow:0 0 0 3px rgba(226,103,90,.2)}}
+
+/* ================= 窄屏弹窗 ================= */
+@media (max-width: 660px){
+  .modal{padding:18px 16px;width:94%;max-height:86vh}
+  .mode-grid{grid-template-columns:1fr;gap:9px}
+  .merge-opts{grid-template-columns:1fr}
+  .mode-card{padding:12px 13px;gap:6px}
+  .md-name{font-size:14px}
+  .md-desc{min-height:0;font-size:11px;line-height:1.55}
+  .md-stats{font-size:10.5px;gap:3px 8px;padding-top:7px}
+  .shop-grid{grid-template-columns:1fr;gap:9px}
+  .relic-card{flex-direction:row;align-items:center;text-align:left;gap:10px;padding:11px 12px}
+  .relic-card .rc-ic{margin:0;flex:none;width:32px;height:32px;font-size:15px}
+  .relic-card .rc-desc{min-height:0;font-size:11px}
+  .ach-grid{grid-template-columns:1fr 1fr}
+  .bank-grid{grid-template-columns:1fr}
+  .hero-line{gap:8px}
+  .hero-stat{min-width:0;flex:1 1 40%;padding:8px 10px}
+  .hero-stat b{font-size:15px}
+  .rules-txt{font-size:12px;line-height:1.7}
+  .m-title{font-size:15px}
+}
+
+/* ================= 自适应布局 ================= */
+/* 由脚本按视口尺寸挂上 l-wide / l-mid / l-compact / l-portrait + short 类 */
+body.l-mid{--pad:8px;--gap:8px}
+body.l-mid .logo span{display:none}
+body.l-mid .logo b{font-size:17px}
+body.l-mid .dpwrap{max-width:190px}
+body.l-mid .relics{gap:4px}
+body.l-mid .relic{width:26px;height:26px;font-size:12px}
+body.l-mid .stats{gap:11px;font-size:11px}
+body.l-compact{--pad:6px;--gap:6px}
+body.l-compact .sec{padding:8px 10px}
+body.l-compact .sec-title{font-size:9.5px;letter-spacing:.12em;margin-bottom:6px}
+body.l-compact .logo i,body.l-compact .logo span{display:none}
+body.l-compact .dpwrap{max-width:150px;min-width:90px}
+body.l-compact .stats{gap:10px;font-size:11px}
+body.l-compact .stats span:nth-child(4){display:none}
+body.l-compact .btn{padding:6px 10px;font-size:11.5px}
+/* 中窄栏：连锁行改为中文名 + 数字，隐藏英文/持股/安全文字列 */
+body.l-mid .cname .en,body.l-compact .cname .en{display:none}
+body.l-mid .cname .zh,body.l-compact .cname .zh{color:var(--text);font-size:11.5px;font-weight:600;margin:0}
+body.l-mid .csafe,body.l-mid .cmine,body.l-compact .csafe,body.l-compact .cmine{display:none}
+body.l-mid .cprice{width:52px}
+body.l-compact .cname .zh{font-size:10.5px}
+body.l-compact .cprice{width:48px;font-size:10px}
+body.l-compact .csize{width:22px}
+body.l-compact .crow{gap:5px;padding:5px 4px}
+
+body.l-compact .pcard{padding:4px 7px}
+body.l-compact .pc-top{margin-bottom:3px}
+body.l-compact .pc-name{font-size:11.5px}
+body.l-compact .pc-row{font-size:9.5px;line-height:1.45}
+body.l-compact .pc-stocks{display:none}
+body.l-compact .htile{width:44px;height:44px;font-size:12.5px}
+body.l-compact .buyrow{grid-template-columns:17px 1fr 50px;font-size:11px}
+body.l-compact .buyrow .bl{display:none}
+body.l-compact #actions .hint{display:none}
+
+/* 矮屏：压缩纵向占用，但保留日志（信息反馈不能丢） */
+body.short .pcard{padding:4px 7px}
+body.short .pc-top{margin-bottom:2px}
+body.short .pc-row{font-size:9.5px;line-height:1.4}
+body.short .pc-stocks{display:none}
+body.short .buylist{max-height:120px}
+body.short .htile{width:46px;height:46px}
+body.short .board-area{padding:2px}
+
+/* 手机横屏：极矮，压到最小可用 */
+body.h-tiny .topbar{height:44px}
+body.h-tiny .newsbar{height:24px;font-size:10.5px}
+body.h-tiny .logo{display:none}
+body.h-tiny .topbar{flex-wrap:nowrap;gap:8px;padding:0 8px}
+body.h-tiny .htile{width:36px;height:36px;font-size:11px}
+body.h-tiny .pcard{padding:3px 6px}
+body.h-tiny .pc-row{font-size:9px;line-height:1.35}
+body.h-tiny .pc-stocks{display:none}
+body.h-tiny #log,body.h-tiny #logsec{display:none}
+body.h-tiny .sec{padding:6px 8px}
+body.h-tiny .btn{padding:5px 8px;font-size:11px}
+body.h-tiny .buylist{max-height:96px}
+body.h-tiny .crow{padding:4px}
+
+/* 极矮屏才牺牲日志与连锁列 */
+body.short2 #log,body.short2 #logsec{display:none}
+body.short2 .panel.left #chains{display:none}
+body.short2 .logo{display:none}
+
+/* 竖屏：棋盘在上，面板在下 */
+body.l-portrait .main{flex-direction:column;gap:6px}
+body.l-portrait .board-area{order:1;flex:1 1 auto;min-height:120px}
+body.l-portrait .panel.left{order:2;flex:0 0 auto;width:auto;height:auto;max-height:108px}
+body.l-portrait .panel.right{order:3;flex:0 0 auto;width:auto;height:auto;max-height:44vh;overflow-y:auto}
+body.l-portrait.p-short .panel.left{max-height:96px}
+body.l-portrait.p-short .panel.right{max-height:40vh}
+body.l-portrait #players{flex-direction:column;flex-wrap:nowrap;overflow-y:auto;gap:4px;padding:6px 8px}
+body.l-portrait .panel.left > .sec:not(:first-child){display:none}
+body.l-portrait .pcard{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;
+  padding:5px 8px;flex:none;min-width:0;
+}
+body.l-portrait .pc-top{margin:0;gap:5px}
+body.l-portrait .pc-name{font-size:11.5px}
+body.l-portrait .pc-turn{display:none}
+body.l-portrait .pc-row{display:none}
+body.l-portrait .pc-row.cash,body.l-portrait .pc-row.asset{
+  display:flex;justify-content:flex-end;align-items:baseline;gap:4px;font-size:10px;line-height:1.25
+}
+body.l-portrait .pcard.ai .pc-row.asset{display:none}
+body.l-portrait .pcard:not(.ai) .pc-row.cash{display:none}
+body.l-portrait .pc-stocks{margin:0;justify-content:flex-end;flex-wrap:nowrap}
+body.l-portrait .chip{font-size:9px;padding:0 4px 0 7px;min-width:15px}
+.lbl-short{display:none}
+body.l-portrait .lbl-long{display:none}
+body.l-portrait .lbl-short{display:inline}
+body.l-portrait .panel.left{max-height:132px}
+body.l-portrait #chains{display:none}
+body.l-portrait #hand{gap:4px}
+body.l-portrait .htile{width:42px;height:42px;font-size:11.5px}
+body.l-portrait #actions{gap:6px;padding:0 10px 8px}
+body.l-portrait #actions .hint{display:none}
+body.l-portrait .btn{padding:8px 10px}
+body.l-portrait #hand{padding:0 10px 8px}
+body.l-portrait .buylist{max-height:88px}
+body.l-portrait #log,body.l-portrait #logsec{display:none}
+body.l-portrait .topbar{gap:8px;padding:6px 10px;height:auto;min-height:46px;flex-wrap:wrap;row-gap:5px}
+body.l-portrait .logo b{font-size:15px;letter-spacing:.1em}
+body.l-portrait .logo span{display:none}
+body.l-portrait .dpwrap{flex:1 1 100%;max-width:none;margin:0}
+body.l-portrait .relics{display:none}
+body.l-portrait .stats{gap:10px;font-size:10.5px;margin-left:0}
+body.l-portrait .top-actions{margin-left:auto}
+body.l-portrait .btn{padding:5px 9px;font-size:11px}
+
+/* 格极小：隐藏格内坐标，避免糊成一团 */
+body.tiny-cells .cell.empty .coord{display:none}
+body.tiny-cells .cell.lbl{font-size:8px;color:#3E4959}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="logo"><b>宾果</b><span>M&A</span><i id="logoMode">稳健开局</i></div>
+    <div class="dpwrap">
+      <div class="dpbar"><i id="dpFill"></i></div>
+      <div class="dptext"><b id="dpCur">0</b> / <span id="dpTar">8,000</span></div>
+    </div>
+    <div class="relics" id="relicStrip"></div>
+    <div class="stats">
+      <span>财年 <b id="stYear">1</b></span>
+      <span>回合 <b id="stTurn">0/12</b></span>
+      <span>现金 <b id="stCash">¥6,000</b></span>
+      <span>债务 <b id="stDebt">¥0</b></span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnBank">银行</button>
+      <button class="btn" id="btnRules">规则</button>
+      <button class="btn" id="btnNew">重开</button>
+    </div>
+  </header>
+  <div class="newsbar" id="newsBar"></div>
+
+  <div class="main">
+    <aside class="panel left">
+      <div class="sec" style="padding:0"><div id="players"></div></div>
+      <div class="sec" style="padding:9px 12px 6px;border-bottom:none;border-top:1px solid var(--line)">
+        <div class="sec-title">连锁集团 <em id="chainCount"></em></div>
+      </div>
+      <div id="chains"></div>
+    </aside>
+
+    <div class="board-area">
+      <div class="board" id="board"></div>
+      <div id="scoreLayer"></div>
+      <div id="toastwrap"></div>
+    </div>
+
+    <aside class="panel right">
+      <div class="sec" style="padding:10px 12px 8px;border-bottom:none">
+        <div class="sec-title">你的手牌 <em id="handInfo"></em></div>
+      </div>
+      <div id="hand"></div>
+      <div id="actions"></div>
+      <div id="buyzone"></div>
+      <div class="sec" id="logsec" style="padding:8px 12px 4px;border-top:1px solid var(--line);border-bottom:none">
+        <div class="sec-title">交易记录</div>
+      </div>
+      <div id="log"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="ambient" id="ambient"></div>
+<div class="home" id="home">
+  <canvas id="rain"></canvas>
+  <div class="home-inner">
+    <div class="hm-kicker">M&A · ROGUE</div>
+    <div class="hm-title">宾果</div>
+    <div class="hm-sub">并购、杠杆、破产 —— 直到所有对手出局</div>
+    <div class="hm-btns">
+      <button class="hm-btn primary" id="hmStart">开始游戏</button>
+      <button class="hm-btn" id="hmAch">成 就</button>
+      <button class="hm-btn" id="hmRules">规 则</button>
+    </div>
+    <div class="hm-foot" id="hmFoot"></div>
+  </div>
+</div>
+<script>
+/* =========================================================================
+   宾果 · M&A  —  单文件原型
+   ========================================================================= */
+
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ===== 金额动效：金额越大，颜色越醒目、跳动越明显 ===== */
+let _prevCash = null;
+function cashTier(d){
+  const a = Math.abs(d);
+  if (a >= 10000) return 4;
+  if (a >= 5000) return 3;
+  if (a >= 1500) return 2;
+  return 1;
+}
+function spawnFloat(text, tier){
+  const host = document.getElementById('stCash');
+  if (!host) return;
+  const r = host.getBoundingClientRect();
+  const d = document.createElement('div');
+  d.className = 'float-money t' + tier;
+  d.textContent = text;
+  const jitter = (Math.random() * 44) - 22;   // 同帧多条浮字时错开，避免叠成一坨
+  d.style.left = Math.min(Math.max(r.left + r.width / 2 + jitter, 60), window.innerWidth - 80) + 'px';
+  // 顶栏贴边时向下飘，避免飞出屏幕
+  d.style.top = (r.top < 80 ? r.bottom + 6 : r.top - 6) + 'px';
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1500);
+}
+function shakeScreen(){
+  const app = document.querySelector('.app');
+  if (!app) return;
+  app.classList.remove('shake');
+  void app.offsetWidth;
+  app.classList.add('shake');
+  setTimeout(() => app.classList.remove('shake'), 520);
+}
+function popCashStat(){
+  const c = document.getElementById('stCash');
+  if (!c) return;
+  c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+}
+function trackCash(){
+  if (!S.players || !S.players[0]) return;
+  const cur = S.players[0].cash;
+  if (_prevCash !== null) {
+    const d = Math.round(cur - _prevCash);
+    if (Math.abs(d) >= 800) {
+      const t = cashTier(d);
+      spawnFloat((d > 0 ? '+' : '−') + money(Math.abs(d)), t);
+      popCashStat();
+      if (t >= 3) shakeScreen();
+    }
+  }
+  _prevCash = cur;
+}
+function spawnRing(el){
+  if (!el || !el.getBoundingClientRect) return;
+  const r = el.getBoundingClientRect();
+  const d = document.createElement('div');
+  d.className = 'fx-ring';
+  d.style.left = (r.left + r.width / 2) + 'px';
+  d.style.top = (r.top + r.height / 2) + 'px';
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 620);
+}
+/* AI 回合的等待：玩家点一下屏幕即可全程加速 */
+const aiWait = ms => sleep(S.fastAI ? Math.max(40, ms * 0.3) : ms);
+const money = n => '¥' + Math.round(n).toLocaleString('en-US');
+
+/* ---------- 连锁品牌（原创矢量重绘，配色参照经典版观感） ---------- */
+const SYMS = {
+  tower:'<rect x="9" y="33" width="30" height="9" rx="1"/><rect x="13" y="23" width="22" height="8" rx="1"/><rect x="18" y="13" width="12" height="8" rx="1"/>',
+  obelisk:'<polygon points="24,5 34,42 14,42"/>',
+  shield:'<path d="M24 5 L41 11 V25 Q41 39 24 45 Q7 39 7 25 V11 Z"/>',
+  globe:'<circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="24" cy="24" rx="7" ry="16" fill="none" stroke="currentColor" stroke-width="3"/><line x1="8" y1="24" x2="40" y2="24" stroke="currentColor" stroke-width="3"/>',
+  star:'<polygon points="24,4 29.5,18 44,19 32.5,28.5 36.5,43.5 24,34.5 11.5,43.5 15.5,28.5 4,19 18.5,18"/>',
+  crown:'<polygon points="7,38 4,11 16,21 24,6 32,21 44,11 41,38"/>',
+  orbit:'<circle cx="24" cy="24" r="9.5"/><ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="currentColor" stroke-width="3.5" transform="rotate(-22 24 24)"/>',
+  peak:'<polygon points="4,41 19,9 27,26 33,17 44,41"/>',
+  diamond:'<polygon points="24,4 44,24 24,44 4,24"/>',
+  wave:'<path d="M4 30 Q13 15 24 24 Q35 33 44 18 L44 34 Q35 45 24 37 Q13 29 4 40 Z"/>',
+  hex:'<polygon points="24,5 40,14.5 40,33.5 24,43 8,33.5 8,14.5"/>',
+  sun:'<circle cx="24" cy="24" r="11"/><g stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="24" y1="2" x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/><line x1="2" y1="24" x2="8" y2="24"/><line x1="40" y1="24" x2="46" y2="24"/><line x1="8" y1="8" x2="12" y2="12"/><line x1="36" y1="36" x2="40" y2="40"/><line x1="40" y1="8" x2="36" y2="12"/><line x1="12" y1="36" x2="8" y2="40"/></g>',
+  key:'<circle cx="24" cy="15" r="9" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="21.5" y="23" width="5" height="20" rx="1"/><rect x="21.5" y="32" width="13" height="5" rx="1"/>',
+  leaf:'<path d="M9 41 Q8 12 40 6 Q42 34 15 41 Z"/>',
+  anchor:'<circle cx="24" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="4"/><rect x="21.5" y="14" width="5" height="26"/><path d="M9 28 Q11 43 24 43 Q37 43 39 28" fill="none" stroke="currentColor" stroke-width="4"/>'
+};
+const BRANDS = [
+  {id:'tower',      en:'Tower',       zh:'塔楼',   tier:0, color:'#E8A03C', sym:'tower'},
+  {id:'luxor',      en:'Luxor',       zh:'卢克索', tier:0, color:'#4EA64F', sym:'obelisk'},
+  {id:'american',   en:'American',    zh:'美利坚', tier:1, color:'#DE5040', sym:'shield'},
+  {id:'continental',en:'Continental', zh:'大陆',   tier:1, color:'#3D7CD0', sym:'globe'},
+  {id:'festival',   en:'Festival',    zh:'嘉年华', tier:1, color:'#C64C88', sym:'star'},
+  {id:'imperial',   en:'Imperial',    zh:'帝国',   tier:2, color:'#D7B040', sym:'crown'},
+  {id:'worldwide',  en:'Worldwide',   zh:'环球',   tier:2, color:'#2BA39A', sym:'orbit'},
+  /* —— 无限模式扩展品牌（原创） —— */
+  {id:'zenith',     en:'Zenith',      zh:'天穹',   tier:2, color:'#8A9BC4', sym:'peak'},
+  {id:'meridian',   en:'Meridian',    zh:'子午',   tier:1, color:'#4FA0B8', sym:'diamond'},
+  {id:'aurora',     en:'Aurora',      zh:'极光',   tier:0, color:'#9C6BD6', sym:'wave'},
+  {id:'nimbus',     en:'Nimbus',      zh:'云庭',   tier:1, color:'#6E7E96', sym:'hex'},
+  {id:'vega',       en:'Vega',        zh:'织星',   tier:2, color:'#E07B4A', sym:'sun'},
+  {id:'orion',      en:'Orion',       zh:'猎户',   tier:0, color:'#7BA05B', sym:'key'},
+  {id:'solstice',   en:'Solstice',    zh:'至日',   tier:1, color:'#B5633F', sym:'leaf'}
+];
+const BMAP = {}; BRANDS.forEach(b => BMAP[b.id] = b);
+const brandOf = id => BMAP[id];
+const symSVG = s => `<svg viewBox="0 0 48 48" width="100%" height="100%" fill="currentColor">${SYMS[s] || ''}</svg>`;
+/* 迷你集团牌：与棋盘 .tile.chain 完全同款（品牌色渐变底 + 符号 + 斜纹高光），只是缩小 */
+const brandTile = (id, size) => {
+  const b = brandOf(id);
+  const st = `background:linear-gradient(160deg, ${b.color}, ${shade(b.color, -18)})` + (size ? `;width:${size}px;height:${size}px` : '');
+  return `<span class="cico bt" style="${st}"><span class="sym">${symSVG(b.sym)}</span></span>`;
+};
+
+/* ---------- 规则参数（可调） ---------- */
+const RULES = {
+  startCash: 6000,
+  startHand: 6,
+  playMax: 3,
+  buyMax: 3,
+  shareCap: 25,
+  safeAt: 11,
+  majMul: 10,
+  minMul: 5,
+  bonusBasis: 'survivor',
+  trustBust: { on: false, ratio: 0.55, minSize: 24 },
+  board: { cols: 10, rows: 8 },  // 中盘：80 格，给 7 条连锁留出共存空间
+  turnsPerYear: 12,              // 每财年每人行动上限（棋盘先满则提前结算）
+  aiCount: 2
+};
+
+/* ---------- 局内状态（Roguelike 层） ---------- */
+const RUN = {
+  year: 1, dp: 0, target: 8000, totalDP: 0,
+  playerTurns: 0, relics: [], hostileUsed: 0, hostileThisTurn: false,
+  mergerMul: 1, buyPenalty: 0,
+  credit: 300, debt: 0, deposits: [], bonds: [], debtPaid: 0, capitalized: 0, arrears: 0,
+  mode: null, aiSqueezedTurn: false,
+  over: false, bestYear: 0
+};
+
+/* ---------- 新闻事件（有预告，不是纯运气） ---------- */
+const NEWS = [
+  { id:'probe',  kind:'bad',  title:'监管调查',   text:'{c} 遭反垄断调查，股价重挫 35%',  mod:-0.35, turns:2 },
+  { id:'boom',   kind:'good', title:'行业利好',   text:'{c} 签下政府大单，股价走高 30%',  mod:0.30,  turns:2 },
+  { id:'panic',  kind:'bad',  title:'市场恐慌',   text:'全线抛售，所有上市连锁股价 −15%',  mod:-0.15, turns:1 },
+  { id:'rally',  kind:'good', title:'牛市情绪',   text:'资金涌入，所有上市连锁股价 +20%',  mod:0.20,  turns:1 },
+  { id:'freeze', kind:'bad',  title:'流动性枯竭', text:'{c} 股票停牌，年终兑现只按 60% 计',  freeze:true },
+  { id:'wave',   kind:'good', title:'并购潮',     text:'下一笔并购分红 ×1.3',             mergerMul:1.3 },
+  { id:'crunch', kind:'bad',  title:'信贷紧缩',   text:'本年度购股上限 −1',               buyPenalty:1 },
+  { id:'subsidy',kind:'good', title:'财政补贴',   text:'当局发放补贴，立即获得 ¥2,000',   grant:2000 }
+];
+/* ---------- 成就 ---------- */
+const ACH_KEY = 'acq_ach_v1';
+const ACHIEVEMENTS = [
+  { id:'first_merge', name:'第一桶金',   desc:'吃到第一次并购分红' },
+  { id:'majority',    name:'绝对控股',   desc:'以多数股身份拿到分红' },
+  { id:'hostile',     name:'野蛮人',     desc:'发动一次敌意收购' },
+  { id:'hunter',      name:'猎手',       desc:'让一名对手现金链断裂' },
+  { id:'squeeze_win', name:'抽贷收网',   desc:'因你断贷而让对手破产' },
+  { id:'all_out',     name:'一网打尽',   desc:'同一财年让所有对手出局' },
+  { id:'victory',     name:'最大赢家',   desc:'达成终局胜利条件' },
+  { id:'hell_victory',name:'地狱归来',   desc:'在地狱开局获胜' },
+  { id:'year5',       name:'五年计划',   desc:'打到第 5 财年' },
+  { id:'year8',       name:'长跑者',     desc:'打到第 8 财年' },
+  { id:'debt_clear',  name:'无债一身轻', desc:'还清全部贷款' },
+  { id:'deposit',     name:'理财达人',   desc:'理财到期兑付一次' },
+  { id:'bond_default',name:'踩雷',       desc:'持有的债券发生违约' },
+  { id:'dp50k',       name:'五万点',     desc:'单财年 DP 突破 50,000' },
+  { id:'classic_champ', name:'经典冠军',   desc:'在经典并购模式拿下净资产第一' },
+  { id:'tycoon',      name:'富可敌国',   desc:'通关时净资产越过该模式的财富成就线' }
+];
+function achLoad(){
+  try { return JSON.parse(localStorage.getItem(ACH_KEY) || '{}'); } catch (e) { return {}; }
+}
+function achSave(o){
+  try { localStorage.setItem(ACH_KEY, JSON.stringify(o)); } catch (e) {}
+}
+function unlock(id){
+  const a = ACHIEVEMENTS.find(x => x.id === id);
+  if (!a) return;
+  const got = achLoad();
+  if (got[id]) return;
+  got[id] = Date.now();
+  achSave(got);
+  toast(`成就解锁 · ${a.name}`, 'ach');
+  addLog(`<b>成就解锁</b>：${a.name} — ${a.desc}`);
+}
+function showAchievements(){
+  const got = achLoad();
+  const n = ACHIEVEMENTS.filter(a => got[a.id]).length;
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.style.maxWidth = '720px';
+  m.innerHTML = `<div class="m-title">成就</div>
+    <div class="m-sub">已解锁 ${n} / ${ACHIEVEMENTS.length}</div>
+    <div class="ach-grid" id="achGrid"></div>
+    <div class="m-close"><button class="btn primary" id="achClose">关闭</button></div>`;
+  const g = m.querySelector('#achGrid');
+  ACHIEVEMENTS.forEach(a => {
+    const on = !!got[a.id];
+    const d = document.createElement('div');
+    d.className = 'ach ' + (on ? 'on' : 'lock');
+    d.innerHTML = `<div class="ach-tag">${on ? '已解锁' : '未解锁'}</div>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-desc">${a.desc}</div>`;
+    g.appendChild(d);
+  });
+  ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#achClose').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+}
+
+/* ---------- 三种开局模式 ---------- */
+const MODES = [
+  { id:'classic', name:'经典并购', tag:'新手入门', color:'#8FA0B8', classic:true,
+    desc:'原汁原味的并购：12×9 大盘，只比净资产。没有负债、银行、遗物与年度目标，先把规则玩明白。',
+    cash:6000, debt:0, credit:0, aiCash:6000, targetMul:0, winNet:0, aiSkill:0, squeeze:0 },
+  { id:'normal', name:'稳健开局', tag:'标准', color:'#3e7a3e',
+    desc:'无负债，但对手起手更厚、目标线更陡，而且从第一年就会算分红账。',
+    cash:5200, debt:0, credit:300, aiCash:6800, targetMul:1.12, winNet:85000,
+    aiSkill:1, squeeze:0.28, lvOffset:1 },
+  { id:'debt', name:'负债开局', tag:'逆风翻盘', color:'#D8B45F',
+    desc:'开局欠银行 ¥8,000、现金只有 ¥3,000。对手起手更厚、段位更高，每财年还会主动抽你一次贷。',
+    cash:3000, debt:8000, credit:900, aiCash:8600, targetMul:1.28, winNet:78000,
+    aiSkill:1, squeeze:0.5, lvOffset:2 },
+  { id:'hell', name:'地狱开局', tag:'极低胜率', color:'#E2675A',
+    desc:'欠款 ¥9,600 已吃掉 96% 的授信额度，再滚两期利息就会强制平仓；对手现金最厚、段位最高，每财年还会主动抽你一次贷。',
+    cash:2200, debt:9600, credit:900, aiCash:9000, targetMul:1.28, winNet:50000,
+    aiSkill:1, squeeze:0.55, lvOffset:2 }
+];
+
+/* ---------- 监管年（对应 Boss 盲注：直接破坏你的打法） ---------- */
+const REGS = [
+  { id:'noHostile', name:'并购审查', desc:'本年不得发动敌意收购' },
+  { id:'cap',       name:'分红上限', desc:'单次并购计入 DP 封顶 ¥4,000', dpCap:4000 },
+  { id:'cost2',     name:'合规审计', desc:'本年运营成本 ×2', costMul:2 },
+  { id:'buyMinus',  name:'牌照收紧', desc:'本年购股上限 −1', buyMinus:1 },
+  { id:'noDiv',     name:'股息税',   desc:'本年股息归零', noDiv:true },
+  { id:'weakMul',   name:'反垄断加压', desc:'本年所有倍率 ×0.7', dpMul:0.7 },
+  { id:'storm',     name:'清算风暴', desc:'本年运营成本 ×1.6，对手起手现金 −30%', costMul:1.6, aiCashCut:0.7 }
+];
+
+/* ---------- 遗物 ---------- */
+const RELIC_SLOTS = 5;
+const RARITY_NAME = { common:'普通', rare:'稀有', legend:'传奇' };
+const RARITY_PRICE = { common:1200, rare:2400, legend:4200 };
+const RELICS = [
+  { id:'parachute', name:'金色降落伞', tag:'资源', rarity:'common', short:'伞', desc:'每个财年开始，额外获得 ¥2,500 现金' },
+  { id:'boardroom', name:'董事席位',   tag:'资源', rarity:'common', short:'席', desc:'每财年起手手牌 +2 张' },
+  { id:'market',    name:'做市商',     tag:'资源', rarity:'common', short:'市', desc:'每回合购股上限 +1' },
+  { id:'intel',     name:'情报网',     tag:'规则', rarity:'common', short:'情', desc:'解除战争迷雾，可看到对手持股与现金' },
+  { id:'premium',   name:'多数股溢价', tag:'倍率', rarity:'rare',   short:'多', desc:'多数股分红计入 DP 时 ×1.6' },
+  { id:'alliance',  name:'少数股联盟', tag:'倍率', rarity:'rare',   short:'少', desc:'少数股分红计入 DP 时 ×2.2' },
+  { id:'scale',     name:'规模红利',   tag:'倍率', rarity:'rare',   short:'规', desc:'存续连锁每满 10 格，DP 再 ×1.1（可叠乘）' },
+  { id:'antitrust', name:'反垄断豁免', tag:'规则', rarity:'rare',   short:'豁', desc:'安全规模 +4，并购窗口更长' },
+  { id:'swap',      name:'换股协议',   tag:'规则', rarity:'rare',   short:'换', desc:'被并购方股份按 3:2 转换（原 2:1）' },
+  { id:'gloves',    name:'白手套',     tag:'规则', rarity:'rare',   short:'白', desc:'每财年前 2 次敌意收购免于反垄断调查（第 3 次起照常受罚）' },
+  { id:'hostile',   name:'敌意收购',   tag:'规则', rarity:'rare',   short:'敌', desc:'<b>一次性技能</b>：强行合并两家相邻连锁，规模大的一方存续（用后消失，可再次购入；每次使用都会招来反垄断调查）' },
+  { id:'squeeze',   name:'断贷施压',   tag:'规则', rarity:'rare',   short:'贷', desc:'<b>一次性技能</b>：指定对手本回合运营成本 ×3、禁止购股与抛股补缴（使用后消失，可再次购入）' },
+  { id:'lobby',     name:'国会游说',   tag:'倍率', rarity:'legend', short:'游', desc:'所有分红倍率再 ×1.5（最终乘区）' },
+  { id:'shortsell', name:'做空机构',   tag:'倍率', rarity:'legend', short:'空', desc:'每次并购额外获得「被并购方规模 ×200」DP' }
+];
+const RELIC_MAP = {}; RELICS.forEach(r => RELIC_MAP[r.id] = r);
+function hasRelic(id){ return RUN.relics.includes(id); }
+function buyMaxNow(){ return Math.max(1, RULES.buyMax + (hasRelic('market') ? 1 : 0) - (RUN.buyPenalty || 0) - (RUN.reg && RUN.reg.buyMinus ? 1 : 0)); }
+function handSizeNow(){ return RULES.startHand + (hasRelic('boardroom') ? 2 : 0); }
+function dpFactors(kind, size){
+  const parts = [];
+  if (kind === 'maj' && hasRelic('premium')) parts.push({ l:'多数股溢价', v:1.6 });
+  if (kind === 'min' && hasRelic('alliance')) parts.push({ l:'少数股联盟', v:2.2 });
+  if (hasRelic('scale')) {
+    const n = Math.floor(size / 10);
+    if (n > 0) parts.push({ l:`规模红利 ×${n}`, v:Math.pow(1.1, n) });
+  }
+  if (hasRelic('lobby')) parts.push({ l:'国会游说', v:1.5 });
+  if (RUN.mergerMul && RUN.mergerMul !== 1) parts.push({ l:'并购潮', v:RUN.mergerMul });
+  if (RUN.reg && RUN.reg.dpMul) parts.push({ l:RUN.reg.name, v:RUN.reg.dpMul });
+  return parts;
+}
+
+/* ---------- 定价：按规模分档，41 格以上无限增长 ---------- */
+const TIER_OFF = [0, 100, 200];
+function priceOf(size, tier){
+  if (!size || size < 2) return 0;
+  const base =
+    size === 2 ? 200 :
+    size === 3 ? 300 :
+    size === 4 ? 400 :
+    size === 5 ? 500 :
+    size <= 10 ? 600 :
+    size <= 20 ? 700 :
+    size <= 30 ? 800 :
+    size <= 40 ? 900 :
+    1000 + Math.floor((size - 41) / 10) * 100;  // 无限：每超 10 格 +100
+  return base + TIER_OFF[tier || 0];
+}
+
+/* ---------- 现价：叠加新闻扰动 / 停牌 ---------- */
+function chainMod(id){
+  const ch = S.chains[id];
+  return ch && ch.priceMod ? 1 + ch.priceMod : 1;
+}
+function priceAt(id, size){
+  return Math.max(50, Math.round(priceOf(size, brandOf(id).tier) * chainMod(id)));
+}
+function chainPrice(id){
+  const ch = S.chains[id];
+  if (!ch || !ch.size) return 0;
+  return priceAt(id, ch.size);
+}
+function canTrade(id){
+  const ch = S.chains[id];
+  return !(ch && ch.frozen > 0);
+}
+
+/* ---------- 银行：信贷 / 理财 / 债券 ---------- */
+function creditLimit(){ return 1000 + RUN.credit * 10; }
+/* 现金是否吃紧到需要借钱翻盘（连下回合成本 + 一股都吃不下） */
+function bankHintOn(){
+  if (RUN.classic || !RUN.mode) return false;
+  if (!S.players || !S.players[0]) return false;
+  if (creditLimit() - RUN.debt <= 0) return false;      // 没额度，提示也没用
+  const p = S.players[0];
+  const need = upkeepOf(p) + interestDue();
+  const prices = activeChains().map(id => chainPrice(id)).filter(v => v > 0);
+  const minShare = prices.length ? Math.min(...prices) : 0;
+  return p.cash < need + minShare + 300;
+}
+function loanRate(){ return Math.max(0.025, 0.05 - RUN.credit / 20000); }
+function interestDue(){ return Math.round(RUN.debt * loanRate()); }
+/* 负债等级：按"债务 / 授信额度"分黄红两级 */
+function debtLevel(){
+  if (RUN.classic || !RUN.debt) return '';
+  const limit = Math.max(1, creditLimit());
+  const r = RUN.debt / limit;
+  if (r >= 0.95) return 'danger';
+  if (r >= 0.6) return 'warn';
+  return '';
+}
+function paintAmbient(){
+  const el = document.getElementById('ambient');
+  if (!el) return;
+  const lv = debtLevel();
+  el.classList.toggle('warn', lv === 'warn');
+  el.classList.toggle('danger', lv === 'danger');
+}
+/* 每回合开始结息：付不出的部分并入本金（复利），超额授信则强制平仓 */
+function chargeInterest(){
+  if (RUN.classic || !RUN.debt) return;
+  const p = S.players[0];
+  const due = interestDue();
+  if (due <= 0) return;
+  const pay = Math.min(p.cash, due);
+  p.cash -= pay;
+  RUN.debtPaid = (RUN.debtPaid || 0) + pay;
+  const short = due - pay;
+  if (short > 0) {
+    RUN.debt += short;
+    RUN.capitalized = (RUN.capitalized || 0) + short;
+    addLog(`<b>利息滚存</b>：欠息 ${money(short)} 并入本金，债务升至 ${money(RUN.debt)}`);
+    toast(`利息未付，${money(short)} 滚入本金`);
+  }
+  // 仅在"欠息滚存导致超限"时追缴，避免初始状态异常就直接判死
+  const limit = creditLimit();
+  if (short > 0 && RUN.debt > limit) {
+    let need = RUN.debt - limit;
+    const ids = Object.keys(p.stocks).filter(id => (p.stocks[id] || 0) > 0)
+      .sort((a, b) => chainPrice(b) - chainPrice(a));
+    let sold = 0;
+    for (const id of ids) {
+      while (need > 0 && (p.stocks[id] || 0) > 0) {
+        const v = Math.round(chainPrice(id) * 0.7);
+        p.stocks[id]--; S.chains[id].issued = Math.max(0, S.chains[id].issued - 1);
+        p.cash += v; RUN.debt -= v; need -= v; sold++;
+      }
+      if (need <= 0) break;
+    }
+    if (sold) addLog(`<b>强制平仓</b>：银行低价变现 ${sold} 股抵债，债务降至 ${money(RUN.debt)}`);
+    if (RUN.debt > limit) {
+      S.over = true; RUN.over = true;
+      addLog(`<b>资不抵债</b>：债务 ${money(RUN.debt)} 已超出授信 ${money(limit)}，抵押物不足`);
+      renderAll();
+      showRunOver('资不抵债：债务滚存超出授信额度，抵押物被清零');
+      return;
+    }
+  }
+  renderAll();
+}
+function creditDelta(v){ RUN.credit = Math.max(0, Math.min(1000, RUN.credit + v)); }
+function borrowAmt(v){
+  const room = creditLimit() - RUN.debt;
+  if (room <= 0) { toast('已超授信额度，须先还款'); return 0; }
+  const amt = Math.min(v, room);
+  if (amt <= 0) return 0;
+  RUN.debt += amt;
+  S.players[0].cash += amt;
+  creditDelta(-3);
+  addLog(`<b>贷款</b>：借入 ${money(amt)}，欠款 ${money(RUN.debt)}`);
+  return amt;
+}
+function repayAmt(v){
+  const amt = Math.min(v, RUN.debt, S.players[0].cash);
+  if (amt <= 0) return 0;
+  RUN.debt -= amt;
+  S.players[0].cash -= amt;
+  creditDelta(5);
+  if (RUN.debt <= 0) unlock('debt_clear');
+  addLog(`<b>还款</b>：偿还 ${money(amt)}，欠款 ${money(RUN.debt)}`);
+  return amt;
+}
+function depositCost(){ return 3000; }
+function depositRate(){ return 0.12; }
+function buyDeposit(){
+  const c = depositCost();
+  if (S.players[0].cash < c) return toast('现金不足');
+  S.players[0].cash -= c;
+  RUN.deposits.push({ amt:c, left:3 });
+  creditDelta(8);
+  addLog(`<b>理财</b>：投入 ${money(c)}，锁定 3 回合，到期 +12%`);
+  renderAll();
+}
+function bondFace(){ return 2000; }
+function bondCoupon(){ return 150; }
+function bondTurns(){ return 4; }
+function bondableChains(){ return activeChains().filter(id => !RUN.bonds.some(b => b.chainId === id)); }
+function buyBond(chainId){
+  const f = bondFace();
+  if (S.players[0].cash < f) return toast('现金不足');
+  S.players[0].cash -= f;
+  RUN.bonds.push({ chainId, face:f, coupon:bondCoupon(), left:bondTurns() });
+  creditDelta(4);
+  addLog(`<b>认购债券</b>：${brandOf(chainId).zh} 公司债 ${money(f)}，每回合票息 ${money(bondCoupon())}，4 回合后还本；该连锁被并购则违约`);
+  renderAll();
+}
+/* 每回合理财/债券结算 */
+function tickFinance(){
+  const me = S.players[0];
+  for (let i = RUN.deposits.length - 1; i >= 0; i--) {
+    const d = RUN.deposits[i];
+    d.left--;
+    if (d.left <= 0) {
+      const back = Math.round(d.amt * (1 + depositRate()));
+      me.cash += back;
+      creditDelta(12);
+      unlock('deposit');
+      addLog(`<b>理财到期</b>：收回 ${money(back)}`);
+      RUN.deposits.splice(i, 1);
+    }
+  }
+  for (let i = RUN.bonds.length - 1; i >= 0; i--) {
+    const b = RUN.bonds[i];
+    const ch = S.chains[b.chainId];
+    if (!ch || ch.size === 0) {
+      creditDelta(-30);
+      unlock('bond_default');
+      addLog(`<b>债券违约</b>：${brandOf(b.chainId).zh} 已被并购，本金 ${money(b.face)} 归零`);
+      RUN.bonds.splice(i, 1);
+      continue;
+    }
+    me.cash += b.coupon;
+    creditDelta(3);
+    b.left--;
+    if (b.left <= 0) {
+      me.cash += b.face;
+      creditDelta(10);
+      addLog(`<b>债券兑付</b>：${brandOf(b.chainId).zh} 还本 ${money(b.face)}`);
+      RUN.bonds.splice(i, 1);
+    }
+  }
+}
+
+/* ---------- 运营成本：现金的常规出口 ---------- */
+function upkeepOf(p){
+  if (RUN.classic) return 0;
+  let shares = 0;
+  for (const id in p.stocks) shares += p.stocks[id] || 0;
+  const regMul = RUN.reg && RUN.reg.costMul ? RUN.reg.costMul : 1;
+  // 持股计入成本的上限 20 股：避免大盘面下"多持股 = 罚款"
+  const weighed = Math.min(shares, 20);
+  return Math.round((100 + 22 * weighed) * (1 + 0.12 * (RUN.year - 1)) * regMul);
+}
+/* AI 付不出才按 7 折强制抛售；人类玩家走 askShortfall 弹窗 */
+function interestOf(p){ return Math.min(5, Math.floor(p.cash / 6000)) * 150; }
+function chargeUpkeep(p){
+  const sq = (p.squeeze && p.squeeze > 1) ? p.squeeze : 1;
+  const noLiq = !!p.noLiquidate;
+  p.squeeze = 1; p.noLiquidate = false;
+  const cost = Math.round(upkeepOf(p) * sq);
+  if (p.cash >= cost) { p.cash -= cost; return { ok:true, cost, sold:0, broke:false }; }
+  // 被施压者：现金见底时由银行宽限（不再因断贷直接破产），缺口部分免除
+  if (noLiq) {
+    const short = cost - p.cash;
+    p.cash = 0;
+    addLog(`${p.name} 融资受阻，现金见底；银行宽限 ${money(short)}，本回合勉强维持`);
+    return { ok:true, cost, sold:0, broke:false, waived:short };
+  }
+  let need = cost - p.cash, sold = 0;
+  const ids = Object.keys(p.stocks).filter(id => (p.stocks[id] || 0) > 0)
+    .sort((a, b) => chainPrice(b) - chainPrice(a));
+  for (const id of ids) {
+    while (need > 0 && (p.stocks[id] || 0) > 0) {
+      const v = Math.round(chainPrice(id) * 0.7);
+      p.stocks[id]--; p.cash += v; sold++;
+      S.chains[id].issued = Math.max(0, S.chains[id].issued - 1);
+      need -= v;
+    }
+    if (need <= 0) break;
+  }
+  if (p.cash < cost) { p.cash = 0; return { ok:false, cost, sold, broke:true }; }
+  p.cash -= cost;
+  return { ok:true, cost, sold, broke:false };
+}
+
+/* ---------- 新闻：先出风声，下一回合才生效 ---------- */
+function drawNews(){
+  const act = activeChains();
+  const tpl = NEWS[Math.floor(Math.random() * NEWS.length)];
+  let chainId = null;
+  if (tpl.mod || tpl.freeze) {
+    if (!act.length) return null;
+    chainId = act[Math.floor(Math.random() * act.length)];
+  }
+  const text = tpl.text.replace('{c}', chainId ? brandOf(chainId).zh : '');
+  return { tpl, chainId, text, turns: tpl.turns || 1 };
+}
+function applyNews(n){
+  const t = n.tpl;
+  if (t.mod) {
+    if (n.chainId) {
+      const ch = S.chains[n.chainId];
+      ch.priceMod = t.mod; ch.modTurns = n.turns;
+    } else {
+      activeChains().forEach(id => { const ch = S.chains[id]; ch.priceMod = t.mod; ch.modTurns = n.turns; });
+    }
+  }
+  if (t.freeze && n.chainId) S.chains[n.chainId].frozen = 1;
+  if (t.mergerMul) RUN.mergerMul = t.mergerMul;
+  if (t.buyPenalty) RUN.buyPenalty = 1;
+  if (t.grant) S.players[0].cash += t.grant;
+  addLog(`<b>新闻</b>：${n.text}`);
+  toast(n.text);
+}
+function decayNews(){
+  for (const id in S.chains) {
+    const ch = S.chains[id];
+    if (ch.modTurns > 0) { ch.modTurns--; if (ch.modTurns === 0) ch.priceMod = 0; }
+  }
+}
+function tickNews(){
+  decayNews();
+  if (S.news && --S.news.turnsLeft <= 0) S.news = null;
+  if (S.newsForecast) {
+    S.news = S.newsForecast;
+    S.newsForecast = null;
+    S.news.turnsLeft = S.news.turns;
+    applyNews(S.news);
+  }
+  if (S.roundNo % 3 === 0 && !S.newsForecast && !S.news && activeChains().length) {
+    const n = drawNews();
+    if (n) {
+      S.newsForecast = n;
+      addLog(`<b>风声</b>：${n.text}（下回合生效）`);
+    }
+  }
+}
+
+/* ---------- 状态 ---------- */
+const S = {
+  cols:12, rows:9, cells:new Map(), deck:[], players:[],
+  chains:{}, unlocked:[], turn:0, phase:'play', plays:0, buys:0,
+  era:1, turnNo:1, thresholdBonus:0, log:[], busy:false, over:false,
+  gen:0, lastUnlockTurn:-1, everFounded:new Set(),
+  news:null, newsForecast:null, roundNo:1
+};
+
+/* ---------- 坐标工具 ---------- */
+const colLabel = c => String(c + 1);
+function rowLabel(r){ let s='', n=r; do { s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0); return s; }
+const tileName = k => { const [c, r] = k.split('_').map(Number); return colLabel(c) + rowLabel(r); };
+function neighbors(k){
+  const [c, r] = k.split('_').map(Number);
+  const out = [];
+  if (S.cells.has((c+1)+'_'+r)) out.push((c+1)+'_'+r);
+  if (S.cells.has((c-1)+'_'+r)) out.push((c-1)+'_'+r);
+  if (S.cells.has(c+'_'+(r+1))) out.push(c+'_'+(r+1));
+  if (S.cells.has(c+'_'+(r-1))) out.push(c+'_'+(r-1));
+  return out;
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const threshold = () => RULES.safeAt + S.thresholdBonus + (hasRelic('antitrust') ? 4 : 0);
+const activeChains = () => S.unlocked.filter(id => S.chains[id].size > 0);
+const availableBrands = () => S.unlocked.filter(id => S.chains[id].size === 0);
+
+/* ---------- 初始化：一局 Roguelike = 若干财年 ---------- */
+function newRun(modeId){
+  RUN.mode = MODES.find(m => m.id === modeId) || MODES[0];
+  RUN.year = 1; RUN.dp = 0; RUN.totalDP = 0; RUN.playerTurns = 0;
+  RUN.relics = []; RUN.hostileUsed = 0; RUN.over = false; RUN.bestYear = 0;
+  RUN.credit = RUN.mode.credit;
+  RUN.debt = RUN.mode.debt;
+  RUN.debtPaid = 0; RUN.capitalized = 0; RUN.arrears = 0;
+  RUN.deposits = []; RUN.bonds = [];
+  RUN.aiSqueezedTurn = false;
+  RUN.classic = !!RUN.mode.classic;
+  document.body.classList.toggle('mode-classic', RUN.classic);
+  RUN.target = targetFor(1);
+  S.carryCash = RUN.mode.cash;
+  startYear();
+}
+/* 净资产（含债务）：这是终局的唯一衡量口径 */
+function myNet(){
+  return netWorth(S.players[0]) - (RUN.debt || 0);
+}
+function targetFor(year){
+  if (RUN.mode && RUN.mode.classic) return 0;
+  const mul = (RUN.mode && RUN.mode.targetMul) || 1;
+  return Math.round(6000 * Math.pow(1.38, year - 1) * mul / 500) * 500;
+}
+function relicPrice(r){
+  const base = RARITY_PRICE[(r && r.rarity) || 'common'];
+  return Math.round(base * (1 + 0.18 * (RUN.year - 1)));
+}
+function startYear(){
+  S.gen++;                        // 作废在途异步步骤
+  const cols = RUN.classic ? 12 : RULES.board.cols;
+  const rows = RUN.classic ? 9 : RULES.board.rows;
+  S.cols = cols; S.rows = rows; S.cells.clear(); S.deck = [];
+  S.turn = 0; S.phase = 'play'; S.plays = 0; S.buys = 0;
+  S.era = 1; S.turnNo = 1; S.thresholdBonus = 0; S.log = []; S.over = false; S.busy = false;
+  S.lastUnlockTurn = -1; S.everFounded = new Set();
+  S.news = null; S.newsForecast = null; S.roundNo = 1;
+  RUN.mergerMul = 1; RUN.buyPenalty = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
+    S.cells.set(c + '_' + r, { c, r, placed:false, chain:null });
+  S.deck = [...S.cells.keys()]; shuffle(S.deck);
+  S.chains = {};
+  BRANDS.forEach(b => S.chains[b.id] = { id:b.id, size:0, safe:false, issued:0 });
+  S.unlocked = BRANDS.slice(0, 7).map(b => b.id);
+  S.everFounded = new Set();
+
+  RUN.reg = (!RUN.classic && RUN.year % 3 === 0) ? REGS[Math.floor(Math.random() * REGS.length)] : null;
+  const startCash = S.carryCash + (hasRelic('parachute') ? 2500 : 0);
+  const aiBase = ((RUN.mode && RUN.mode.aiCash) || 5000) + 1000 * (RUN.year - 1);
+  const aiCash = Math.round(aiBase * (RUN.reg && RUN.reg.aiCashCut ? RUN.reg.aiCashCut : 1));
+  S.players = [
+    { id:0, name:'你', isAI:false, cash:startCash, hand:[], stocks:{}, color:'#D8B45F' }
+  ];
+  const aiN = (RUN.mode && RUN.mode.aiCount) || RULES.aiCount;
+  const POOL = ['沈万山', '吕慕白', '顾北辰', '孟千棠', '陆云舟', '宋知远', '韩清野', '白景舟', '苏鸿儒', '唐书白'];
+  for (let i = POOL.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [POOL[i], POOL[j]] = [POOL[j], POOL[i]]; }
+  const AICOL = ['#4a7fb5', '#b03a2e', '#7d5aa0', '#5c8a4a', '#a06a8f'];
+  for (let i = 0; i < aiN; i++) {
+    S.players.push({ id:i + 1, name:POOL[i] || ('对手 ' + (i + 1)), isAI:true, cash:aiCash, hand:[], stocks:{}, color:AICOL[i] || '#8b7355' });
+  }
+  const hs = handSizeNow();
+  S.players.forEach(p => { for (let i = 0; i < hs; i++) { const t = S.deck.pop(); if (t) p.hand.push(t); } p.cashShown = p.cash; });
+
+  RUN.dp = 0; RUN.playerTurns = 0; RUN.hostileUsed = 0;
+  RUN.aiSqueezeCount = 0;
+  RUN.deposits = []; RUN.bonds = [];
+  RUN.target = targetFor(RUN.year);
+  if (RUN.year >= 5) unlock('year5');
+  if (RUN.year >= 8) unlock('year8');
+
+  $('#log').innerHTML = '';
+  addLog(RUN.classic
+    ? `<b>经典对局</b> 开始 · 棋盘 12×9 · 只比净资产`
+    : `<b>第 ${RUN.year} 财年</b> 开始 · 目标 ${RUN.target.toLocaleString('en-US')} DP · 棋盘 ${S.cols}×${S.rows}`);
+  if (RUN.reg) { addLog(`<b>监管年</b>：${RUN.reg.name} — ${RUN.reg.desc}`); toast(`监管年：${RUN.reg.name}`); }
+  if (aiLevel() > 0) addLog(`<b>对手强度</b> Lv.${aiLevel()}　${['','会算分红账','多买一股','懂得留现金','会打敌意收购','全力绞杀'][aiLevel()] || ''}`);
+  buildBoard(); renderAll(); startTurn();
+}
+
+/* ---------- 现金不足：不自动抛售，由玩家选择 ---------- */
+function askShortfall(p, cost){
+  return new Promise(resolve => {
+    const short = cost - p.cash;
+    let sel = {};
+    const ids = Object.keys(p.stocks).filter(id => (p.stocks[id] || 0) > 0);
+    const ov = document.createElement('div'); ov.className = 'overlay';
+    const m = document.createElement('div'); m.className = 'modal';
+    m.style.maxWidth = '600px';
+    m.innerHTML = `<div class="m-title">现金不足</div>
+      <div class="m-sub">本回合运营成本 ${money(cost)}，你手上有 ${money(p.cash)}，还差 <b style="color:#E2675A">${money(short)}</b>。</div>
+      <div class="sell-list" id="sfList"></div>
+      <div class="m-note" id="sfNote"></div>
+      <div class="m-close">
+        <button class="btn" id="sfConcede" style="color:#b03a2e;border-color:#b03a2e">商业认输 · 破产</button>
+        <button class="btn" id="sfArrears">先记账 · 年末结算</button>
+        <button class="btn" id="sfBorrow">向银行借款 ${money(short)}</button>
+        <button class="btn primary" id="sfOk" disabled>确认卖出</button>
+      </div>`;
+    ov.appendChild(m); document.body.appendChild(ov);
+    const list = m.querySelector('#sfList');
+    const note = m.querySelector('#sfNote');
+    const okBtn = m.querySelector('#sfOk');
+    const borrowBtn = m.querySelector('#sfBorrow');
+    const arrBtn = m.querySelector('#sfArrears');
+    m.querySelector('#sfConcede').onclick = () => { done('concede'); };
+
+    const room = Math.max(0, creditLimit() - (RUN.debt || 0));
+
+    function income(){
+      let v = 0;
+      for (const id in sel) v += sel[id] * chainPrice(id);
+      return Math.round(v);
+    }
+    function paint(){
+      list.innerHTML = '';
+      if (!ids.length) {
+        list.innerHTML = '<div class="none">你没有任何持股，只能借款或记账。</div>';
+      }
+      ids.forEach(id => {
+        const n = p.stocks[id] || 0;
+        const price = chainPrice(id);
+        const cur = sel[id] || 0;
+        const row = document.createElement('div');
+        row.className = 'srow';
+        row.innerHTML = `${brandTile(id, 16)}
+          <span class="sn">${brandOf(id).zh}</span>
+          <span class="sq">持有 ${n} 股 · 当前 ${money(price)}</span>
+          <button class="sbtn" data-op="-">−</button>
+          <b class="sc">${cur}</b>
+          <button class="sbtn" data-op="+">＋</button>
+          <span class="sv">${money(cur * price)}</span>`;
+        row.querySelector('[data-op="-"]').onclick = () => { sel[id] = Math.max(0, cur - 1); paint(); };
+        row.querySelector('[data-op="+"]').onclick = () => { sel[id] = Math.min(n, cur + 1); paint(); };
+        list.appendChild(row);
+      });
+      const got = income();
+      const enough = got >= short;
+      okBtn.disabled = !enough;
+      okBtn.textContent = enough ? `确认卖出 · 得 ${money(got)}` : `还差 ${money(short - got)}`;
+      borrowBtn.disabled = room <= 0;
+      borrowBtn.textContent = room > 0 ? `向银行借款 ${money(short)}` : '授信已满，无法借款';
+      note.innerHTML = `卖出按当前市价即时成交。<br>借款会记入债务（每回合计息 ${(loanRate() * 100).toFixed(1)}%，可用额度 ${money(room)}）。<br>「先记账」不产生利息，但会在<b>年末董事会结算时一次性扣款</b>。`;
+    }
+    paint();
+
+    function done(kind){
+      ov.remove();
+      if (kind === 'concede') { resolve({ concede:true }); return; }
+      if (kind === 'sell') {
+        for (const id in sel) {
+          const n = sel[id];
+          if (!n) continue;
+          const price = chainPrice(id);
+          p.stocks[id] -= n;
+          p.cash += n * price;
+          S.chains[id].issued = Math.max(0, S.chains[id].issued - n);
+        }
+        addLog(`你卖出持股，得 ${money(income())}，用于支付运营成本`);
+      } else if (kind === 'borrow') {
+        RUN.debt = (RUN.debt || 0) + short;
+        p.cash += short;
+        addLog(`<b>向银行借款</b> ${money(short)}，债务升至 ${money(RUN.debt)}`);
+      } else {
+        p.cash += short;                       // 视为已垫付
+        RUN.arrears = (RUN.arrears || 0) + short;
+        addLog(`<b>记账 ${money(short)}</b>：年末董事会结算时扣款`);
+      }
+      resolve(true);
+    }
+    okBtn.onclick = () => { if (!okBtn.disabled) done('sell'); };
+    borrowBtn.onclick = () => { if (!borrowBtn.disabled) done('borrow'); };
+    arrBtn.onclick = () => done('arrears');
+  });
+}
+
+/* ---------- 经典模式：全员安全即终局 ---------- */
+function classicOver(){
+  if (emptyCount() === 0) return true;              // 棋盘填满
+  const act = activeChains();
+  if (!act.length) return false;
+  if (act.some(id => S.chains[id].size >= 41)) return true;   // 原版：单链达到 41 格即终局
+  return act.every(id => S.chains[id].safe);        // 全部安全
+}
+function endClassic(){
+  S.gen++; S.busy = true; S.over = true; RUN.over = true;
+  const ranked = [...S.players].sort((a, b) => netWorth(b) - netWorth(a));
+  const rank = ranked.findIndex(p => p.id === 0) + 1;
+  if (rank === 1) unlock('classic_champ');
+  addLog(`<b>经典对局结束</b>：你以 ${money(netWorth(S.players[0]))} 净资产排名第 ${rank}`);
+  showClassicResult(ranked, rank);
+}
+function showClassicResult(ranked, rank){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal ' + (rank === 1 ? 'celebrate' : '');
+  m.style.maxWidth = '560px';
+  m.innerHTML = `<div class="m-title">经典对局结束 · 第 ${rank} 名</div>
+    <div class="m-sub">所有连锁都已安全，牌局收官。经典模式只比净资产，没有破产与负债。</div>
+    <div class="rank">${ranked.map((p, i) => `
+      <div class="rrow${p.id === 0 ? ' me' : ''}">
+        <span class="rk">${i + 1}</span>
+        <span class="rn">${p.name}</span>
+        <span class="rv">现金 <b>${money(p.cash)}</b></span>
+        <span class="rv">合计 <b>${money(netWorth(p))}</b></span>
+      </div>`).join('')}</div>
+    <div class="m-note">${rank === 1
+      ? '净资产第一。接下来可以试「稳健开局」：会多出运营成本、遗物构筑与逐年提高的目标线。'
+      : '净资产不是第一。经典模式没有惩罚，多打几局熟悉并购节奏即可。'}</div>
+    <div class="m-close">
+      <button class="btn" id="clAgain">换个模式</button>
+      <button class="btn primary" id="clSame">再来一局</button>
+    </div>`;
+  ov.appendChild(m); document.body.appendChild(ov);
+  if (rank === 1) { fireworks(2200); m.classList.add('shake'); }
+  m.querySelector('#clAgain').onclick = () => { ov.remove(); stopFireworks(); showModeSelect(); };
+  m.querySelector('#clSame').onclick = () => { ov.remove(); stopFireworks(); newRun('classic'); };
+}
+
+/* ---------- 财年结算 ---------- */
+function endYear(){
+  S.gen++; S.busy = true; S.over = true;
+  const p = S.players[0];
+  let liq = 0, div = 0;
+  for (const id in p.stocks) {
+    const n = p.stocks[id] || 0;
+    if (!n) continue;
+    const ch = S.chains[id];
+    if (ch && ch.size) {
+      const pr = Math.round(chainPrice(id) * (ch.frozen > 0 ? 0.6 : 1));
+      liq += n * pr;
+      div += n * pr * 0.5;          // 年终结息：持股越久越值钱，给被动打法一条下限
+    }
+    p.stocks[id] = 0;
+  }
+  // 财年末：理财与债券强制到期
+  let fin = 0, finBad = 0;
+  RUN.deposits.forEach(d => { fin += Math.round(d.amt * (1 + depositRate() * d.left / 3)); });
+  RUN.bonds.forEach(b => {
+    const ch = S.chains[b.chainId];
+    if (ch && ch.size > 0) fin += b.face;
+    else finBad += b.face;
+  });
+  p.cash += fin;
+  RUN.deposits = []; RUN.bonds = [];
+  if (fin) addLog(`<b>金融到期</b>：收回 ${money(fin)}`);
+  if (finBad) addLog(`<b>违约核销</b>：${money(finBad)} 本金归零`);
+  const fee = Math.round(liq * 0.08);      // 清算手续费 8%
+  liq -= fee;
+  div = Math.round(liq * 0.5);             // 分红按"实际到手"的净额计算，与面板显示一致
+  if (RUN.reg && RUN.reg.noDiv) div = 0;
+  RUN.dp += div;
+  p.cash += liq;
+  S.carryCash = p.cash;
+  RUN.totalDP += RUN.dp;
+  renderAll();
+  // 年末董事会：先结清"记账"欠款（现金不足则转入债务）
+  if (RUN.arrears > 0) {
+    const pay = Math.min(p.cash, RUN.arrears);
+    p.cash -= pay;
+    const rest = RUN.arrears - pay;
+    if (rest > 0) {
+      RUN.debt = (RUN.debt || 0) + rest;
+      addLog(`<b>记账欠款</b>：付现 ${money(pay)}，其余 ${money(rest)} 转入债务`);
+    } else {
+      addLog(`<b>记账欠款</b>：${money(pay)} 已从现金扣除`);
+    }
+    RUN.arrears = 0;
+  }
+  const ok = RUN.dp >= RUN.target;
+  addLog(`<b>财年 ${RUN.year} 结束</b>：结息 +${div.toLocaleString('en-US')} DP · 合计 ${RUN.dp.toLocaleString('en-US')} / ${RUN.target.toLocaleString('en-US')} · 清算 ${money(liq)}（手续费 ${money(fee)}）`);
+  showYearEnd(ok, liq, div);
+}
+function beginNextYear(){
+  RUN.year++;
+  RUN.bestYear = Math.max(RUN.bestYear, RUN.year - 1);
+  startYear();
+}
+function gameOver(){
+  RUN.over = true;
+  showRunOver();
+}
+
+/* ---------- 棋盘构建 ---------- */
+function buildBoard(){
+  const b = $('#board');
+  b.style.gridTemplateColumns = `repeat(${S.cols + 1}, var(--cell))`;
+  b.innerHTML = '';
+  b.appendChild(document.createElement('div'));
+  for (let c = 0; c < S.cols; c++) {
+    const d = document.createElement('div'); d.className = 'cell lbl'; d.textContent = colLabel(c); b.appendChild(d);
+  }
+  for (let r = 0; r < S.rows; r++) {
+    const l = document.createElement('div'); l.className = 'cell lbl'; l.textContent = rowLabel(r); b.appendChild(l);
+    for (let c = 0; c < S.cols; c++) {
+      const k = c + '_' + r;
+      const d = document.createElement('div');
+      d.className = 'cell empty'; d.dataset.k = k;
+      d.innerHTML = `<div class="coord">${tileName(k)}</div><div class="tile"></div>`;
+      d.onclick = () => onCellClick(k);
+      b.appendChild(d);
+    }
+  }
+  fitBoard();
+}
+function fitBoard(){
+  const area = document.querySelector('.board-area');
+  if (!area) return;
+  const gap = 3;
+  const availW = Math.max(90, area.clientWidth - 10);
+  const availH = Math.max(90, area.clientHeight - 10);
+  const cw = (availW - gap * S.cols) / (S.cols + 1);
+  const ch = (availH - gap * S.rows) / (S.rows + 1);
+  let cell = Math.floor(Math.min(cw, ch));
+  cell = Math.max(12, Math.min(58, cell));
+  if (cell !== _lastCell) {
+    _lastCell = cell;
+    document.documentElement.style.setProperty('--cell', cell + 'px');
+  }
+  document.body.classList.toggle('tiny-cells', cell < 18);
+}
+
+/* ---- 自适应布局控制器：按视口尺寸自动切换分栏模式 ---- */
+let _lastCell = 0, _layoutRaf = 0, _ro = null;
+function applyLayout(){
+  const vp = window.visualViewport;
+  const w = Math.round(vp ? vp.width : window.innerWidth);
+  const h = Math.round(vp ? vp.height : window.innerHeight);
+  const body = document.body;
+  const root = document.documentElement;
+  root.style.setProperty('--vh', h + 'px');
+  root.style.setProperty('--vw', w + 'px');
+
+  const portrait = h > w * 1.02;
+  const mode = portrait ? 'portrait' : (w >= 1180 ? 'wide' : (w >= 940 ? 'mid' : 'compact'));
+  body.classList.remove('l-wide', 'l-mid', 'l-compact', 'l-portrait');
+  body.classList.add('l-' + mode);
+
+  // 高度分级：横屏矮屏单独一档（手机横屏 390~480）
+  body.classList.toggle('short', !portrait && h < 660);
+  body.classList.toggle('h-tiny', !portrait && h < 500);
+  // 竖屏分级
+  body.classList.toggle('p-short', portrait && h < 720);
+
+  let L = mode === 'wide' ? 306 : (mode === 'mid' ? 244 : 196);
+  let R = mode === 'wide' ? 372 : (mode === 'mid' ? 300 : 250);
+  if (!portrait && h < 500) { L = 152; R = 214; }
+  else if (!portrait && h < 620) { L = Math.min(L, 178); R = Math.min(R, 236); }
+  if (portrait) {
+    L = Math.max(240, Math.round(w * 0.92));
+    R = Math.max(240, Math.round(w * 0.92));
+  }
+  root.style.setProperty('--aside-l', L + 'px');
+  root.style.setProperty('--aside-r', R + 'px');
+  fitBoard();
+  // 布局模式变化后重渲染一次，让依赖 body 类的文案（如手牌标题）跟上
+  if (S.players && S.players.length) renderAll();
+}
+function initLayout(){
+  applyLayout();
+  window.addEventListener('resize', () => {
+    if (_layoutRaf) return;
+    _layoutRaf = requestAnimationFrame(() => { _layoutRaf = 0; applyLayout(); });
+  });
+  window.addEventListener('orientationchange', () => setTimeout(applyLayout, 150));
+  window.addEventListener('load', () => { applyLayout(); setTimeout(applyLayout, 150); setTimeout(applyLayout, 450); });
+  const area = document.querySelector('.board-area');
+  if (window.ResizeObserver && area) {
+    let raf = 0;
+    _ro = new ResizeObserver(() => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; fitBoard(); });
+    });
+    _ro.observe(area);
+  }
+}
+/* 棋盘大于可视区时，把新落下的格子滚进视野 */
+function scrollCellIntoView(k){
+  const area = document.querySelector('.board-area');
+  const d = document.querySelector('.cell[data-k="' + k + '"]');
+  if (!area || !d) return;
+  if (area.scrollWidth <= area.clientWidth + 2 && area.scrollHeight <= area.clientHeight + 2) return;
+  const dr = d.getBoundingClientRect(), ar = area.getBoundingClientRect();
+  if (dr.left < ar.left || dr.right > ar.right || dr.top < ar.top || dr.bottom > ar.bottom) {
+    area.scrollBy({
+      left: dr.left - ar.left - (ar.width - dr.width) / 2,
+      top: dr.top - ar.top - (ar.height - dr.height) / 2,
+      behavior: 'smooth'
+    });
+  }
+}
+
+function paintBoard(){
+  document.querySelectorAll('.cell[data-k]').forEach(d => {
+    const k = d.dataset.k, cell = S.cells.get(k);
+    const tile = d.querySelector('.tile');
+    const coord = d.querySelector('.coord');
+    const humanCanPlay = S.turn === 0 && !S.busy && S.phase === 'play' && S.plays < RULES.playMax
+                         && S.players[0].hand.includes(k);
+    d.classList.remove('empty', 'filled', 'can');
+    if (cell.placed) {
+      d.classList.add('filled');
+      if (cell.chain) {
+        const b = brandOf(cell.chain);
+        tile.className = 'tile chain';
+        tile.style.background = `linear-gradient(160deg, ${b.color}, ${shade(b.color, -18)})`;
+        tile.innerHTML = `<span class="sym">${symSVG(b.sym)}</span>`;
+        if (coord) coord.style.display = 'none';
+      } else {
+        tile.className = 'tile orphan';
+        tile.style.background = '';
+        tile.innerHTML = '';
+        if (coord) coord.style.display = 'none';
+      }
+    } else {
+      d.classList.add('empty');
+      if (humanCanPlay) d.classList.add('can');
+      tile.className = 'tile';
+      tile.style.background = '';
+      tile.innerHTML = '';
+      if (coord) { coord.style.display = ''; coord.textContent = tileName(k); }
+    }
+  });
+}
+function shade(hex, amt){
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n >> 16) + amt, g = ((n >> 8) & 255) + amt, b = (n & 255) + amt;
+  r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b));
+  return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+}
+
+/* ---------- 连通与放置 ---------- */
+function orphanGroup(startKey){
+  const seen = new Set([startKey]), stack = [startKey], out = [];
+  while (stack.length) {
+    const cur = stack.pop(); out.push(cur);
+    for (const n of neighbors(cur)) {
+      if (seen.has(n)) continue;
+      const cl = S.cells.get(n);
+      if (cl && cl.placed && !cl.chain) { seen.add(n); stack.push(n); }
+    }
+  }
+  return out;
+}
+function adjChainsOf(group){
+  const s = new Set();
+  for (const k of group) for (const n of neighbors(k)) {
+    const cl = S.cells.get(n);
+    if (cl && cl.placed && cl.chain) s.add(cl.chain);
+  }
+  return [...s];
+}
+/* 不落子地预演放置结果 */
+function analyze(k){
+  const seen = new Set([k]), stack = [k], group = [];
+  while (stack.length) {
+    const cur = stack.pop(); group.push(cur);
+    for (const n of neighbors(cur)) {
+      if (seen.has(n)) continue;
+      const cl = S.cells.get(n);
+      if (cl && cl.placed && !cl.chain) { seen.add(n); stack.push(n); }
+    }
+  }
+  return { group, adj: adjChainsOf(group) };
+}
+
+/* ---------- 核心动作 ---------- */
+function foundGroup(group, chainId, player){
+  const ch = S.chains[chainId];
+  group.forEach(k => S.cells.get(k).chain = chainId);
+  ch.size = group.length;
+  ch.safe = ch.size >= threshold();
+  S.everFounded.add(chainId);
+  // 原版：开业者可免费获得该公司 1 股（库存无股则没有）
+  if (ch.issued < RULES.shareCap) {
+    ch.issued++;
+    player.stocks[chainId] = (player.stocks[chainId] || 0) + 1;
+  }
+  addLog(`<b>${player.name}</b> 在 ${tileName(group[0])} 一带创立 <b>${brandOf(chainId).zh}</b>（${ch.size} 格，赠 1 股）`);
+  toast(`${player.name} 创立 ${brandOf(chainId).zh}`);
+}
+function joinChain(group, chainId, player){
+  const ch = S.chains[chainId];
+  group.forEach(k => S.cells.get(k).chain = chainId);
+  ch.size += group.length;
+  ch.safe = ch.size >= threshold();
+  addLog(`${player.name} 将 ${group.length} 格并入 <b>${brandOf(chainId).zh}</b>（现有 ${ch.size} 格）`);
+}
+function holdingsOf(cid){
+  return S.players.map(p => ({ p, n: p.stocks[cid] || 0 })).filter(h => h.n > 0).sort((a, b) => b.n - a.n);
+}
+/* 分红点数：只有你的分红计入得分，倍率只放大分数、不影响现金 */
+function awardDP(p, base, kind, size){
+  if (p.id !== 0) return;
+  const parts = dpFactors(kind, size);
+  const mul = parts.reduce((a, x) => a * x.v, 1);
+  RUN.mergerMul = 1;
+  let v = Math.round(base * mul);
+  let capped = false;
+  if (RUN.reg && RUN.reg.dpCap && v > RUN.reg.dpCap) { v = RUN.reg.dpCap; capped = true; }
+  if (hasRelic('shortsell')) v += Math.round(size * 200);
+  RUN.dp += v;
+  unlock('first_merge');
+  if (kind === 'maj') unlock('majority');
+  if (RUN.dp >= 50000) unlock('dp50k');
+  showScorePop(kind === 'maj' ? '多数股分红' : '少数股分红', base, parts, v, capped);
+  addLog(`<b>分红计分</b>：+${v.toLocaleString('en-US')} DP${parts.length ? '　' + parts.map(x => x.l + '×' + x.v.toFixed(2)).join(' ') : ''}`);
+  const el = $('#dpCur'); if (el) el.textContent = Math.round(RUN.dp).toLocaleString('en-US');
+  const fill = $('#dpFill');
+  if (fill) {
+    fill.style.width = Math.min(100, RUN.dp / RUN.target * 100) + '%';
+    const bar = fill.parentNode;
+    if (bar && bar.classList) {
+      bar.classList.remove('pulse');
+      void bar.offsetWidth;
+      bar.classList.add('pulse');
+      setTimeout(() => bar.classList.remove('pulse'), 700);
+    }
+  }
+}
+/* 计分分解：把 base × 倍率链 = 总分 一行行摊开 */
+function showScorePop(title, base, parts, total, capped){
+  const layer = $('#scoreLayer'); if (!layer) return;
+  const d = document.createElement('div'); d.className = 'scorepop';
+  const rows = parts.map(x => `<div class="sp-row"><span>×${x.v.toFixed(2)}</span><i>${x.l}</i></div>`).join('');
+  d.innerHTML = `<div class="sp-title">${title}</div>
+    <div class="sp-base">基础 ${money(base)}</div>${rows}
+    <div class="sp-total"><span>${capped ? '封顶' : '='}</span><b>0</b><em>DP</em></div>`;
+  layer.appendChild(d);
+  const num = d.querySelector('.sp-total b');
+  const t0 = Date.now(), dur = 620;
+  function step(){
+    const k = Math.max(0, Math.min(1, (Date.now() - t0) / dur));
+    num.textContent = Math.round(total * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US');
+    if (k < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  setTimeout(() => { num.textContent = total.toLocaleString('en-US'); }, dur + 80);
+  setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 420); }, 1500);
+}
+/* 原版规则：被并购方的股东在领完奖金后，可自行决定换股还是变现 */
+function askMergeChoice(o){
+  return new Promise(resolve => {
+    const ov = document.createElement('div'); ov.className = 'overlay';
+    const m = document.createElement('div'); m.className = 'modal';
+    m.style.maxWidth = '560px';
+    m.innerHTML = `<div class="m-title">并购处置 · ${o.absName}</div>
+      <div class="m-sub">${o.survName} 吞并了 ${o.absName}，你持有 ${o.n} 股。选择如何处理这些股票。</div>
+      <div class="merge-opts">
+        <button class="mopt" id="moConv" ${o.convShares > 0 ? '' : 'disabled'}>
+          <div class="mo-h">换购</div>
+          <div class="mo-b">${o.ratio[0]} : ${o.ratio[1]} 换 ${o.survName}</div>
+          <div class="mo-r">可得 <b>${o.convShares}</b> 股${o.convCash ? ` ＋ 折现 ${money(o.convCash)}` : ''}</div>
+        </button>
+        <button class="mopt" id="moCash">
+          <div class="mo-h">出售</div>
+          <div class="mo-b">按 ${money(o.absPrice)}/股 结算</div>
+          <div class="mo-r">可得 <b>${money(o.allCash)}</b></div>
+        </button>
+        <button class="mopt" id="moKeep">
+          <div class="mo-h">继续持有</div>
+          <div class="mo-b">保留 ${o.n} 股 ${o.absName}</div>
+          <div class="mo-r">公司重新开业后<b>恢复生效</b></div>
+        </button>
+      </div>
+      <div class="m-note">换购保住存续方话语权；出售立刻回血；继续持有则是押注这家公司将来重新开业——停业期间不计价格，重新开业后股票自动恢复。原版三种处置方式都在这里。</div>`;
+    ov.appendChild(m); document.body.appendChild(ov);
+    const done = v => { ov.remove(); resolve(v); };
+    m.querySelector('#moConv').onclick = () => { if (o.convShares > 0) done('convert'); };
+    m.querySelector('#moCash').onclick = () => done('cash');
+    m.querySelector('#moKeep').onclick = () => done('keep');
+  });
+}
+
+async function absorbChain(survId, absId){
+  const gen = S.gen;
+  const surv = S.chains[survId], abs = S.chains[absId];
+  const absBrand = brandOf(absId), survBrand = brandOf(survId);
+  const absPrice = chainPrice(absId);
+  const basis = RULES.bonusBasis === 'survivor'
+      ? priceAt(survId, surv.size + abs.size)
+      : absPrice;
+  const holders = holdingsOf(absId);
+  const lines = [];
+
+  const newSize = surv.size + abs.size;
+  if (holders.length) {
+    const top = holders[0].n;
+    const majors = holders.filter(h => h.n === top);
+    const cut = v => Math.floor(v / 100) * 100;          // 原版：不足 100 元舍去
+    if (majors.length > 1) {
+      // 并列最大股东：多人平分 15 倍股价，且第二名无分红
+      const each = cut(15 * basis / majors.length);
+      majors.forEach(h => { h.p.cash += each; awardDP(h.p, each, 'maj', newSize); });
+      lines.push(`并列最大（${majors.length} 人）：${majors.map(h => h.p.name).join('、')} 各得 ${money(each)}（平分 15 倍，无第二名分红）`);
+    } else {
+      const majEach = cut(RULES.majMul * basis);
+      majors.forEach(h => { h.p.cash += majEach; awardDP(h.p, majEach, 'maj', newSize); });
+      lines.push(`最大股东：${majors[0].p.name} 得 ${money(majEach)}`);
+      const rest = holders.filter(h => h.n < top);
+      if (rest.length) {
+        const t2 = rest[0].n;
+        const minors = rest.filter(h => h.n === t2);
+        const minEach = cut(RULES.minMul * basis / minors.length);
+        if (minEach > 0) {
+          minors.forEach(h => { h.p.cash += minEach; awardDP(h.p, minEach, 'min', newSize); });
+          lines.push(`第二大股东：${minors.map(h => h.p.name).join('、')} 各得 ${money(minEach)}`);
+        }
+      }
+    }
+  }
+  // 股份处置：由股东自行选择"换股"或"变现"（原版规则）
+  const ratio = hasRelic('swap') ? [3, 2] : [2, 1];
+  let keptTotal = 0;
+  for (const h of holders) {
+    const p = h.p;
+    const n = h.n;
+    const avail = RULES.shareCap - surv.issued;
+    const blocks = Math.min(Math.floor(n / ratio[0]), Math.max(0, Math.floor(avail / ratio[1])));
+    const convShares = blocks * ratio[1];
+    const restLeft = n - blocks * ratio[0];
+    const convCash = restLeft * absPrice;
+    const allCash = n * absPrice;
+
+    let mode = 'cash';
+    if (p.id === 0) {
+      mode = await askMergeChoice({
+        n, ratio, absName: absBrand.zh, survName: survBrand.zh,
+        absPrice, convShares, convCash, allCash
+      });
+      if (gen !== S.gen) return { survId, absId, lines };
+    } else {
+      // 对手：换股后能拿到存续方多数才换，否则落袋为安
+      const mine = p.stocks[survId] || 0;
+      const tops = holdingsOf(survId);
+      const top = tops.length ? tops[0].n : 0;
+      mode = (convShares > 0 && mine + convShares > top) ? 'convert' : 'cash';
+      if (aiLevel() >= 4 && !(convShares > 0)) mode = Math.random() < 0.3 ? 'keep' : 'cash';
+    }
+
+    if (mode === 'keep') {
+      keptTotal += n;                       // 股票留在停业公司，重新开业后恢复
+      lines.push(`${p.name}：${n} 股 ${absBrand.zh} 继续持有（待公司重新开业）`);
+      continue;
+    }
+    p.stocks[absId] = 0;
+    if (mode === 'convert' && blocks > 0) {
+      surv.issued += convShares;
+      p.stocks[survId] = (p.stocks[survId] || 0) + convShares;
+      if (convCash) p.cash += convCash;
+      lines.push(`${p.name}：${blocks * ratio[0]} 股 ${absBrand.zh} 换得 ${convShares} 股 ${survBrand.zh}${convCash ? `，余 ${restLeft} 股折现 ${money(convCash)}` : ''}`);
+    } else {
+      p.cash += allCash;
+      lines.push(`${p.name}：${n} 股 ${absBrand.zh} 变现 ${money(allCash)}`);
+    }
+  }
+  for (const cell of S.cells.values()) if (cell.chain === absId) cell.chain = survId;
+  surv.size += abs.size;
+  surv.safe = surv.size >= threshold();
+  abs.size = 0; abs.safe = false;
+  abs.issued = keptTotal;                   // 休眠股份仍占用发行额度，重新开业后可继续交易
+  addLog(`<b>并购</b>：${survBrand.zh} 吞并 ${absBrand.zh} → ${surv.size} 格${surv.safe ? '（安全）' : ''}`);
+  return { survId, absId, lines };
+}
+/* 原版：两家安全规模（≥11）的公司不能互相合并 */
+function mergeIllegal(k){
+  const { adj } = analyze(k);
+  if (adj.length < 2) return false;
+  let safeN = 0;
+  for (const id of adj) if (S.chains[id] && S.chains[id].safe) safeN++;
+  return safeN >= 2;
+}
+async function mergeChains(chainIds, group, player){
+  const list = chainIds.map(id => S.chains[id])
+    .sort((a, b) => (b.size - a.size) || (brandOf(a.id).tier - brandOf(b.id).tier));
+  const surv = list[0];
+  if (group && group.length) joinChain(group, surv.id, player);
+  const reports = [];
+  for (let i = 1; i < list.length; i++) reports.push(await absorbChain(surv.id, list[i].id));
+  const detail = reports.map(r => r.lines.join('；')).filter(Boolean).join(' ／ ');
+  toast(`并购：${brandOf(surv.id).zh} 吸并 ${reports.map(r => brandOf(r.absId).zh).join('、')}`);
+  if (detail) addLog('　' + detail);
+  checkEra();
+}
+function checkEra(){
+  // 小盘肉鸽模式：品牌固定 7 家，不做纪元扩张
+  return;
+}
+function recountSafe(){
+  S.unlocked.forEach(id => { const ch = S.chains[id]; ch.safe = ch.size >= threshold(); });
+}
+
+/* ---------- 反垄断拆分：防止无限棋盘被单一连锁吞并后彻底停摆 ---------- */
+function placedCount(){ let n = 0; for (const c of S.cells.values()) if (c.placed) n++; return n; }
+function emptyCount(){ let n = 0; for (const c of S.cells.values()) if (!c.placed) n++; return n; }
+/* 小盘模式：棋盘固定不扩张，牌堆抽完即停 */
+function ensureSpace(){ /* no-op */ }
+function chainCells(id){ const out = []; for (const [k, c] of S.cells) if (c.chain === id) out.push(k); return out; }
+function largestComponentFrom(set){
+  const seen = new Set(); let best = [];
+  for (const s of set) {
+    if (seen.has(s)) continue;
+    const comp = [], q = [s]; seen.add(s);
+    while (q.length) {
+      const cur = q.pop(); comp.push(cur);
+      for (const n of neighbors(cur)) if (set.has(n) && !seen.has(n)) { seen.add(n); q.push(n); }
+    }
+    if (comp.length > best.length) best = comp;
+  }
+  return best;
+}
+function checkTrust(actor){
+  if (!RULES.trustBust.on) return;
+  const placed = placedCount();
+  for (const id of activeChains()) {
+    const ch = S.chains[id];
+    if (ch.size < RULES.trustBust.minSize) continue;
+    if (ch.size <= placed * RULES.trustBust.ratio) continue;
+    const brand = availableBrands()[0];
+    if (!brand) return;
+    const cells = chainCells(id);
+    const seed = cells.slice().sort()[0];
+    const dist = new Map([[seed, 0]]), q = [seed];
+    while (q.length) {
+      const cur = q.shift();
+      for (const n of neighbors(cur)) {
+        if (S.cells.get(n).chain === id && !dist.has(n)) { dist.set(n, dist.get(cur) + 1); q.push(n); }
+      }
+    }
+    const target = Math.floor(cells.length * 0.45);
+    const sorted = [...dist.entries()].sort((a, b) => b[1] - a[1]);
+    const comp = largestComponentFrom(new Set(sorted.slice(0, target).map(e => e[0])));
+    if (comp.length < 2 || comp.length > cells.length - 2) return;
+    comp.forEach(k => S.cells.get(k).chain = brand);
+    ch.size -= comp.length; ch.safe = ch.size >= threshold();
+    const nb = S.chains[brand]; nb.size = comp.length; nb.safe = nb.size >= threshold();
+    addLog(`<b>反垄断拆分</b>：${brandOf(id).zh} 占比过高，剥离 ${comp.length} 格成立 <b>${brandOf(brand).zh}</b>`);
+    toast(`反垄断：${brandOf(brand).zh} 自 ${brandOf(id).zh} 剥离`);
+    return;
+  }
+}
+
+/* ---------- 出牌 ---------- */
+async function doPlay(playerIdx, k){
+  const gen = S.gen;
+  const p = S.players[playerIdx];
+  const i = p.hand.indexOf(k);
+  if (i < 0) return;
+  const cell0 = S.cells.get(k);
+  if (!cell0 || cell0.placed) return;          // 同一格绝不允许落两次，否则链规模会重复计数
+  p.hand.splice(i, 1);
+  S.plays++;
+  const cell = cell0;
+  cell.placed = true; cell.chain = null;
+  paintBoard();
+  const cel = document.querySelector('.cell[data-k="' + k + '"]');
+  if (cel) { cel.classList.add('flash'); spawnRing(cel); setTimeout(() => cel.classList.remove('flash'), 480); }
+  scrollCellIntoView(k);
+  await sleep(110);
+  if (gen !== S.gen) return;                     // 期间重开 / 结算过
+  if (cell.chain) return;                        // 期间已被其他行动并入连锁，本次不再重复计入
+
+  const group = orphanGroup(k);
+  const adj = adjChainsOf(group);
+
+  if (adj.length === 0) {
+    if (group.length >= 2) {
+      const avail = availableBrands();
+      if (avail.length) {
+        let pick = null;
+        if (p.isAI) pick = aiChooseBrand(p, avail);
+        else pick = await askBrand(avail);
+        if (gen !== S.gen) return;
+        if (pick) foundGroup(group, pick, p);
+        else addLog(`${p.name} 打出 ${tileName(k)}（孤立地块，暂不建链）`);
+      } else {
+        addLog(`${p.name} 打出 ${tileName(k)}（无可用品牌，暂存为孤立地块）`);
+      }
+    } else {
+      addLog(`${p.name} 打出 ${tileName(k)}`);
+    }
+  } else if (adj.length === 1) {
+    joinChain(group, adj[0], p);
+  } else {
+    await mergeChains(adj, group, p);
+  }
+  checkTrust(p);
+  checkEra();
+  renderAll();
+}
+
+async function flyTileToCell(k){
+  const t = document.querySelector('.htile[data-k="' + k + '"]');
+  const cell = document.querySelector('.cell[data-k="' + k + '"]');
+  if (!t || !cell) return;
+  const r1 = t.getBoundingClientRect(), r2 = cell.getBoundingClientRect();
+  const g = document.createElement('div');
+  g.className = 'fly-tile';
+  g.textContent = t.textContent;
+  g.style.left = (r1.left + r1.width / 2) + 'px';
+  g.style.top = (r1.top + r1.height / 2) + 'px';
+  document.body.appendChild(g);
+  await sleep(170);                       // 举手
+  g.classList.add('fly');
+  g.style.left = (r2.left + r2.width / 2) + 'px';
+  g.style.top = (r2.top + r2.height / 2) + 'px';
+  await sleep(300);                       // 落下
+  g.remove();
+}
+async function humanPlace(k){
+  if (S.busy || S.over) return;
+  if (S.turn !== 0 || S.phase !== 'play') return;
+  if (S.plays >= RULES.playMax) return;
+  if (!S.players[0].hand.includes(k)) return;
+  if (!S.cells.get(k) || S.cells.get(k).placed) return;
+  if (mergeIllegal(k)) { toast('这条链会让两家安全公司合并，规则不允许'); return; }
+  S.busy = true;
+  const gen = S.gen;
+  await flyTileToCell(k);
+  if (gen !== S.gen) return;
+  await doPlay(0, k);
+  if (gen !== S.gen) return;
+  if (S.plays >= RULES.playMax) S.phase = 'buy';
+  S.busy = false;
+  renderAll();
+}
+function onCellClick(k){
+  if (S.turn !== 0 || S.phase !== 'play' || S.busy) return;
+  if (S.players[0].hand.includes(k) && !S.cells.get(k).placed) humanPlace(k);
+}
+function discardDead(k){
+  if (S.busy || S.turn !== 0 || S.phase !== 'play') return;
+  if (!S.cells.get(k) || !S.cells.get(k).placed) return;
+  const p = S.players[0];
+  const i = p.hand.indexOf(k); if (i < 0) return;
+  p.hand.splice(i, 1);
+  const t = S.deck.pop(); if (t) p.hand.push(t);
+  addLog(`弃掉死牌 ${tileName(k)}，补抽 ${t ? '1 张' : '失败（牌堆已空）'}`);
+  renderAll();
+}
+
+/* ---------- 买股 / 回合 ---------- */
+function buyShare(cid){
+  if (S.busy || S.over || S.turn !== 0 || S.phase !== 'buy') return;
+  if (S.players[0].squeeze > 1) return toast('融资渠道被切断，本回合无法购股');
+  if (S.buys >= buyMaxNow()) return;
+  const p = S.players[0], ch = S.chains[cid];
+  const price = chainPrice(cid);
+  if (!canTrade(cid)) return toast('该连锁已停牌，暂不可交易');
+  if (ch.issued >= RULES.shareCap) return toast('该连锁股票已售罄');
+  if (p.cash < price) return toast('现金不足');
+  p.cash -= price; ch.issued++; p.stocks[cid] = (p.stocks[cid] || 0) + 1; S.buys++;
+  addLog(`你购入 1 股 <b>${brandOf(cid).zh}</b>（${money(price)}）`);
+  renderAll();
+}
+async function finishTurn(){
+  if (S.resolving) return;
+  const p = S.players[S.turn];
+  const t = S.deck.pop();
+  if (t) p.hand.push(t);
+
+  // 人类：现金不足时不自动抛售，交给玩家决定
+  if (!p.isAI && !RUN.classic) {
+    const sq = (p.squeeze && p.squeeze > 1) ? p.squeeze : 1;
+    const cost = Math.round(upkeepOf(p) * sq);
+    if (p.cash < cost) {
+      S.resolving = true; S.busy = true;
+      renderAll();
+      const sf = await askShortfall(p, cost);
+      if (sf && sf.concede) {
+        addLog('<b>商业认输</b>：你宣告破产，本局结束');
+        S.resolving = false; S.busy = false;
+        RUN.over = true;
+        showRunOver('你在现金不足时选择商业认输，本局以破产告终');
+        return;
+      }
+      p.squeeze = 1; p.noLiquidate = false;
+      p.cash -= cost;
+      if (p.cash < 0) p.cash = 0;
+      S.resolving = false;
+      S.busy = false;
+      S.turn = (S.turn + 1) % S.players.length;
+      S.turnNo++;
+      startTurn();
+      return;
+    }
+  }
+
+  const res = chargeUpkeep(p);
+  if (p.isAI) {
+    p.cashShown = p.cash;
+    if (res.sold) addLog(`${p.name} 现金流吃紧，被迫抛售 ${res.sold} 股`);
+    if (res.waived) addLog(`<b>${p.name}</b> 融资被切断，银行宽限 ${money(res.waived)}——没有被压垮`);
+    if (!res.ok) bankruptAI(p);
+  } else {
+    if (res.sold) addLog(`<b>现金流断裂</b>：折价抛售 ${res.sold} 股，勉强补上 ${money(res.cost)} 运营成本`);
+    /* 现金充裕时不引入利息：留钱的价值由运营成本与敌意收购承担 */
+    if (!res.ok) {
+      S.over = true; RUN.over = true;
+      addLog(`<b>破产</b>：运营成本 ${money(res.cost)} 无法支付，资产被强制清算`);
+      renderAll();
+      showRunOver('现金链断裂：运营成本无法支付，资产被强制清算');
+      return;
+    }
+  }
+  S.turn = (S.turn + 1) % S.players.length;
+  S.turnNo++;
+  startTurn();
+}
+function bankruptAI(p){
+  const worth = netWorth(p);
+  const reward = Math.round(worth * 0.12);
+  for (const id in p.stocks) {
+    const n = p.stocks[id] || 0;
+    if (n) S.chains[id].issued = Math.max(0, S.chains[id].issued - n);
+  }
+  p.bankrupt = true; p.stocks = {}; p.cash = 0;
+  RUN.dp += reward;
+  addLog(`<b>对手破产</b>：${p.name} 现金链断裂退出本财年，你获得 ${reward.toLocaleString('en-US')} DP 清算红利`);
+  toast(`${p.name} 破产 · +${reward.toLocaleString('en-US')} DP`);
+  unlock('hunter');
+  if (RUN.squeezedName === p.name) unlock('squeeze_win');
+  if (S.players.filter(x => x.isAI).every(x => x.bankrupt)) unlock('all_out');
+  checkVictory();
+}
+/* 终局：所有对手本年全部破产，且净资产达标 → 最大赢家 */
+/* 对手全部出局 → 立刻进入收官结算（胜负由净资产判定） */
+function checkVictory(){
+  if (RUN.over || S.over) return;
+  const ais = S.players.filter(p => p.isAI);
+  if (!ais.length || !ais.every(p => p.bankrupt)) return;
+  RUN.finale = true;
+  setTimeout(() => { if (!S.gen) return; triggerFinale(); }, 700);
+}
+function triggerFinale(){
+  if (RUN.over || S.over) return;
+  RUN.over = true; S.over = true;
+  S.gen++; S.busy = true;
+  const p = S.players[0];
+  let liq = 0, div = 0;
+  for (const id in p.stocks) {
+    const n = p.stocks[id] || 0;
+    if (!n) continue;
+    const ch = S.chains[id];
+    if (ch && ch.size) {
+      const pr = Math.round(chainPrice(id) * (ch.frozen > 0 ? 0.6 : 1));
+      liq += n * pr;
+      div += n * pr * 0.5;
+    }
+    p.stocks[id] = 0;
+  }
+  const fee = Math.round(liq * 0.08);
+  liq -= fee;
+  div = Math.round(liq * 0.5);
+  if (RUN.reg && RUN.reg.noDiv) div = 0;
+  RUN.dp += div;
+  p.cash += liq;
+  S.carryCash = p.cash;
+  renderAll();
+  const net = myNet();
+  const line = RUN.mode ? RUN.mode.winNet : 0;
+  const tycoon = net >= line;                 // 财富线只影响成就，不影响通关
+  unlock('victory');
+  if (RUN.mode && RUN.mode.id === 'hell') unlock('hell_victory');
+  if (tycoon) unlock('tycoon');
+  addLog(`<b>最大赢家</b>：对手全部出局，净资产 ${money(net)}${tycoon ? '（越过财富成就线）' : ''}`);
+  showFinale(net, div, liq, tycoon, line);
+}
+function startTurn(){
+  S.phase = 'play'; S.plays = 0; S.buys = 0;
+  RUN.hostileThisTurn = false; RUN.squeezeUsed = false; RUN.aiSqueezedTurn = false;
+  if (S.turn === 0) S.fastAI = false;          // 加速状态保持整轮，回到你才复位
+  S.players.forEach(x => x.thinking = false);
+  let sk = 0;
+  while (S.players[S.turn].bankrupt && sk++ < S.players.length) S.turn = (S.turn + 1) % S.players.length;
+  const p = S.players[S.turn];
+  if (RUN.over) return;
+  if (RUN.classic) {
+    if (classicOver()) { endClassic(); return; }
+  } else if (S.turn === 0) {
+    if (RUN.playerTurns >= RULES.turnsPerYear || emptyCount() === 0) { endYear(); return; }
+    if (RUN.playerTurns > 0) tickFinance();
+    RUN.playerTurns++;
+    chargeInterest();
+    if (RUN.over) return;
+    S.roundNo++;
+    tickNews();
+  }
+  renderAll();
+  if (S.over) return;
+  if (p.isAI) {
+    S.busy = true;
+    setTimeout(() => aiTurn(p), 420);
+  } else {
+    S.busy = false;
+    const hm0 = document.getElementById('home');
+    if (!(hm0 && !hm0.classList.contains('hide'))) showTurnBanner('你的回合');
+    addLog(RUN.classic
+      ? `—— 第 ${S.turnNo} 回合 · 轮到<b>你</b> ——`
+      : `—— 第 ${RUN.playerTurns}/${RULES.turnsPerYear} 回合 · 轮到<b>你</b> ——`);
+    renderAll();
+  }
+}
+
+/* ---------- 棋盘扩张（地块无上限） ---------- */
+function expandBoard(){
+  // 按接近 4:3 的比例扩张，避免只向右无限变宽
+  const addCols = (S.cols / S.rows <= 4 / 3) || S.rows >= 14;
+  if (addCols) {
+    const add = 2, startC = S.cols;
+    for (let c = startC; c < startC + add; c++)
+      for (let r = 0; r < S.rows; r++) {
+        const k = c + '_' + r;
+        S.cells.set(k, { c, r, placed:false, chain:null });
+        S.deck.push(k);
+      }
+    S.cols += add;
+  } else {
+    const add = 1, startR = S.rows;
+    for (let r = startR; r < startR + add; r++)
+      for (let c = 0; c < S.cols; c++) {
+        const k = c + '_' + r;
+        S.cells.set(k, { c, r, placed:false, chain:null });
+        S.deck.push(k);
+      }
+    S.rows += add;
+  }
+  shuffle(S.deck);
+  buildBoard(); paintBoard();
+  toast(`棋盘扩张至 ${S.cols}×${S.rows}，新增地块进入牌堆`);
+  addLog(`<b>棋盘扩张</b>：${S.cols}×${S.rows}`);
+}
+
+/* ---------- AI ---------- */
+function aiLevel(){
+  const off = (RUN.mode && RUN.mode.lvOffset) || 0;
+  return Math.min(5, Math.max(0, (RUN.year || 1) - 1 + off));
+}
+
+/* 基础启发式（Lv.0 使用） */
+function scoreTile(p, k){
+  const { group, adj } = analyze(k);
+  const my = c => p.stocks[c] || 0;
+  let score = 0;
+  if (adj.length === 0) {
+    if (group.length >= 2) {
+      if (!availableBrands().length) return -20;
+      score = 28 + (S.turnNo <= 4 ? 12 : 0);
+    } else score = 4;
+  } else if (adj.length === 1) {
+    const c = S.chains[adj[0]];
+    score = 24 + c.size * 0.6 + my(adj[0]) * 36 + group.length * 4;
+    if (!c.safe && c.size + group.length >= threshold()) score += 28;
+    if (my(adj[0]) === 0) score -= 10;
+  } else {
+    const sorted = adj.map(id => S.chains[id]).sort((a, b) => b.size - a.size);
+    const surv = sorted[0], abs = sorted.slice(1);
+    score = 55 + my(surv.id) * 46 + surv.size * 0.5;
+    for (const a of abs) score += my(a.id) * 32 + 14;
+    if (!surv.safe && surv.size + group.length >= threshold()) score += 20;
+  }
+  return score;
+}
+
+/* 期望收益评估：把"这一手能拿到多少钱、又会送给对手多少钱"折成分数 */
+function evalPlacement(p, k){
+  const { group, adj } = analyze(k);
+  const me = p.id;
+  let val = group.length * 7;
+  if (adj.length === 0) {
+    if (group.length >= 2) val += availableBrands().length ? 30 : -26;
+    return val;
+  }
+  if (adj.length === 1) {
+    const id = adj[0], ch = S.chains[id];
+    const mine = p.stocks[id] || 0;
+    val += ch.size * 0.8 + mine * 34 + group.length * 6;
+    if (!ch.safe && ch.size + group.length >= threshold()) val += 24;
+    if (mine === 0) val -= 9;
+    return val;
+  }
+  // 并购：按存续规模估分红
+  const list = adj.map(id => S.chains[id]).sort((a, b) => b.size - a.size);
+  const surv = list[0];
+  const newSize = surv.size + list.slice(1).reduce((a, c) => a + c.size, 0) + group.length;
+  const basis = priceOf(newSize, brandOf(surv.id).tier);
+  let myGain = 0, oppGain = 0;
+  for (const a of list.slice(1)) {
+    const holders = holdingsOf(a.id);
+    if (!holders.length) continue;
+    const top = holders[0].n;
+    const majors = holders.filter(h => h.n === top);
+    const majEach = Math.floor(RULES.majMul * basis / majors.length);
+    const rest = holders.filter(h => h.n < top);
+    let minEach = 0;
+    if (rest.length) {
+      const t2 = rest[0].n;
+      minEach = Math.floor(RULES.minMul * basis / rest.filter(h => h.n === t2).length);
+    }
+    for (const h of holders) {
+      let gain = 0;
+      if (h.n === top) gain = majEach;
+      else if (rest.length && h.n === rest[0].n) gain = minEach;
+      if (h.p.id === me) myGain += gain; else oppGain += gain;
+    }
+  }
+  val += myGain * 0.032 - oppGain * (0.020 + 0.010 * aiLevel()) + surv.size * 1.1;
+  return val;
+}
+/* 当前领跑者（用于"压制第一名"的策略） */
+function aiLeader(excludeId){
+  const list = S.players.filter(p => !p.bankrupt && p.id !== excludeId);
+  if (!list.length) return null;
+  return list.slice().sort((a, b) => netWorth(b) - netWorth(a))[0];
+}
+
+function pickBestTile(p, cands){
+  const lv = aiLevel();
+  const leader = lv >= 3 ? aiLeader(p.id) : null;
+  let best = null, bestScore = -1e9;
+  for (const k of cands) {
+    const base = scoreTile(p, k);
+    let sc = lv >= 1 ? base * 0.45 + evalPlacement(p, k) : base;
+    if (leader && lv >= 3) {
+      // 压制：优先选择能削减领先者收益、或能截断其连锁扩张的落点
+      const { group, adj } = analyze(k);
+      const leadHeld = adj.some(id => (leader.stocks[id] || 0) > 0);
+      if (adj.length >= 2 && leadHeld) sc += 26 * (lv >= 4 ? 1.4 : 1);
+      if (adj.length === 1 && !S.chains[adj[0]].safe && S.chains[adj[0]].size + group.length >= threshold()
+          && (leader.stocks[adj[0]] || 0) > 0) sc += 18;
+    }
+    if (sc > bestScore) { bestScore = sc; best = k; }
+  }
+  return bestScore < -18 ? null : best;
+}
+
+function aiChooseBrand(p, avail){
+  const lv = aiLevel();
+  const sorted = [...avail].sort((a, b) => brandOf(b).tier - brandOf(a).tier);
+  if (lv < 1) return sorted[Math.floor(Math.random() * sorted.length)];
+  const cap = Math.max(500, p.cash * 0.3);
+  const aff = sorted.filter(id => priceOf(2, brandOf(id).tier) <= cap);
+  return aff[0] || sorted[sorted.length - 1];
+}
+
+function aiBuy(p){
+  const lv = aiLevel();
+  const cap = RULES.buyMax + (lv >= 2 ? 1 : 0);
+  for (let i = 0; i < cap; i++) {
+    const reserve = lv >= 3 ? upkeepOf(p) + 120 : 0;   // 高等级会留过冬粮
+    let best = null, bestScore = -1e9;
+    for (const id of activeChains()) {
+      const ch = S.chains[id], price = chainPrice(id);
+      if (!canTrade(id) || ch.issued >= RULES.shareCap) continue;
+      if (price > p.cash - reserve) continue;
+      const mine = p.stocks[id] || 0;
+      const holders = holdingsOf(id);
+      const top = holders.length ? holders[0].n : 0;
+      const lead = aiLevel() >= 2 ? aiLeader(p.id) : null;
+      let sc = ch.size * 1.1 + mine * 2;
+      if (mine > 0 && mine >= top) sc += 34;                        // 已是多数，加厚护城河
+      else if (mine > 0) sc += Math.max(0, 10 - (top - mine)) * 3.4; // 逼近多数
+      else sc += 4;                                                  // 空仓入场要不要？
+      if (!ch.safe && ch.size >= threshold() - 2) sc += 18;          // 临近并购，先抢座
+      if (ch.safe) sc -= 14;                                         // 安全链吃不到分红
+      const lv = aiLevel();
+      if (lead && lv >= 2) {
+        const leadN = lead.stocks[id] || 0;
+        if (leadN > 0) sc += 6;                                      // 领先者持仓的链值得介入
+        if (leadN >= top && top >= 2) sc += 10 * (lv >= 4 ? 1.5 : 1); // 直接抢他的多数股
+      }
+      sc -= price * 0.006;
+      if (sc > bestScore) { bestScore = sc; best = { id, price }; }
+    }
+    if (!best) break;
+    p.cash -= best.price;
+    S.chains[best.id].issued++;
+    p.stocks[best.id] = (p.stocks[best.id] || 0) + 1;
+    S.buys++;
+  }
+  addLog(`${p.name} 完成购股`);
+}
+
+/* Lv.4+：对手也会发动敌意收购，逼你交出多数股 */
+/* ---------- AI 回合驱动 ---------- */
+function aiBank(p){
+  if (!RUN.mode.aiSkill) return;
+  const need = upkeepOf(p);
+  if (p.cash < need * 1.5) {
+    const amt = Math.max(Math.round(need * 5), 2000);
+    p.cash += amt;
+    p.aiDebt = (p.aiDebt || 0) + amt;
+    addLog(`${p.name} 向银行拆借 ${money(amt)}`);
+  }
+}
+function aiAggression(p){
+  if (!RUN.mode.aiSkill || RUN.aiSqueezedTurn) return;
+  if ((RUN.aiSqueezeCount || 0) >= 1) return;        // 每财年最多抽贷 1 次
+  const me = S.players[0];
+  const pressure = upkeepOf(me) * 2 + interestDue();
+  if (me.cash >= pressure) return;
+  if (Math.random() > RUN.mode.squeeze) return;
+  me.squeeze = 3;
+  RUN.aiSqueezedTurn = true;
+  RUN.aiSqueezeCount = (RUN.aiSqueezeCount || 0) + 1;
+  addLog(`<b>${p.name} 收紧信贷</b>：你下回合运营成本 ×3（本财年对手抽贷机会已用完）`);
+  toast(`${p.name} 收紧信贷：下回合成本 ×3`);
+}
+async function aiTurn(p){
+  const gen = S.gen;
+  S.busy = true;
+  renderAll();
+  for (let i = 0; i < 3; i++) {
+    const dead = p.hand.filter(k => (S.cells.get(k) && S.cells.get(k).placed) || mergeIllegal(k));
+    if (dead.length) {
+      const dk = dead[0];
+      p.hand.splice(p.hand.indexOf(dk), 1);
+      const t = S.deck.pop(); if (t) p.hand.push(t);
+    }
+    if (!dead.length) break;
+  }
+  aiBank(p);
+  let guard = 0;
+  while (S.plays < RULES.playMax && guard++ < 6 && !S.over) {
+    if (gen !== S.gen) return;
+    const cands = p.hand.filter(k => S.cells.get(k) && !S.cells.get(k).placed && !mergeIllegal(k));
+    if (!cands.length) break;
+    const best = pickBestTile(p, cands);
+    if (best == null) break;
+    // 思考：停顿 + 卡片状态提示，让玩家看清对手在做什么
+    p.thinking = true;
+    renderAll();
+    await aiWait(480 + Math.random() * 340);
+    if (gen !== S.gen) return;
+    p.thinking = false;
+    await doPlay(p.id, best);
+    if (gen !== S.gen) return;
+    await aiWait(340);
+    if (gen !== S.gen) return;
+  }
+  S.phase = 'buy';
+  p.thinking = true;
+  renderAll();
+  await aiWait(460);
+  if (gen !== S.gen) return;
+  aiBuy(p);
+  p.thinking = false;
+  renderAll();
+  await aiWait(300);
+  if (gen !== S.gen) return;
+  if (aiLevel() >= 4) {
+    p.thinking = true;
+    renderAll();
+    await aiWait(420);
+    if (gen !== S.gen) return;
+    p.thinking = false;
+  }
+  await aiHostile(p);
+  renderAll();
+  await aiWait(260);
+  if (gen !== S.gen) return;
+  S.busy = false;
+  aiAggression(p);
+  finishTurn();
+}
+
+async function aiHostile(p){
+  if (aiLevel() < 4 || S.over) return;
+  const pairs = hostilePairs();
+  if (!pairs.length) return;
+  const cost = 1100 + 500 * (RUN.year - 1);
+  if (p.cash < cost * 2.2) return;
+  let best = null, bestGain = 0;
+  for (const [a, b] of pairs) {
+    const surv = S.chains[a].size >= S.chains[b].size ? a : b;
+    const abs = surv === a ? b : a;
+    const lead = aiLeader(p.id);
+    const strip = lead ? (lead.stocks[abs] || 0) * 90 + (lead.stocks[surv] || 0) * 40 : 0;
+    const gain = (p.stocks[abs] || 0) * 320 + (p.stocks[surv] || 0) * 110 + strip;
+    if (gain > bestGain) { bestGain = gain; best = [surv, abs]; }
+  }
+  if (!best || bestGain < 480) return;
+  p.cash -= cost;
+  addLog(`<b>${p.name} 发动敌意收购</b>：${brandOf(best[0]).zh} 吞并 ${brandOf(best[1]).zh}`);
+  await absorbChain(best[0], best[1]);
+}
+
+/* ---------- 手牌拖拽 ---------- */
+let _drag = null, _suppressClick = false;
+function initDrag(){
+  document.addEventListener('pointerdown', e => {
+    if (S.turn !== 0 || S.busy || S.over || S.phase !== 'play') return;
+    const t = e.target.closest && e.target.closest('.htile');
+    if (!t || t.classList.contains('dead') || t.disabled) return;
+    const k = t.dataset.k; if (!k) return;
+    _drag = { k, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, src: t, lastX: e.clientX, tilt: 0 };
+    window.addEventListener('pointermove', onDragMove, { passive: true });
+    window.addEventListener('pointerup', onDragEnd);
+    window.addEventListener('pointercancel', onDragEnd);
+  }, { passive: true });
+}
+function onDragMove(e){
+  if (!_drag) return;
+  if (!_drag.moved && Math.abs(e.clientX - _drag.sx) + Math.abs(e.clientY - _drag.sy) < 9) return;
+  if (!_drag.moved) {
+    _drag.moved = true;
+    const g = document.createElement('div');
+    g.className = 'dragghost';
+    g.textContent = _drag.src.textContent;
+    document.body.appendChild(g);
+    _drag.ghost = g;
+    _drag.src.classList.add('dragging');
+    document.body.classList.add('dragging');
+  }
+  _drag.ghost.style.left = e.clientX + 'px';
+  _drag.ghost.style.top = e.clientY + 'px';
+  // 根据横向移动速度倾斜，模拟"手拿卡片甩动"
+  _drag.tilt = Math.max(-14, Math.min(14, (_drag.tilt || 0) + (e.clientX - _drag.lastX) * 0.22));
+  _drag.tilt *= 0.82;
+  _drag.lastX = e.clientX;
+  _drag.ghost.style.transform = `translate(-50%,-50%) rotate(${_drag.tilt.toFixed(1)}deg) scale(1.1)`;
+  const cell = cellUnder(e.clientX, e.clientY, _drag.k);
+  document.querySelectorAll('.cell.dropok').forEach(c => c.classList.remove('dropok'));
+  if (cell) cell.classList.add('dropok');
+}
+function cellUnder(x, y, k){
+  const el = document.elementFromPoint(x, y);
+  const cell = el && el.closest && el.closest('.cell[data-k]');
+  if (!cell) return null;
+  if (cell.dataset.k !== k) return null;
+  const c = S.cells.get(k);
+  return (c && !c.placed) ? cell : null;
+}
+function onDragEnd(e){
+  if (!_drag) return;
+  const d = _drag;
+  _drag = null;
+  window.removeEventListener('pointermove', onDragMove);
+  window.removeEventListener('pointerup', onDragEnd);
+  window.removeEventListener('pointercancel', onDragEnd);
+  if (d.ghost) d.ghost.remove();
+  d.src.classList.remove('dragging');
+  document.body.classList.remove('dragging');
+  document.querySelectorAll('.cell.dropok').forEach(c => c.classList.remove('dropok'));
+  if (!d.moved) return;
+  _suppressClick = true;
+  setTimeout(() => { _suppressClick = false; }, 400);
+  const cell = cellUnder(e.clientX, e.clientY, d.k);
+  if (cell) {
+    cell.classList.add('flash');
+    spawnRing(cell);
+    humanPlace(d.k);
+  }
+}
+
+/* ---------- 净资产 / 结算 ---------- */
+function netWorth(p){
+  let n = p.cash;
+  for (const id in p.stocks) {
+    const ch = S.chains[id];
+    if (!ch || !ch.size) continue;
+    n += (p.stocks[id] || 0) * chainPrice(id);
+  }
+  return n;
+}
+
+/* ---------- 渲染 ---------- */
+function renderAll(){
+  paintBoard();
+  renderPlayers();
+  renderChains();
+  renderHand();
+  renderActions();
+  renderBuy();
+  const pct = RUN.target ? Math.min(100, RUN.dp / RUN.target * 100) : 0;
+  const fill = $('#dpFill');
+  if (fill) { fill.style.width = pct + '%'; fill.parentNode.classList.toggle('full', pct >= 100); }
+  const cur = $('#dpCur'); if (cur) cur.textContent = Math.round(RUN.dp).toLocaleString('en-US');
+  const tar = $('#dpTar'); if (tar) tar.textContent = Math.round(RUN.target).toLocaleString('en-US');
+  const y = $('#stYear'); if (y) y.textContent = RUN.year;
+  const t = $('#stTurn'); if (t) t.textContent = RUN.classic ? String(S.turnNo) : `${RUN.playerTurns}/${RULES.turnsPerYear}`;
+  const c = $('#stCash'); if (c) c.textContent = money(S.players[0].cash);
+  trackCash();
+  paintAmbient();
+  const db = $('#stDebt');
+  if (db) {
+    const v = RUN.debt || 0;
+    db.textContent = money(v);
+    db.style.color = v > 0 ? '#E2675A' : '';
+    db.title = v > 0 ? `利率 ${(loanRate() * 100).toFixed(1)}%/回合，每回合利息 ${money(interestDue())}` : '无负债';
+  }
+  const lm = $('#logoMode'); if (lm && RUN.mode) { lm.textContent = RUN.mode.name; lm.style.borderColor = RUN.mode.color; lm.style.color = RUN.mode.color; }
+  const bb = $('#btnBank');
+  if (bb) {
+    const on = bankHintOn();
+    bb.classList.toggle('hint', on);
+    bb.title = on ? '现金吃紧，可以向银行借款周转' : '信贷 / 理财 / 公司债';
+  }
+  renderRelics();
+  renderNews();
+  const cc = $('#chainCount');
+  if (cc) cc.textContent = `${activeChains().length} 家上市 · 安全 ${threshold()}`;
+  const hi = $('#handInfo');
+  if (hi) {
+    const up = document.body.classList.contains('l-portrait');
+    hi.textContent = (up && !RUN.classic)
+      ? `${S.players[0].hand.length} 张 · 维护 ${money(upkeepOf(S.players[0]))}`
+      : `出牌 ${S.plays}/${RULES.playMax} · 购股 ${S.buys}/${buyMaxNow()} · ${S.players[0].hand.length} 张`;
+  }
+}
+function showTurnBanner(txt){
+  const d = document.createElement('div');
+  d.className = 'turnbanner';
+  d.textContent = txt || '你的回合';
+  document.body.appendChild(d);
+  setTimeout(() => d.classList.add('out'), 620);
+  setTimeout(() => d.remove(), 1150);
+}
+function renderNews(){
+  const w = $('#newsBar'); if (!w) return;
+  let html = '';
+  if (S.news) html += `<span class="nw now ${S.news.tpl.kind}">${S.news.tpl.title} · ${S.news.text}</span>`;
+  if (S.newsForecast) html += `<span class="nw next">预告 · ${S.newsForecast.text}</span>`;
+  if (!html) html = '<span class="nw calmer">市场平静 · 无突发事件</span>';
+  w.innerHTML = html;
+}
+function renderRelics(){
+  const w = $('#relicStrip'); if (!w) return;
+  w.innerHTML = '';
+  RUN.relics.forEach(id => {
+    const r = RELIC_MAP[id]; if (!r) return;
+    const d = document.createElement('div');
+    d.className = 'relic t-' + r.tag + (r.rarity === 'legend' ? ' legend' : '');
+    d.textContent = r.short;
+    d.title = `${r.name} · ${r.desc}`;
+    w.appendChild(d);
+  });
+  for (let i = RUN.relics.length; i < RELIC_SLOTS; i++) {
+    const d = document.createElement('div');
+    d.className = 'relic empty'; d.textContent = '·';
+    w.appendChild(d);
+  }
+}
+function renderPlayers(){
+  const wrap = $('#players'); wrap.innerHTML = '';
+  S.players.forEach((p, i) => {
+    const c = document.createElement('div');
+    c.className = 'pcard' + (i === S.turn ? ' active' : '') + (p.isAI ? ' ai' : '') + (p.bankrupt ? ' bankrupt' : '');
+    const fog = p.isAI && !hasRelic('intel');
+    const chips = fog ? '<span class="none">持股 ?</span>'
+      : (Object.entries(p.stocks).filter(([, n]) => n > 0).map(([id, n]) => {
+          const b = brandOf(id);
+          return `<span class="chip" style="background:${b.color}" title="${b.en} ${b.zh}">${n}</span>`;
+        }).join('') || '<span class="none">无持股</span>');
+    const cashShown = fog ? (p.cashShown != null ? p.cashShown : p.cash) : p.cash;
+    const cashLabel = fog ? '现金(上回合)' : '现金';
+    const netShow = (p.isAI || RUN.classic) ? netWorth(p) : myNet();
+    const assetRow = fog
+      ? '<div class="pc-row asset"><span>总资产</span><b class="nw">—</b></div>'
+      : `<div class="pc-row asset"><span>净资产</span><b class="nw${netShow < 0 ? ' neg' : ''}">${money(netShow)}</b></div>`;
+    const upRow = (p.isAI || RUN.classic) ? '' : `<div class="pc-row up"><span>运营成本</span><b>${money(upkeepOf(p))}/回合</b></div>`;
+    const tight = !p.isAI && p.cash < upkeepOf(p) + (RUN.debt || 0) * loanRate();
+    if (tight) c.classList.add('danger');
+    c.innerHTML =
+      `<div class="pc-top">
+         <span class="pc-av" style="background:${p.color};color:${p.color}"></span>
+         <span class="pc-name">${p.name}</span>
+         ${i === S.turn ? `<span class="pc-turn${p.thinking ? ' thinking' : ''}">${p.thinking ? '思考中' : '行动中'}</span>` : ''}
+       </div>
+       <div class="pc-row cash"><span><em class="lbl-long">${cashLabel}</em><em class="lbl-short" title="上回合结束时的现金">现金*</em></span><b>${money(cashShown)}</b></div>
+       ${assetRow}
+       ${upRow}
+       <div class="pc-stocks">${chips}</div>`;
+    wrap.appendChild(c);
+  });
+}
+function renderChains(){
+  const wrap = $('#chains'); wrap.innerHTML = '';
+  S.unlocked.forEach(id => {
+    const b = brandOf(id), ch = S.chains[id], mine = S.players[0].stocks[id] || 0;
+    const founded = ch.size > 0;
+    const d = document.createElement('div');
+    d.className = 'crow' + (founded ? '' : ' off');
+    d.innerHTML =
+      `${brandTile(id)}
+       <span class="cname"><b class="en">${b.en}</b><i class="zh">${b.zh}</i></span>
+       <span class="csize${ch.safe ? ' safe' : ''}" title="${ch.safe ? '安全连锁，不可被并购' : ''}">${founded ? ch.size : '—'}</span>
+       <span class="cprice${(ch.priceMod || 0) < 0 ? ' down' : ((ch.priceMod || 0) > 0 ? ' up' : '')}">${founded ? money(chainPrice(id)) : ''}</span>
+       <span class="csafe${ch.frozen ? ' frozen' : ''}">${ch.frozen ? '停牌' : (ch.safe ? '安全' : '')}</span>
+       <span class="cmine">${mine ? '持' + mine : ''}</span>`;
+    wrap.appendChild(d);
+  });
+}
+function renderHand(){
+  const wrap = $('#hand'); wrap.innerHTML = '';
+  const p = S.players[0];
+  if (!p.hand.length) { wrap.innerHTML = '<div class="none" style="padding:4px 0">手牌已空，回合结束时补牌</div>'; return; }
+  const sorted = [...p.hand].sort((a, b) => {
+    const [ac, ar] = a.split('_').map(Number), [bc, br] = b.split('_').map(Number);
+    return ac - bc || ar - br;
+  });
+  sorted.forEach(k => {
+    const dead = !!(S.cells.get(k) && S.cells.get(k).placed) || mergeIllegal(k);
+    const btn = document.createElement('button');
+    btn.className = 'htile' + (dead ? ' dead' : '');
+    btn.dataset.k = k;
+    btn.textContent = tileName(k);
+    const canPlay = !dead && S.turn === 0 && S.phase === 'play' && S.plays < RULES.playMax && !S.busy;
+    if (dead) { btn.title = '该格已被占，点击弃掉换 1 张新牌'; btn.onclick = () => discardDead(k); }
+    else if (canPlay) { btn.title = '拖到棋盘，或直接点击落子'; btn.onclick = () => { if (_suppressClick) return; humanPlace(k); }; }
+    else btn.disabled = true;
+    wrap.appendChild(btn);
+  });
+}
+function renderActions(){
+  const a = $('#actions'); a.innerHTML = '';
+  if (S.over) return;
+  if (S.turn !== 0) {
+    const p = S.players[S.turn];
+    a.innerHTML = `<div class="wait">${p.name} 正在行动…</div><div class="hint">等待对手出牌 / 并购 / 购股</div>`;
+    return;
+  }
+  const b = document.createElement('button');
+  b.className = 'btn primary';
+  if (S.phase === 'play') {
+    b.textContent = '结束出牌 → 进入购股';
+    b.onclick = () => { if (S.busy) return; S.phase = 'buy'; renderAll(); };
+    a.appendChild(b);
+    a.appendChild(Object.assign(document.createElement('div'), { className:'hint', textContent:`已出 ${S.plays}/${RULES.playMax} 张，点击手牌落子` }));
+    const pairs = hostilePairs();
+    if (RUN.classic) return;
+    if (!hasRelic('hostile')) return;
+    if (hasRelic('squeeze')) {
+      const sb = document.createElement('button');
+      sb.className = 'btn';
+      sb.textContent = '断贷施压（一次性）';
+      const sOff = !S.players.some(x => x.isAI && !x.bankrupt);
+      if (sOff) sb.style.opacity = '.4';
+      else sb.onclick = () => { if (S.busy) return; showSqueeze(); };
+      a.appendChild(sb);
+    }
+    const banned = RUN.reg && RUN.reg.id === 'noHostile';
+    const hb = document.createElement('button');
+    hb.className = 'btn';
+    hb.textContent = banned ? '敌意收购 · 本年已被禁止' : '敌意收购（一次性）';
+    const disabled = banned || !pairs.length;
+    if (disabled) hb.style.opacity = '.4';
+    else hb.onclick = () => { if (S.busy) return; showHostile(); };
+    a.appendChild(hb);
+  } else {
+    b.textContent = '结束回合 · 补 1 张牌';
+    b.onclick = () => { if (S.busy || S.resolving) return; finishTurn(); };
+    a.appendChild(b);
+    a.appendChild(Object.assign(document.createElement('div'), { className:'hint', textContent:`已购 ${S.buys}/${buyMaxNow()} 股` }));
+  }
+}
+function renderBuy(){
+  const z = $('#buyzone'); z.innerHTML = '';
+  if (!(S.turn === 0 && S.phase === 'buy' && !S.over)) { z.style.display = 'none'; return; }
+  z.style.display = 'block';
+  const t = document.createElement('div');
+  t.className = 'sec-title'; t.textContent = '购入股票';
+  z.appendChild(t);
+  const list = document.createElement('div'); list.className = 'buylist';
+  const ids = activeChains();
+  if (!ids.length) list.innerHTML = '<div class="none">暂无已上市连锁</div>';
+  ids.forEach(id => {
+    const b = brandOf(id), ch = S.chains[id], price = chainPrice(id);
+    const left = RULES.shareCap - ch.issued;
+    const btn = document.createElement('button');
+    btn.className = 'buyrow';
+    btn.innerHTML = `${brandTile(id, 17)}
+      <span class="bn">${b.zh} <em style="font-style:normal;color:#7F8A9C;font-size:9.5px">${ch.size} 格</em></span>
+      <span class="bp">${money(price)}</span>
+      <span class="bl">余 ${left} 股</span>`;
+    if (!canTrade(id)) {
+      btn.classList.add('dis');
+      btn.querySelector('.bp').textContent = '停牌';
+    } else if (S.buys >= buyMaxNow() || S.players[0].cash < price || left <= 0) btn.classList.add('dis');
+    else btn.onclick = () => buyShare(id);
+    list.appendChild(btn);
+  });
+  z.appendChild(list);
+}
+
+/* ---------- 日志 / 浮层 ---------- */
+function addLog(html){
+  S.log.unshift(html);
+  if (S.log.length > 120) S.log.pop();
+  const el = $('#log'); if (!el) return;
+  const d = document.createElement('div'); d.innerHTML = html;
+  el.prepend(d);
+  while (el.children.length > 120) el.lastChild.remove();
+}
+function toast(msg, kind){
+  const w = $('#toastwrap'); if (!w) return;
+  const d = document.createElement('div'); d.className = 'toast' + (kind ? ' ' + kind : ''); d.textContent = msg;
+  w.appendChild(d);
+  setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity .3s'; setTimeout(() => d.remove(), 320); }, 2000);
+}
+
+/* ---------- 弹窗 ---------- */
+function askBrand(avail){
+  return new Promise(resolve => {
+    const ov = document.createElement('div'); ov.className = 'overlay';
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="m-title">创立连锁</div>
+      <div class="m-sub">你打出的地块已连成至少两格，请选择以哪家品牌上市（股价按 2 格规模起算）</div>`;
+    const grid = document.createElement('div'); grid.className = 'brand-grid';
+    avail.forEach(id => {
+      const b = brandOf(id);
+      const card = document.createElement('button');
+      card.className = 'brand-card';
+      card.style.setProperty('--c', b.color);
+      card.innerHTML = `<div class="bc-ic">${symSVG(b.sym)}</div>
+        <div class="bc-en">${b.en}</div><div class="bc-zh">${b.zh}</div>
+        <div class="bc-pr">${money(priceOf(2, b.tier))} / 股</div>`;
+      card.onclick = () => { ov.remove(); resolve(id); };
+      grid.appendChild(card);
+    });
+    m.appendChild(grid); ov.appendChild(m); document.body.appendChild(ov);
+  });
+}
+function showRules(){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `
+  <div class="m-title">规则 · 宾果</div>
+  <div class="m-sub">经典 Acquire 的底层机制 + Roguelike 的单局推进：一层一财年，达标才能进入下一财年</div>
+  <div class="rules-txt">
+    <h4>每一财年</h4>
+    <ul>
+      <li>10×8 中盘（80 格），你与 2 名 AI 各行动至多 <code>12 回合</code>，先手是你；<b>棋盘一旦填满，财年立即结算</b>。</li>
+      <li>流程：打出 1–3 张地块 → 购入至多 3 股 → 补 1 张牌。</li>
+      <li>两格以上连通即<b>建链</b>，开业者获赠该公司 1 股（库存无股则没有）；接 1 家并入，接 2 家以上触发<b>并购</b>。</li>
+      <li>并购：规模大者存续，多数股 <code>10×股价</code>、少数股 <code>5×股价</code>；被并购方股份 <code>2:1</code> 转换，余数折现。</li>
+      <li>连锁 <code>11 格</code>为安全，不可被并购。</li>
+    </ul>
+    <h4>得分：分红点数 DP</h4>
+    <ul>
+      <li>只有<b>你的并购分红</b>与<b>年终结息</b>计入 DP，现金不进分数。现金是燃料（买股、付罚款、付运营成本），DP 是进度。</li>
+      <li>财年结束时 DP ≥ 目标即过关；未达标，本局结束。</li>
+      <li>遗物的倍率只放大 DP，<b>不会</b>多给现金。</li>
+    </ul>
+    <h4>主动技能（董事会商店 · 一次性）</h4>
+    <ul>
+      <li><b>敌意收购</b>：一次性技能（用后消失，可再次购入）——花 1 个技能槽强行让两家<b>相邻且都未安全</b>的连锁合并，规模大者存续。<b>不花现金</b>，但每次使用都会招来<b>反垄断调查</b>：罚款 <code>max(¥600, 现金 12%)</code>，且本年度购股上限 −1。遗物「白手套」可挡住每财年前 2 次调查。</li>
+      <li><b>断贷施压</b>：一次性技能——指定对手本回合运营成本 ×3、当回合禁止购股与抛股补缴。它是<b>非致命</b>的节奏干扰，不能直接把人压破产；真正的绞杀要靠棋盘上的并购。</li>
+      <li>监管年「并购审查」条款生效期间，敌意收购无法发动。</li>
+    </ul>
+    <h4>并购时你可以自己选</h4>
+    <ul>
+      <li>连锁被吞并后，先把奖金发给原股东（多数股 10 倍股价、少数股 5 倍）。</li>
+      <li>分红（原版）：最大股东得 10 倍股价，第二大股东得 5 倍；<b>若并列最大，多人平分 15 倍且第二名无分红</b>；不足 ¥100 舍去。</li>
+      <li>然后<b>由你自己决定</b>手上的股票怎么处理：<b>换购</b>（每 2 股换 1 股存续方）、<b>出售</b>（按当前股价变现），或<b>继续持有</b>（停业期间不计价，公司重新开业后自动恢复）。</li>
+      <li>换不满一股的余数会自动折现。持有「换股协议」时比例变为 3:2，更划算。</li>
+    </ul>
+    <h4>计分是摊开给你看的</h4>
+    <ul>
+      <li>每次分红弹出一张结算卡：<code>基础分红 × 各项倍率 = DP</code>，逐项列出你吃了哪些乘区。</li>
+      <li>倍率可以叠乘：多数股溢价 ×1.6、规模红利（每 10 格 ×1.1）、国会游说 ×1.5、并购潮 ×1.3。</li>
+      <li>看懂这个分解，你就知道下一件遗物该补哪一环。</li>
+    </ul>
+    <h4>终局条件</h4>
+    <ul>
+      <li>唯一的通关条件：<b>让所有对手在同一财年内全部破产</b>。达成即获胜，不再检查资产规模。</li>
+      <li>每个模式另有一条<b>财富成就线</b>：通关时净资产（现金 + 持仓 − 债务）越过它，额外解锁成就「富可敌国」。</li>
+      <li>正常打法是逐年过 DP 目标线；一旦某个财年内对手全部出局且净资产达标，立刻获胜。</li>
+      <li>肉鸽模式为 10×8 棋盘（80 格），经典模式为原版 12×9；每条连锁固定 25 股，先抢到多数股才吃得到 10 倍分红。</li>
+      <li>四种开局：经典（只比净资产）、稳健（无债，成就线 ¥85,000）、负债（欠 ¥8,000，成就线 ¥78,000）、地狱（欠 ¥9,600，占满 96% 授信，成就线 ¥50,000）。</li>
+      <li>非经典模式下，对手的段位随财年上升，并有模式加成：稳健 +1、负债 +2、地狱 +2。</li>
+      <li>非经典模式的对手都会在现金吃紧时向银行拆借续命，并在你现金薄弱时<b>主动收紧你的信贷</b>（下回合成本 ×3）——但<b>每财年最多抽贷 1 次</b>，触发概率随难度提高（稳健 28%、负债 50%、地狱 55%）。</li>
+    </ul>
+    <h4>银行：杠杆与三种产品</h4>
+    <ul>
+      <li><b>信贷</b>：信用分 ×10 + ¥1,000 就是额度。每回合利息 = 欠款 × 利率（信用越高利率越低，最低 2.5%）。</li>
+      <li><b>负债警戒</b>：债务达到授信额度的 60% 时全屏泛起<b>黄光</b>，95% 转为<b>红光</b>并伴随呼吸脉动。</li>
+      <li><b>现金不足</b>：不会自动卖你的股票。系统会弹窗让你选择——<b>自己卖指定股数</b>（按市价即时成交）、<b>向银行借款</b>（计入债务并计息）、<b>先记账</b>（无利息，年末董事会结算时一次性扣款，现金不够则转入债务），或<b>商业认输</b>直接以破产结束本局。</li>
+      <li><b>复利</b>：每回合开始自动结息，现金付不出的部分<b>并入本金</b>，下回合按更大的本金计息——拖得越久滚得越快。债务一旦超出授信额度，银行会以 7 折强制平仓你的持股抵债；抵押物不足即<b>资不抵债</b>，本局结束。</li>
+      <li><b>理财</b>：投 ¥3,000 锁定 3 回合，到期 +12%，信用 +8。钱锁住了意味着遇到突发成本会很难受。</li>
+      <li><b>公司债</b>：面值 ¥2,000，4 回合内每回合票息 ¥150，到期还本；但<b>发行连锁一旦被并购，本金直接归零</b>——赌的就是这家连锁能活到还本。</li>
+      <li>借款会掉信用，还款与兑付会涨信用。信用是额度的上限，也是利率的下限。</li>
+      <li>财年结束时所有理财与债券强制到期结算，债务<b>不会</b>自动清零。</li>
+    </ul>
+    <h4>监管年（Boss 财年）</h4>
+    <ul>
+      <li>每逢第 <code>3、6、9…</code> 财年进入监管年，随机附加一条直接破坏打法的条款。</li>
+      <li>并购审查（禁敌意收购）、分红上限 ¥4,000、合规审计（成本 ×2）、清算风暴（成本 ×1.6 且对手现金 −30%）、牌照收紧（购股 −1）、股息税、反垄断加压（倍率 ×0.7）。</li>
+      <li>所以不能一套构筑打到底，得准备备用方案。</li>
+    </ul>
+    <h4>利息与稀有度</h4>
+    <ul>
+      <li>年终持仓清算要付 <b>8% 手续费</b>——囤股到年底不是免费变现，这也是现金的主要收口之一。</li>
+      <li>遗物分普通／稀有／传奇三档，<b>槽位只有 5 个</b>，买了就占位，得取舍。</li>
+      <li>传奇遗物：国会游说（全倍率 ×1.5）、做空机构（每次并购额外按被并购方规模给 DP）。</li>
+    </ul>
+    <h4>新闻事件</h4>
+    <ul>
+      <li>每隔 3 个回合出一条<b>风声</b>，下一回合才生效——你有整整一回合可以应对。</li>
+      <li>利好：某链股价 +30%、全线 +20%、并购潮（下一笔分红 ×1.3）、财政补贴 ¥2,000。</li>
+      <li>利空：某链被调查 −35%、全线抛售 −15%、流动性枯竭（年终只按 60% 兑现）、信贷紧缩（购股上限 −1）。</li>
+    </ul>
+    <h4>运营成本与破产</h4>
+    <ul>
+      <li>每回合结束支付运营成本 <code>(100 + 22 × min(持股数, 20)) × (1 + 12% × (财年−1))</code>。</li>
+      <li>现金不足时会弹窗让你选择：<b>按市价卖出持股</b> / <b>向银行借款</b>（计息） / <b>先记账</b>（年末一次性扣款），也可以 <b>商业认输</b> 直接以破产结束本局。</li>
+      <li>现金因此不是用来囤的，而是下一回合的履约准备。</li>
+    </ul>
+    <h4>战争迷雾</h4>
+    <ul>
+      <li>你看不到对手的持股与总资产，只能看到其<b>上回合结束时的现金</b>。</li>
+      <li>遗物「情报网」可永久解除迷雾。</li>
+    </ul>
+    <h4>财年结算与构筑</h4>
+    <ul>
+      <li>达标后，持仓按现价自动清算为现金，进入董事会：从 3 件遗物中挑 1 件。</li>
+      <li>遗物分三类：资源（现金/手牌/购股上限）、倍率（乘在 DP 上）、规则（解除迷雾、放宽安全线、改换股比例，以及<b>一次性技能</b>：敌意收购、断贷施压、白手套挡调查）。</li>
+      <li>目标逐年 ×1.38（再乘模式系数：稳健 ×1.12、负债/地狱 ×1.28）：第 1 财年 6,000 DP，第 2 财年约 8,500，第 3 财年约 11,500，第 4 财年约 16,000……</li>
+    </ul>
+  </div>
+  <div class="m-close"><button class="btn primary" id="ruleOk">明白了</button></div>`;
+  ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#ruleOk').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+}
+
+/* ---------- 主页刻字代码雨：深棕字符 + 白色下沿高光，像刻在纸上 ---------- */
+let homeRainRaf = 0, homeRainOn = false;
+function startHomeRain(){
+  const cv = document.getElementById('rain');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const GLYPHS = '¥$%0123456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const CODES = ['M&A', 'TOW', 'LUX', 'AME', 'CON', 'FES', 'IMP', 'WW'];
+  const SIZE = 17;
+  const SPEED = 0.006;          // 缓慢漂落
+  let W = 0, H = 0, cols = 0, last = 0;
+  let drops = [], glyphs = [], cells = [];
+  function pick(){
+    return Math.random() < 0.06 ? CODES[(Math.random() * CODES.length) | 0]
+                                : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+  }
+  function measure(){
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    W = cv.clientWidth || window.innerWidth;
+    H = cv.clientHeight || window.innerHeight;
+    cv.width = Math.floor(W * dpr);
+    cv.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textBaseline = 'top';
+    cols = Math.ceil(W / SIZE) + 1;
+  }
+  function seed(){
+    drops = new Array(cols); glyphs = new Array(cols); cells = new Array(cols);
+    for (let i = 0; i < cols; i++) {
+      drops[i] = Math.random() * (H / SIZE);
+      glyphs[i] = pick();
+      cells[i] = Math.floor(drops[i]);
+    }
+  }
+  function paint(dt){
+    // 每帧完全清除：字符只保留 3 格短尾迹，随后自己消失，不会沉积糊屏
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = 'italic 15px Georgia,"Times New Roman",serif';
+    const step = dt * SPEED;
+    for (let i = 0; i < cols; i++) {
+      drops[i] += step;
+      const c = Math.floor(drops[i]);
+      if (c !== cells[i]) { cells[i] = c; glyphs[i] = pick(); }
+      const y = c * SIZE;
+      if (y > -SIZE * 4 && y < H) {
+        const g = glyphs[i];
+        // 短尾迹：头上方 1-3 格渐隐的残影
+        for (let j = 3; j >= 1; j--) {
+          const yj = y - j * SIZE;
+          if (yj < -SIZE) continue;
+          const a = 0.15 - j * 0.042;
+          ctx.fillStyle = 'rgba(255,255,255,.65)';
+          ctx.fillText(g, i * SIZE, yj + 1);
+          ctx.fillStyle = 'rgba(97,78,54,' + a.toFixed(3) + ')';
+          ctx.fillText(g, i * SIZE, yj);
+        }
+        const head = g.length > 1;
+        // 刻字头部：先画 1px 白色下沿高光，再画深棕字符
+        ctx.fillStyle = 'rgba(255,255,255,.85)';
+        ctx.fillText(g, i * SIZE, y + 1);
+        ctx.fillStyle = head ? 'rgba(140,110,60,.75)' : 'rgba(97,78,54,.4)';
+        ctx.fillText(g, i * SIZE, y);
+      }
+      if (y > H && Math.random() > 0.988) {
+        drops[i] = -Math.random() * 24;
+        cells[i] = Math.floor(drops[i]);
+        glyphs[i] = pick();
+      }
+    }
+  }
+  function boot(){
+    measure(); seed();
+    ctx.clearRect(0, 0, W, H);
+  }
+  boot();
+  window.addEventListener('resize', boot);
+  window.addEventListener('orientationchange', () => setTimeout(boot, 180));
+  function frame(t){
+    if (!homeRainOn) return;
+    const dt = Math.min(70, last ? t - last : 16.67);
+    last = t;
+    paint(dt);
+    homeRainRaf = requestAnimationFrame(frame);
+  }
+  homeRainOn = true;
+  last = 0;
+  cancelAnimationFrame(homeRainRaf);
+  homeRainRaf = requestAnimationFrame(frame);
+}
+function stopHomeRain(){
+  homeRainOn = false;
+  cancelAnimationFrame(homeRainRaf);
+}
+function hideHome(){
+  stopHomeRain();
+  const hm = document.getElementById('home');
+  if (!hm) return;
+  hm.classList.add('hide');
+  setTimeout(() => { if (hm.classList.contains('hide')) hm.style.display = 'none'; }, 460);
+}
+function showHome(){
+  const hm = document.getElementById('home');
+  if (!hm) return;
+  hm.classList.remove('hide');
+  hm.style.display = '';
+  startHomeRain();
+}
+/* ---------- 胜利 ---------- */
+function showFinale(net, div, liq, tycoon, line){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal celebrate';
+  m.style.maxWidth = '580px';
+  m.innerHTML = `<div class="m-title">最大赢家</div>
+    <div class="m-sub">${RUN.mode.name} · 第 ${RUN.year} 财年 · 对手全部出局</div>
+    <div class="hero-line">
+      <div class="hero-stat"><span>净资产</span><b class="ok">${money(net)}</b></div>
+      <div class="hero-stat"><span>财富成就线</span><b class="${tycoon ? 'ok' : ''}">${money(line)}</b></div>
+      <div class="hero-stat"><span>持仓清算</span><b>${money(liq)}</b></div>
+      <div class="hero-stat"><span>本年 DP</span><b>${Math.round(RUN.dp).toLocaleString('en-US')}</b></div>
+    </div>
+    <div class="m-note">${tycoon
+      ? `所有对手出局，净资产还越过了 ${money(line)} 的财富成就线。`
+      : `所有对手出局，通关达成。距财富成就线（${money(line)}）还差 <b>${money(line - net)}</b>——这是附加挑战，不影响通关。`}</div>
+    <div class="m-close">
+      <button class="btn" id="finAgain">换个模式</button>
+      <button class="btn primary" id="finSame">同模式再战</button>
+    </div>`;
+  ov.appendChild(m); document.body.appendChild(ov);
+  fireworks(2600); m.classList.add('shake');
+  m.querySelector('#finAgain').onclick = () => { ov.remove(); stopFireworks(); showModeSelect(); };
+  m.querySelector('#finSame').onclick = () => { ov.remove(); stopFireworks(); newRun(RUN.mode.id); };
+}
+
+/* ---------- 烟花 ---------- */
+let _fxRaf = 0, _fxCv = null;
+function stopFireworks(){
+  if (_fxRaf) cancelAnimationFrame(_fxRaf);
+  _fxRaf = 0;
+  if (_fxCv) { _fxCv.remove(); _fxCv = null; }
+}
+function fireworks(ms){
+  stopFireworks();
+  const cv = document.createElement('canvas');
+  cv.className = 'fx-canvas';
+  document.body.appendChild(cv);
+  _fxCv = cv;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = window.innerWidth, H = window.innerHeight;
+  cv.width = Math.floor(W * dpr);
+  cv.height = Math.floor(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const COLORS = ['#a8822f', '#c9722a', '#3e7a3e', '#4a6fa5', '#b03a2e'];
+  let parts = [];
+  function burst(x, y) {
+    const n = 46 + Math.floor(Math.random() * 26);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 1.6 + Math.random() * 4.2;
+      const r0 = 4 + Math.random() * 9;          // 初始散布，避免首帧叠成一个白团
+      parts.push({
+        x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, c: COLORS[(Math.random() * COLORS.length) | 0],
+        r: 1.3 + Math.random() * 2.0
+      });
+    }
+  }
+  const t0 = Date.now();
+  let last = t0;
+  function loop() {
+    const now = Date.now();
+    const dt = Math.min(34, now - last);
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of parts) {
+      const k = dt / 16;
+      p.x += p.vx * k; p.y += p.vy * k;
+      p.vy += 0.05 * k; p.vx *= 0.994; p.life -= dt / 1200;
+      if (p.life > 0) {
+        ctx.globalAlpha = Math.max(0, p.life) * 0.13;
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.0, 0, 6.3); ctx.fill();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
+      }
+    }
+    parts = parts.filter(p => p.life > 0);
+    if (now - t0 < ms && Math.random() < 0.07) {
+      burst(W * (0.2 + Math.random() * 0.6), H * (0.18 + Math.random() * 0.35));
+    }
+    if (now - t0 < ms || parts.length) {
+      _fxRaf = requestAnimationFrame(loop);
+    } else {
+      stopFireworks();
+    }
+  }
+  burst(W * 0.5, H * 0.34);
+  burst(W * 0.32, H * 0.28);
+  burst(W * 0.68, H * 0.3);
+  _fxRaf = requestAnimationFrame(loop);
+}
+
+/* ---------- 模式选择 ---------- */
+function showModeSelect(){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.style.maxWidth = '760px';
+  m.innerHTML = `<div class="m-title">选择开局</div>
+    <div class="m-sub">除「经典并购」外，让所有对手破产即可通关；卡面上的「成就线」是通关后的额外财富挑战。</div>
+    <div class="mode-grid" id="modeGrid"></div>`;
+  const grid = m.querySelector('#modeGrid');
+  MODES.forEach(md => {
+    const card = document.createElement('button');
+    card.className = 'mode-card';
+    card.style.setProperty('--mc', md.color);
+    card.innerHTML = `<div class="md-tag">${md.tag}</div>
+      <div class="md-name">${md.name}</div>
+      <div class="md-desc">${md.desc}</div>
+      <div class="md-stats">${md.classic
+        ? `<span>现金 <b>${money(md.cash)}</b></span>
+           <span>棋盘 <b>12×9</b></span>
+           <span>规则 <b>原版</b></span>
+           <span>目标 <b>净资产第一</b></span>`
+        : `<span>现金 <b>${money(md.cash)}</b></span>
+           <span>欠款 <b${md.debt ? ' class="bad"' : ''}>${money(md.debt)}</b></span>
+           <span>信用 <b>${md.credit}</b></span>
+           <span>成就线 <b>${money(md.winNet)}</b></span>`}</div>
+      <div class="md-go">开始</div>`;
+    card.onclick = () => { ov.remove(); newRun(md.id); };
+    grid.appendChild(card);
+  });
+  ov.appendChild(m); document.body.appendChild(ov);
+}
+
+/* ---------- 银行 ---------- */
+function showBank(){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.style.maxWidth = '660px';
+  m.innerHTML = `<div class="m-title">商业银行</div>
+    <div class="m-sub">杠杆能放大收益，也会放大破产。欠款利息每回合自动扣除。</div>
+    <div class="bank-grid">
+      <div class="bank-col">
+        <div class="bk-h">信贷</div>
+        <div class="bk-row"><span>信用分</span><b id="bkCredit">0</b></div>
+        <div class="bk-row"><span>额度</span><b id="bkLimit">0</b></div>
+        <div class="bk-row"><span>欠款</span><b id="bkDebt">0</b></div>
+        <div class="bk-row"><span>每回合利息</span><b id="bkInt">0</b></div>
+        <div class="bk-row"><span>累计已付利息</span><b id="bkPaid">0</b></div>
+        <div class="bk-row"><span>累计滚存</span><b id="bkCap">0</b></div>
+        <div class="bk-btns">
+          <button class="btn" id="bkBorrow">借款 ¥2,000</button>
+          <button class="btn" id="bkRepay">还款 ¥2,000</button>
+        </div>
+      </div>
+      <div class="bank-col">
+        <div class="bk-h">理财</div>
+        <div class="bk-note">投入 ¥3,000，锁定 3 回合，到期 +12%；信用 +8</div>
+        <div id="bkDep"></div>
+        <button class="btn" id="bkBuyDep">购买理财</button>
+      </div>
+    </div>
+    <div class="bk-h" style="margin-top:16px">公司债 <span class="bk-note-inline">面值 ¥2,000 · 每回合票息 ¥150 · 4 回合还本 · 发行连锁被并购即违约（本金归零）</span></div>
+    <div id="bkBonds"></div>
+    <div class="m-close"><button class="btn primary" id="bkClose">离开</button></div>`;
+  const paint = () => {
+    m.querySelector('#bkCredit').textContent = Math.round(RUN.credit);
+    m.querySelector('#bkLimit').textContent = money(creditLimit());
+    m.querySelector('#bkDebt').textContent = money(RUN.debt);
+    m.querySelector('#bkInt').textContent = money(interestDue()) + ` / 回合（${(loanRate()*100).toFixed(1)}%）`;
+    m.querySelector('#bkLimit').style.color = RUN.debt > creditLimit() ? '#E2675A' : '';
+    m.querySelector('#bkPaid').textContent = money(RUN.debtPaid || 0);
+    m.querySelector('#bkCap').textContent = money(RUN.capitalized || 0);
+    m.querySelector('#bkCap').style.color = RUN.capitalized ? '#E2675A' : '';
+    const dep = m.querySelector('#bkDep');
+    dep.innerHTML = RUN.deposits.length
+      ? RUN.deposits.map(d => `<div class="bk-item">¥${d.amt.toLocaleString('en-US')} · 还剩 ${d.left} 回合</div>`).join('')
+      : '<div class="bk-none">暂无理财</div>';
+    const bl = m.querySelector('#bkBonds');
+    const can = bondableChains();
+    let html = RUN.bonds.map(b => `<div class="bk-item">${brandOf(b.chainId).zh} · 还本 ${b.left} 回合 · 票息 ¥${b.coupon}</div>`).join('');
+    if (can.length) {
+      html += can.map(id => `<button class="hostile-row bk-bond" data-id="${id}">
+        ${brandTile(id, 17)}
+        <span>${brandOf(id).zh}</span>
+        <span class="vs">${S.chains[id].size} 格 · 年息约 ${(bondCoupon()*bondTurns()/bondFace()*100).toFixed(0)}%</span>
+        <span class="cost">认购 ¥${bondFace().toLocaleString('en-US')} →</span></button>`).join('');
+    }
+    if (!html) html = '<div class="bk-none">暂无可认购债券（需有已上市连锁）</div>';
+    bl.innerHTML = html;
+    bl.querySelectorAll('.bk-bond').forEach(el2 => {
+      el2.onclick = () => { buyBond(el2.dataset.id); paint(); };
+    });
+  };
+  paint();
+  ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#bkBorrow').onclick = () => { borrowAmt(2000); paint(); renderAll(); };
+  m.querySelector('#bkRepay').onclick = () => { repayAmt(2000); paint(); renderAll(); };
+  m.querySelector('#bkBuyDep').onclick = () => { buyDeposit(); paint(); };
+  m.querySelector('#bkClose').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+}
+
+/* ---------- 敌意收购 ---------- */
+function adjacentChainsBetween(a, b){
+  for (const [k, c] of S.cells) {
+    if (c.chain !== a) continue;
+    for (const n of neighbors(k)) {
+      const cl = S.cells.get(n);
+      if (cl && cl.chain === b) return true;
+    }
+  }
+  return false;
+}
+function hostilePairs(){
+  const ids = activeChains(), out = [];
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+    const a = ids[i], b = ids[j];
+    if (!adjacentChainsBetween(a, b)) continue;
+    if (S.chains[a].safe && S.chains[b].safe) continue;
+    out.push([a, b]);
+  }
+  return out;
+}
+function showHostile(){
+  const pairs = hostilePairs();
+  if (!pairs.length) return toast('没有可强行合并的两家相邻连锁');
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.style.maxWidth = '560px';
+  m.innerHTML = `<div class="m-title">敌意收购</div>
+    <div class="m-sub">选择要强行合并的两家相邻连锁 · 规模大的一方存续。<b>每次使用都会招来反垄断调查</b>（白手套可挡前 2 次）。</div>
+    <div id="hlist"></div>
+    <div class="m-close"><button class="btn" id="hx">取消</button></div>`;
+  const list = m.querySelector('#hlist');
+  pairs.forEach(([a, b]) => {
+    const A = S.chains[a], B = S.chains[b];
+    const surv = A.size >= B.size ? a : b, abs = surv === a ? b : a;
+    const btn = document.createElement('button');
+    btn.className = 'hostile-row';
+    btn.innerHTML = `${brandTile(a, 17)}
+      <span>${brandOf(a).zh} ${A.size}</span><span class="vs">合入</span>
+      ${brandTile(b, 17)}
+      <span>${brandOf(b).zh} ${B.size}</span>
+      <span class="cost">→ 存续 ${brandOf(surv).zh}</span>`;
+    btn.onclick = () => { ov.remove(); doHostile(surv, abs); };
+    list.appendChild(btn);
+  });
+  ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#hx').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+}
+function showSqueeze(){
+  const targets = S.players.filter(p => p.isAI && !p.bankrupt);
+  if (!targets.length) return toast('没有可施压的对手');
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.style.maxWidth = '520px';
+  m.innerHTML = `<div class="m-title">断贷施压</div>
+    <div class="m-sub">切断指定对手本回合的融资渠道：运营成本 ×3、当回合禁止购股与抛股补缴；现金见底时由银行宽限，<b>不会因此破产</b>。真正的绞杀要靠棋盘上的并购。</div>
+    <div id="sqList"></div>
+    <div class="m-close"><button class="btn" id="sqX">取消</button></div>`;
+  const list = m.querySelector('#sqList');
+  targets.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'hostile-row';
+    const shown = hasRelic('intel') ? p.cash : (p.cashShown != null ? p.cashShown : p.cash);
+    btn.innerHTML = `<span class="cdot" style="background:${p.color}"></span>
+      <span>${p.name}</span>
+      <span class="vs">现金 ${money(shown)}</span>
+      <span class="cost">施压 →</span>`;
+    btn.onclick = () => { ov.remove(); doSqueeze(p); };
+    list.appendChild(btn);
+  });
+  ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#sqX').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+}
+function doSqueeze(p){
+  if (!hasRelic('squeeze')) return;
+  RUN.relics = RUN.relics.filter(x => x !== 'squeeze');   // 一次性：用后消失
+  p.squeeze = 3;
+  p.noLiquidate = true;
+  RUN.squeezedName = p.name;
+  addLog(`<b>断贷施压</b>：使用一次性技能切断 ${p.name} 的融资渠道，本回合运营成本 ×3 且不得购股与抛股补缴`);
+  toast(`断贷：${p.name} 本回合融资被切断`);
+  renderAll();
+}
+async function doHostile(survId, absId){
+  if (RUN.reg && RUN.reg.id === 'noHostile') { toast('本年监管禁止敌意收购'); return; }
+  const p = S.players[0];
+  if (!hasRelic('hostile')) return;
+  RUN.relics = RUN.relics.filter(x => x !== 'hostile');      // 一次性：用后消失
+  RUN.hostileUsed++;
+  RUN.hostileThisTurn = true;
+  unlock('hostile');
+  let inv;
+  if (hasRelic('gloves') && RUN.hostileUsed <= 2) {
+    inv = '白手套斡旋，躲过反垄断调查';
+  } else {
+    const fine = Math.max(600, Math.round(p.cash * 0.12));
+    p.cash -= fine;
+    RUN.buyPenalty = 1;                                      // 本年度购股上限 −1
+    inv = `反垄断调查：罚款 ${money(fine)}，本年度购股上限 −1`;
+  }
+  addLog(`<b>敌意收购</b>：${brandOf(survId).zh} 强行吞并 ${brandOf(absId).zh}（${inv}）`);
+  toast(`敌意收购成功 · ${inv}`);
+  await absorbChain(survId, absId);
+  renderAll();
+}
+
+/* ---------- 财年结算 / 商店 / 终局 ---------- */
+function showYearEnd(ok, liq, div){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.style.maxWidth = '560px';
+  m.innerHTML = `<div class="m-title">第 ${RUN.year} 财年结算</div>
+    <div class="m-sub">${ok ? '达成目标，可以进入下一财年' : '未达目标，本局结束'}</div>
+    <div class="hero-line">
+      <div class="hero-stat"><span>本年 DP</span><b class="${ok ? 'ok' : 'bad'}">${Math.round(RUN.dp).toLocaleString('en-US')}</b></div>
+      <div class="hero-stat"><span>目标</span><b>${Math.round(RUN.target).toLocaleString('en-US')}</b></div>
+      <div class="hero-stat"><span>其中股息</span><b>${Math.round(div || 0).toLocaleString('en-US')}</b></div>
+      <div class="hero-stat"><span>持股清算</span><b>${money(liq)}</b><em class="fs">已扣 8% 手续费</em></div>
+    </div>
+    ${(RUN.debt > 0 || RUN.totalDP >= 0) && RUN.debt > 0 ? `<div class="debt-box">
+      <div class="db-row"><span>债务余额</span><b>${money(RUN.debt)}</b></div>
+      <div class="db-row"><span>下回合利息</span><b>${money(interestDue())}（${(loanRate() * 100).toFixed(1)}%）</b></div>
+      <div class="db-row"><span>累计已付利息</span><b>${money(RUN.debtPaid || 0)}</b></div>
+      <div class="db-row"><span>累计滚存</span><b class="${RUN.capitalized ? 'bad' : ''}">${money(RUN.capitalized || 0)}</b></div>
+    </div>` : ''}
+    <div class="m-close">
+      ${ok ? '<button class="btn primary" id="yeOk">进入董事会</button>'
+           : '<button class="btn primary" id="yeEnd">查看本局战绩</button>'}
+    </div>`;
+  ov.appendChild(m); document.body.appendChild(ov);
+  if (ok) m.querySelector('#yeOk').onclick = () => { ov.remove(); showShop(); };
+  else m.querySelector('#yeEnd').onclick = () => { ov.remove(); showRunOver(); };
+}
+function drawOffers(pool, n){
+  const w = { common:6, rare:3, legend:1 };
+  const bag = [];
+  pool.forEach(r => { for (let i = 0; i < (w[r.rarity] || 1); i++) bag.push(r); });
+  const out = [];
+  let guard = 0;
+  while (out.length < n && bag.length && guard++ < 80) {
+    const pick = bag[Math.floor(Math.random() * bag.length)];
+    if (!out.some(x => x.id === pick.id)) out.push(pick);
+  }
+  return out;
+}
+function showShop(){
+  const slotsLeft = RELIC_SLOTS - RUN.relics.length;
+  let bought = 0, rerolls = 0;
+  const MAXBUY = 2;
+  const rerollCost = () => 500 + 350 * rerolls + 150 * (RUN.year - 1);
+  let offers = drawOffers(RELICS.filter(r => !RUN.relics.includes(r.id)), 3);
+
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="m-title">董事会 · 第 ${RUN.year} 财年结束</div>
+    <div class="m-sub" id="shopSub"></div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div class="m-close">
+      <button class="btn" id="shopReroll">刷新</button>
+      <button class="btn primary" id="skipShop">结束采购，进入下一财年</button>
+    </div>`;
+  const grid = m.querySelector('#shopGrid');
+  const sub = m.querySelector('#shopSub');
+  const reBtn = m.querySelector('#shopReroll');
+
+  function paint(){
+    const cash = S.players[0].cash;
+    const free = slotsLeft - bought;
+    const cost = rerollCost();
+    const canReroll = free > 0 && cash >= cost && RELICS.some(r => !RUN.relics.includes(r.id));
+    sub.textContent = slotsLeft <= 0
+      ? `遗物槽已满（${RELIC_SLOTS}/${RELIC_SLOTS}），本财年无法再购入`
+      : `遗物槽 ${RUN.relics.length}/${RELIC_SLOTS} ｜ 最多购入 ${Math.min(MAXBUY, free)} 件 ｜ 持有 ${money(cash)}`;
+    reBtn.textContent = `刷新 · ${money(cost)}`;
+    reBtn.style.opacity = canReroll ? '1' : '.4';
+
+    grid.innerHTML = '';
+    if (!offers.length) {
+      grid.innerHTML = '<div class="bk-none" style="grid-column:1/-1">遗物已全部集齐</div>';
+      return;
+    }
+    offers.forEach(r => {
+      const owned = RUN.relics.includes(r.id);
+      const price = Math.round(relicPrice(r) * (1 + 0.6 * bought));
+      const ok = free > 0 && !owned && cash >= price;
+      const card = document.createElement('button');
+      card.className = 'relic-card t-' + r.tag + ' r-' + r.rarity;
+      if (!ok) card.style.opacity = '.45';
+      card.innerHTML = `<div class="rc-tag">${RARITY_NAME[r.rarity]} · ${r.tag}</div>
+        <div class="rc-ic">${r.short}</div>
+        <div class="rc-name">${r.name}</div>
+        <div class="rc-desc">${r.desc}</div>
+        <div class="rc-pick">${owned ? '已购入' : (free <= 0 ? '槽位已满' : (cash >= price ? '购入 · ' + money(price) : '现金不足'))}</div>`;
+      card.onclick = () => {
+        if (owned) return;
+        if (free <= 0) { toast('遗物槽已满，需取舍'); return; }
+        if (S.players[0].cash < price) { toast('现金不足'); return; }
+        S.players[0].cash -= price;
+        S.carryCash = S.players[0].cash;
+        RUN.relics.push(r.id);
+        bought++;
+        addLog(`<b>购入遗物</b>：${r.name}（${RARITY_NAME[r.rarity]}，${money(price)}）`);
+        offers = offers.filter(x => x.id !== r.id);
+        paint();
+      };
+      grid.appendChild(card);
+    });
+  }
+  paint();
+  ov.appendChild(m); document.body.appendChild(ov);
+
+  reBtn.onclick = () => {
+    const cost = rerollCost();
+    const free = slotsLeft - bought;
+    if (free <= 0) return toast('遗物槽已满，无需刷新');
+    if (S.players[0].cash < cost) return toast('现金不足，无法刷新');
+    S.players[0].cash -= cost;
+    S.carryCash = S.players[0].cash;
+    rerolls++;
+    offers = drawOffers(RELICS.filter(r => !RUN.relics.includes(r.id)), 3);
+    addLog(`董事会重新物色人选（${money(cost)}）`);
+    paint();
+  };
+
+  m.querySelector('#skipShop').onclick = () => {
+    ov.remove();
+    if (bought === 0) { S.players[0].cash += 300; S.carryCash = S.players[0].cash; addLog('未采购，保留现金 +¥300'); }
+    beginNextYear();
+  };
+}
+
+function showRunOver(reason){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.style.maxWidth = '520px';
+  m.innerHTML = `<div class="m-title">本局结束</div>
+    <div class="m-sub">${reason || `第 ${RUN.year} 财年未达 ${Math.round(RUN.target).toLocaleString('en-US')} DP`}</div>
+    <div class="hero-line">
+      <div class="hero-stat"><span>抵达财年</span><b>${RUN.year}</b></div>
+      <div class="hero-stat"><span>累计 DP</span><b>${Math.round(RUN.totalDP + RUN.dp).toLocaleString('en-US')}</b></div>
+      <div class="hero-stat"><span>遗物</span><b>${RUN.relics.length}</b></div>
+    </div>
+    <div class="m-close"><button class="btn primary" id="roNew">再来一局</button></div>`;
+  ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#roNew').onclick = () => { ov.remove(); newRun(); };
+}
+function showSettle(){
+  const ranked = [...S.players].sort((a, b) => netWorth(b) - netWorth(a));
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="m-title">本财年战况 · 第 ${RUN.playerTurns}/${RULES.turnsPerYear} 回合</div>
+    <div class="m-sub">净资产 = 现金 + 持股 × 当前股价 ｜ DP ${Math.round(RUN.dp).toLocaleString('en-US')} / ${Math.round(RUN.target).toLocaleString('en-US')}</div>
+    <div class="rank">${ranked.map((p, i) => `
+      <div class="rrow${p.id === 0 ? ' me' : ''}">
+        <span class="rk">${i + 1}</span>
+        <span class="rn">${p.name}</span>
+        <span class="rv">现金 <b>${money(p.cash)}</b></span>
+        <span class="rv">合计 <b>${money(netWorth(p))}</b></span>
+      </div>`).join('')}</div>
+    <div class="m-close"><button class="btn primary" id="stClose">回到牌桌</button></div>`;
+  ov.appendChild(m); document.body.appendChild(ov);
+  m.querySelector('#stClose').onclick = () => ov.remove();
+}
+
+/* ---------- 事件绑定 ---------- */
+$('#btnRules').onclick = showRules;
+$('#btnBank').onclick = showBank;
+$('#btnNew').onclick = () => { if (confirm('重开一局？当前进度将清空。')) { document.querySelectorAll('.overlay').forEach(o => o.remove()); showModeSelect(); } };
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') return;
+  if (e.code === 'Space' && S.turn === 0 && !S.busy && !S.over && !S.resolving) { e.preventDefault(); if (S.phase === 'play') { S.phase = 'buy'; renderAll(); } else finishTurn(); }
+});
+
+/* ---------- 主页按钮 ---------- */
+(function bindHome(){
+  const s1 = document.getElementById('hmStart');
+  const s2 = document.getElementById('hmAch');
+  const s3 = document.getElementById('hmRules');
+  if (s1) s1.onclick = () => { hideHome(); showModeSelect(); };
+  if (s2) s2.onclick = () => showAchievements();
+  if (s3) s3.onclick = () => showRules();
+})();
+
+/* AI 回合中点击/触摸屏幕 → 加速剩余动画 */
+document.addEventListener('pointerdown', () => {
+  if (S.busy && S.turn !== 0) S.fastAI = true;
+}, { passive: true });
+
+/* ---------- 启动 ---------- */
+initDrag();
+newRun('normal');     // 先铺好牌桌作为背景，主页盖在上面
+initLayout();
+showHome();
+</script>
+</body>
+</html>
