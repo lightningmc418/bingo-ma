@@ -20,14 +20,6 @@ jobs:
       - name: 安装前端依赖
         working-directory: app
         run: npm install
-      - name: 生成应用图标
-        run: |
-          pip install pillow
-          python tools/make_icon.py
-        working-directory: .
-      - name: 派生全套图标
-        working-directory: app
-        run: npx tauri icon ../tools/icon-src.png
       - name: 构建 Windows 安装包
         uses: tauri-apps/tauri-action@v0
         env:
@@ -55,14 +47,6 @@ jobs:
       - name: 安装前端依赖
         working-directory: app
         run: npm install
-      - name: 生成应用图标
-        run: |
-          pip install pillow
-          python tools/make_icon.py
-        working-directory: .
-      - name: 派生安卓图标
-        working-directory: app
-        run: npx tauri icon ../tools/icon-src.png --project-type android
       - name: 初始化安卓工程
         working-directory: app
         run: npx tauri android init --ci
