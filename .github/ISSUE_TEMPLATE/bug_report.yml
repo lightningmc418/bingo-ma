@@ -1,0 +1,26 @@
+name: "Bug 报告"
+description: "报告游戏中的问题"
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "平台"
+      options:
+        - "网页版"
+        - "Windows exe"
+        - "Android apk"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "发生了什么"
+      placeholder: "预期行为 vs 实际行为"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤"
+      placeholder: "1. 打开... 2. 点击..."

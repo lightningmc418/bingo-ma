@@ -93,4 +93,6 @@ python tools/sign_release.py <apk路径>
 
 ## 许可
 
+代码以 [MIT](LICENSE) 协议开源。规则原型来自 Acquire Standard © 其权利人，本作仅作学习与娱乐用途。
+
 规则原型来自 Acquire Standard © 其权利人；本作仅作学习与娱乐用途。
