@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>宾果 · M&A</title>
+<title>宾果 · 资本博弈</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -1022,6 +1022,254 @@ body.l-portrait .ws-bottom-btns .btn{flex:1}
 body.l-portrait .ws-name{font-size:18px}
 body.l-portrait .ws-hero{width:48px;height:48px;font-size:16px}
 body.l-portrait .ws-desc{font-size:11.5px;line-height:1.7}
+#home{background:radial-gradient(ellipse at 50% 67%,#34645c,#0a302f 66%,#051f22);overflow:auto;align-items:safe center}
+#home:after{background:none;inset:13px;border:1px solid #dcbb7259;outline:1px solid #dfc18233;outline-offset:-5px}
+#home canvas{display:none}
+.city{position:absolute;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
+#home .home-inner{min-width:0;width:min(394px,90vw);padding:26px 32px 21px;background:linear-gradient(160deg,#143f3bfa,#082826fc);border:1px solid #d9b776;outline:1px solid #c4a46977;outline-offset:-7px;border-radius:3px;box-shadow:0 20px 60px #021818bb;margin:25px 0}
+#home .hm-title{color:#f4d999;font:700 clamp(50px,8vh,80px)/1.16 SimSun,serif;letter-spacing:.2em;text-indent:.2em;text-shadow:0 3px #735331;margin:9px 0}
+#home .hm-kicker,#home .hm-foot{color:#ceb786;font:11px Georgia;letter-spacing:.26em}
+#home .hm-sub{font:18px SimSun,serif;color:#f6dfab;letter-spacing:.3em;text-indent:.3em;margin:0 0 22px}
+.hm-sub:before,.hm-sub:after{content:'──';color:#ae925d;margin:0 8px}
+#home .hm-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#home .hm-btn{width:100%;border:1px solid #cdb47a77;color:#f6e7c6;background:#ffffff08;border-radius:3px;box-shadow:none;font-weight:500;padding:12px 0}
+#home .hm-btn:hover{background:#336057;border-color:#ffd585}
+#home #hmStart,#home #resumeD{grid-column:1/-1}
+#home .hm-btn.primary{background:linear-gradient(115deg,#d9b570,#ffe5a7,#d4ac5e);color:#23382f;font-weight:bold;border-color:#ffe6a7}
+#home .hm-foot{margin-top:17px;letter-spacing:.14em}
+#home #hmAbout{background:none;color:#dfc895;cursor:pointer;border:none;font-size:11px}
+body .topbar,body.l-portrait .topbar{background:linear-gradient(110deg,#103e39,#092827);border-color:#b69350}
+body .topbar .btn{background:#ffffff0b;color:#f1dbad;border:1px solid #c7af7877;box-shadow:none;text-shadow:none}
+body .board-area,body:not(.l-portrait) .board-area{background:repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 4px),radial-gradient(ellipse,#285a50,#0a302d)}
+body:not(.l-portrait) .board{background:#113c36;border:2px solid #bd9956;box-shadow:0 14px 30px #001e20a8,inset 0 0 0 3px #645538}
+body .board .cell.lbl{color:#edd398}
+body .board .cell.empty{background:linear-gradient(145deg,#e9e1cf,#cdc5ad);border-color:#a59876}
+body .board .cell.empty.can{background:linear-gradient(125deg,#ffefb7,#edc271);border-color:#ffeab3}
+body .board .cell.empty.can .coord{color:#443214;font-weight:bold;opacity:1}
+body .board .cell.empty .coord{color:#645a49;opacity:.85}
+body .sec-title,body .m-title{color:#154b40}
+body .modal{border:1px solid #bf9d5b;border-top:5px solid #16493f}
+body .pc-av{display:none!important}
+.seal{display:inline-grid;place-items:center;border-radius:50%;width:20px;height:20px;font: bold 12px SimSun;color:white;margin-right:5px}
+.styleTag{font-size:10px;color:#286357;margin-left:5px;font-weight:normal}
+.slot{display:flex;gap:5px;align-items:center;border-bottom:1px solid #c9b993;padding:9px 0;font-size:13px}
+.slot div{flex:1}.slot small{display:block;color:#76684b}
+.deskBox{max-width:490px;line-height:1.6}.deskBox p{margin:14px 0;font-size:14px}.deskBox summary{cursor:pointer;color:#145346}
+.pair{font-size:12px;color:#19604c;margin-top:6px}
+.dealD{position:fixed;left:50%;transform:translateX(-50%);top:12%;z-index:190;width:min(350px,92vw);background:#0b3633;color:#faedcd;box-shadow:0 10px 40px #001c1c77;border:2px double #dcb972;padding:16px;cursor:pointer;animation:fade .32s}
+.dealD strong,.dealD b{display:block;margin:6px;color:#f8d686;font-size:18px}.dealD small{letter-spacing:3px}
+.simpleD *{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}
+@media(max-width:550px){#home .home-inner{padding:22px 18px;width:85vw}.styleTag{font-size:9px}.seal{display:none}.slot .btn{padding:6px}.hm-sub:before,.hm-sub:after{margin:0 3px}}
+@media(max-height:620px){#home .hm-btn{padding:7px 0}#home .hm-title{font-size:40px}#home .hm-sub{margin-bottom:10px}#home .home-inner{padding:16px 20px}}
+.brokerD{width:25px;height:25px;vertical-align:middle;border-radius:50%;margin-right:5px;border:1px solid #b18e55}body.l-portrait .brokerD{width:17px;height:17px;margin-right:3px}@keyframes driftE{0%{opacity:0;transform:translateY(90px)}42%{opacity:.85}100%{opacity:0;transform:translateY(-165px)}}
+@keyframes lightsE{from{opacity:.24}to{opacity:.86}}
+@keyframes raysE{to{transform:rotate(12deg)}}
+@keyframes shineE{to{background-position:210% 0}}
+.city g rect[fill="url(#lit)"]{animation:lightsE 3.4s ease-in-out infinite alternate}
+.city g:nth-child(3n) rect{animation-delay:-2s}.city g:nth-child(even) rect{animation-delay:-1s}
+.city>path[opacity=".08"]{transform-origin:720px 580px;animation:raysE 20s ease-in-out alternate infinite}
+.city>path[stroke="#e2bd75"]{animation:lightsE 3s alternate infinite}
+#home #configD{grid-column:1/-1}
+#home .hm-title{background:linear-gradient(115deg,#d2aa64 32%,#fff3cb 48%,#deb366 64%);background-size:210%;background-clip:text;color:transparent;text-shadow:none;animation:shineE 6s linear infinite}
+body .main,body .newsbar,body .panel{background:#0a2929;color:#f3e7cb;border-color:#91794d}
+body .main .panel{background:linear-gradient(145deg,#143d38,#092927);border:1px solid #997e49;box-shadow:none;border-radius:6px;--text:#f6ebd1;--muted:#b1c7b9;--gold:#f3cc82;--line:#bfa36a44;--line2:#bfa36a55}
+body .main .pcard{background:#0b2d2a;border:1px solid #40615a;box-shadow:none;color:#f2e5c2;border-radius:5px}
+body .main .pcard.active{background:#204941;border-color:#dbb773;box-shadow:inset 3px 0 #dfba70}
+body .main .pc-name,body .main .sec-title,body .main .pcard.ai .pc-name,body .main .nw,body .main #log b,body .main .crow b,body .main .crow .zh{color:#f4d99d;text-shadow:none}
+body .main .styleTag,body .main .hint,body .main .none,body .main .pc-row,body .main #log,body .main .crow,body .newsbar .nw{color:#bbd3c6;text-shadow:none}
+body .main .pc-row b,body .main #log div{color:#eee8d8}
+body .main .crow.off{opacity:.65}
+body .main .btn:not(.primary),body .main .buybtn{background:#1f5148;color:#f8e9c6;text-shadow:none;border:1px solid #ad915c;box-shadow:0 2px #041d1e}
+body .main .btn.primary{border-radius:4px;background:linear-gradient(130deg,#ffe8ad,#d7b068);box-shadow:0 3px #805f34}
+body .main .htile{border-radius:5px;background:linear-gradient(145deg,#fff1c9,#dcccab);box-shadow:0 3px #a2844b,0 5px 5px #061f20;border:1px solid #d8b875;color:#143831}
+body .main .htile[data-kind]{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+body .htile[data-kind]:after{content:attr(data-kind);font:10px/1.1 sans-serif;opacity:.88}
+body .main .htile[data-kind="并购"]{background:#ff9878;box-shadow:0 0 14px #ff925c86,0 3px #aa522e}
+body .main .htile[data-kind="创立"]{background:#83e0bd}
+body .main .htile[data-kind="扩张"]{background:#ffcf75}
+body .main .htile:hover{filter:brightness(1.12)}
+body .main .board .cell.empty{background:#375c50;border:1px solid #507165;box-shadow:inset 0 2px 3px #152e2e77}
+body .main .board .cell.empty .coord{color:#bbd2bd;text-shadow:none}
+body .main .board .cell.empty.can{background:#f4d48d;border:1px solid #ffeac0;animation:none}
+body .main .board .cell.empty.can .coord{color:#332912}
+body .newsbar{background:#082524;border-bottom:1px solid #937848;gap:8px;padding:0 10px}
+.orderE{flex:none;background:#f2ce81;color:#162f2b;cursor:pointer;border:none;padding:3px 10px;font:bold 12px sans-serif;border-radius:4px}
+.orderE.signed{background:#79d9b0}
+body .modal{border-radius:6px;background:#f6ecd5;border-top:6px solid #195548}
+body .modal .btn:not(.primary){background:#1c4941;color:#f2e4c4;text-shadow:none;border:1px solid #a98c55;box-shadow:none}
+body .mode-card,body .relic-card,body .mopt{border-radius:6px;box-shadow:0 3px #b59965;background:#fff9e9}
+body .dealD{top:auto;bottom:12%;pointer-events:none}
+@keyframes liftE{0%{opacity:0;transform:translate(-50%,0) scale(.55)}25%{opacity:1;transform:translate(-50%,-27px) scale(1.12)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-68px)}}
+.pointE{position:fixed;pointer-events:none;z-index:185;padding:7px 12px;font:bold 14px sans-serif;white-space:nowrap;background:#082927;color:#ffdc8a;border:1px solid #ecc985;border-radius:4px;animation:liftE 1.13s both}
+.payE{pointer-events:none;background:#092725f5;color:#ffe2a4;border:1px solid #e6c17c;box-shadow:0 6px 35px #00232199;padding:12px 20px;text-align:center;max-width:min(380px,80vw)}
+.payE span{display:inline-block;font:bold 12px sans-serif;padding:3px 6px;background:#235648;margin:4px;color:#92ecc1}
+.payE strong{display:block;font:bold 32px Georgia;color:#fff3c4}
+.jackpotE{box-shadow:0 0 26px #ffd77877;border-color:#ffe9ad}
+body.l-portrait .orderE{font-size:10px;padding:3px 5px}
+body.l-portrait .htile[data-kind]:after{font-size:8px}
+@media(prefers-reduced-motion:reduce){.city *,#home .hm-title{animation:none!important}}
+
+body .main .buyrow,body .main .undo-buy{background:#1b4841;color:#f9e4ba;border:1px solid #538075;box-shadow:none}
+body .main .buyrow:hover{background:#326159}
+body .main .buyrow .bp{color:#ffda87}body .main .buyrow .bl,body .main .buyrow .bn em{color:#b6d9cb!important}
+body .main .buyrow.dis{opacity:.6}
+body .main ::-webkit-scrollbar{width:6px;height:6px}body .main ::-webkit-scrollbar-thumb{background:#927847;border:none;box-shadow:none}body .main ::-webkit-scrollbar-track{background:#103a35;box-shadow:none}
+body .main .cell.can{box-shadow:inset 0 0 0 1px #ffe699!important}
+body .main .wait{color:#e4ca94}
+body .main .buyrow .bn em{display:none}body .main .buyrow .bn{white-space:nowrap}body .board-area:has(.payE) #toastwrap{visibility:hidden}body .payE{background:#092725}body .dealD{pointer-events:auto}@media(max-width:600px){body .dealD{pointer-events:none;bottom:44%;padding:6px;font-size:11px}body .dealD strong,body .dealD b{font-size:13px;margin:3px}body .payE strong{font-size:22px}body .payE{padding:5px 8px}}.impactF{position:fixed;inset:0;z-index:450;isolation:isolate;display:grid;place-items:center;cursor:pointer;overflow:hidden;background:#031b1a45;transition:background .27s}
+.impactF.openF{background:#03191ad9}
+.impactF button{position:absolute;bottom:6%;right:6%;color:#f8e7bd;font-size:13px;cursor:pointer;background:#092421;border:1px solid #9f946d;padding:10px 16px;border-radius:5px}
+.chipF,.foilF{position:fixed;pointer-events:none;z-index:451}
+.foilF{box-shadow:0 0 6px #f5d98b88;border-radius:1px}
+@keyframes sunF{to{transform:rotate(1turn)}}
+.auraF{position:absolute;width:150vmax;height:150vmax;top:calc(50% - 75vmax);left:calc(50% - 75vmax);background:repeating-conic-gradient(#e5c16a22 0deg 3deg,transparent 3deg 12deg);mask-image:radial-gradient(closest-side,#000,transparent 80%);animation:sunF 60s linear infinite;opacity:0}
+.openF .auraF{opacity:1}
+.ticketF{background:radial-gradient(ellipse at 50% 35%,#215149,#082825 75%);border:2px solid #d9bd76;outline:1px solid #c6a66499;outline-offset:-9px;border-radius:10px;position:relative;color:#f9e1a8;text-align:center;width:min(620px,88vw);padding:clamp(18px,4vh,40px) 20px;box-shadow:0 22px 80px #001b1d,0 0 60px #efbd5e33;opacity:0;max-height:82vh;overflow:auto}
+@keyframes enterF{from{opacity:0;transform:scale(.6) rotate(6deg)}to{opacity:1;transform:scale(1)}}
+.openF .ticketF{opacity:1;animation:enterF .32s cubic-bezier(.18,.78,.3,1.25)}
+.ticketF header,.totalF,.stepsF{display:flex;align-items:center;justify-content:center;gap:10px}
+.ticketF header{font-size:clamp(15px,2.6vw,23px);font-weight:bold}
+.ticketF header small{font-size:12px;background:#e1bc78;color:#15372e;padding:4px 10px;border-radius:2px}
+.captionF{font-size:clamp(11px,1.7vw,15px);letter-spacing:.08em;margin:22px 0 5px;color:#c3dccb}
+.totalF{font-family:Georgia,serif;color:#87f2cd;margin:0 auto 23px;line-height:1.15}
+.totalF b{font-size:clamp(32px,11vw,92px);letter-spacing:-.045em;text-shadow:0 4px #14574a,0 8px 14px #0007}
+.totalF em{font:700 clamp(16px,3vw,24px) Georgia}
+.wonF .totalF{color:#ffe495}.wonF .totalF b{text-shadow:0 4px #9d5928,0 0 29px #f7ad4b77}
+.wonF{box-shadow:0 0 90px #efba5666,inset 0 0 45px #c3893033}
+.stepsF{flex-wrap:wrap;gap:7px}
+.stepsF span{border:1px solid #94ac9777;color:#a9c5b8;min-width:19%;padding:9px 11px;border-radius:4px;font:13px sans-serif;background:#0a2a27}
+.stepsF strong{display:block;font:bold 22px Georgia;margin-top:4px}
+.stepsF .hitF{background:linear-gradient(140deg,#fceaba,#dfaf5c);border-color:#fff1cd;color:#173731;box-shadow:0 4px #83532b;animation:enterF .24s ease-out}
+.flyF{position:fixed;left:50%;top:50%;color:#fff2ba;font:700 40px Georgia;text-shadow:0 2px 8px #000}
+@media(max-width:570px){.stepsF span{min-width:42%;font-size:11px;padding:6px}.stepsF strong{font-size:18px}.ticketF header{gap:5px}.ticketF{padding-inline:13px}.impactF button{bottom:3%}}
+@media(max-height:480px){.captionF{margin-top:8px}.totalF b{font-size:40px}.totalF{margin-bottom:10px}.impactF button{bottom:1%;padding:3px 8px}}
+.totalF{gap:22px}.impactF .ticketF{overflow-x:hidden}.stepsF:empty{display:none}.wonF .totalF b{transition:color .12s}@media(max-width:520px){.totalF{gap:10px}}
+body:has(.impactF) #dpCur,body:has(.impactF) #dpFill{visibility:hidden}.toolsG,.phaseG,#quotesG{display:none}
+body.focusG .app{background:#0c302c;--line:#d6c29230}
+.focusG .app .main{margin:auto;width:100%;max-width:1220px;padding:0 clamp(12px,3vw,50px);gap:2vw;background:none;align-items:stretch}
+.focusG .app .panel.left,.focusG .top-actions,.focusG .panel.right>.sec,.focusG #log,.focusG #handInfo,.focusG .relic.empty,.focusG #relicStrip[hidden],.focusG:not(.debtG) .stats span:last-child,.focusG .newsbar .calmer,.focusG.buyG #hand,.focusG.aiG #hand,.focusG.aiG #actions,.focusG #buyzone>.sec-title,.focusG .cell.empty:not(.can) .coord,.focusG .hint:empty{display:none!important}
+.focusG .app .topbar{display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,32px);min-height:62px;height:auto;padding:10px max(3vw,calc((100vw - 1140px)/2));background:#0c302c;border:none;border-bottom:1px solid #d5ba782b;box-shadow:none;flex-wrap:wrap}
+.focusG .app .topbar .logo{display:none}
+.focusG .app .topbar .stats{display:flex;gap:17px;margin:0;align-items:center}
+.focusG .app .topbar .stats span{background:none;border:none;box-shadow:none;padding:0;gap:6px;color:#afc7bc;font-size:12px}
+.focusG .app .topbar .stats b{font-size:15px;color:#fff0cc;text-shadow:none}
+.focusG .app .topbar .stats #stCash{color:#f8cf7d;font-size:18px}
+.focusG .app .dpwrap{margin:0;max-width:330px;gap:13px}
+.focusG .dptext:after{content:' DP';font:12px sans-serif;color:#adc6bb}
+.focusG .app .dpbar{height:6px;background:#36554e;border:none;box-shadow:none}
+.focusG .app .dpbar i{background:#f6ce7f;box-shadow:none}
+.focusG .app .toolsG{display:flex;gap:10px}
+.toolsG button,#quotesG button{background:transparent;color:#e7e6cc;border:0;cursor:pointer;font-size:14px}
+.toolsG button{padding:8px 10px;border-radius:6px}
+.toolsG button:hover,#quotesG button:hover,.toolsG button:first-child{background:#224843}
+.toolsG button:disabled{opacity:.45;cursor:default}
+.focusG .app .newsbar{background:transparent;border:none;padding:0 max(3vw,calc((100vw - 1140px)/2));height:40px;gap:14px}
+.focusG .app .orderE{background:none;padding:4px 0;color:#edce8e;font-weight:500}
+.focusG .app .orderE:after{content:'  ›'}
+.focusG .app .orderE.signed{color:#97dbbb}
+.focusG .main .board-area{background:none;border:0;box-shadow:none;scrollbar-gutter:auto}
+.focusG .app .main .board{background:none;border:0;box-shadow:none;padding:0;gap:3px}
+.focusG .app .main .cell.empty{border:none;border-radius:12%;box-shadow:none;background:#21483f}
+.focusG .app .main .cell.can{background:#f2cf8c;box-shadow:none!important;transition:background .15s,transform .15s}
+.focusG .app .main .cell.can:is(:hover,.aimG){transform:scale(1.08);background:#fff3c8;box-shadow:0 0 16px #ffd881aa!important;z-index:2}
+.focusG .app .main .cell.can .coord{font-size:clamp(11px,calc(var(--cell)*.31),18px);color:#223b34}
+.focusG .app .main .cell.lbl{color:#93b3a6;font:500 clamp(10px,calc(var(--cell)*.25),14px) sans-serif;text-shadow:none}
+.focusG .app .main .panel.right{width:clamp(244px,26vw,300px);flex:none;overflow:auto;align-self:center;max-height:100%;height:auto;display:flex;flex-direction:column;gap:17px;border:0;background:transparent;box-shadow:none;padding:15px 3px}
+.focusG .panel.right>*{flex-shrink:0}
+.focusG .app .phaseG{display:flex;align-items:center;justify-content:space-between;color:#f7edd2}
+.phaseG strong{font-size:20px;font-weight:600;letter-spacing:.04em}
+#limitG{font-size:12px;color:#b6cdc2}
+.focusG .app #hand{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0}
+.focusG .app .main #hand .htile{width:100%;height:clamp(64px,11vh,90px);border-radius:8px;box-shadow:0 3px #061e19;border:0;background:#f6ebd2;gap:6px;font:bold 22px Georgia;color:#193733;text-shadow:none;transition:transform .15s}
+.focusG .app .main #hand .htile:after{font:12px sans-serif}
+.focusG .app .main #hand .htile[data-kind="并购"]{background:#ffaf87}
+.focusG .app .main #hand .htile[data-kind="创立"]{background:#a2dfbf}
+.focusG .app .main #hand .htile.dead{opacity:.48;text-decoration:line-through}
+.focusG .app #actions,.focusG .app #buyzone{padding:0;gap:9px}
+.focusG .app #actions .actions-row{display:flex;gap:8px}
+.focusG .app #actions .btn{box-shadow:none;background:#224940;color:#e6ebdc;border:none;border-radius:7px;padding:13px 8px;min-height:42px;font-size:14px;text-shadow:none}
+.focusG .app #actions .btn.primary{background:#f1cc82;color:#1b352f;flex:1}
+.focusG .app #actions #btnBank{width:30%;flex:none}
+.focusG .app #buyzone{order:1}.focusG .app #actions{order:2}
+.focusG .app #buyzone .buylist{max-height:none;gap:7px}
+.focusG .app #buyzone .buyrow{padding:10px;border:0;border-radius:6px}
+.focusG .app #quotesG:not(:empty){display:flex;flex-direction:column;order:3;border-top:1px solid #dbcc9c30;padding-top:12px;gap:2px}
+.focusG.buyG #quotesG:not(:empty){display:none}
+#quotesG button{display:flex;align-items:center;gap:10px;padding:6px 3px;border-radius:5px;font-size:13px}
+#quotesG b{margin-left:auto;color:#f2cd87}#quotesG small{color:#b5c9be}
+#sheetG{display:grid;gap:10px;margin:15px 0}
+#sheetG nav{display:flex;gap:8px}
+#sheetG nav button{cursor:pointer;border:0;background:none;color:#36554b;padding:8px 14px;border-radius:6px}
+#sheetG nav .currentG{background:#19493e;color:white}
+.paneG{max-height:55vh;overflow:auto;text-align:left;font-size:13px}
+.paneG .pcard{margin:6px 0;padding:10px}.paneG .pc-row{display:flex}.paneG .pc-stocks{display:flex}
+.rowG{border-bottom:1px solid #997d5036;padding:10px 0}
+.quoteG{display:grid;grid-template-columns:22px 1fr 1.5fr 1fr .8fr;gap:6px;align-items:center}
+@media(max-width:800px),(orientation:portrait){
+.focusG .app .topbar{min-height:0;gap:7px;padding:7px 12px;flex-wrap:wrap}
+.focusG .app .topbar .dpwrap{flex:1;max-width:none;min-width:100px}
+.focusG .app .topbar .stats{order:3;width:100%;justify-content:space-between;gap:5px}
+.focusG .app .topbar .stats span,.focusG .app .topbar .stats b{font-size:12px}
+.focusG .app .topbar .stats #stCash{font-size:14px}
+.focusG .app .toolsG button{padding:6px;font-size:13px}
+.focusG .app .topbar #relicStrip:not([hidden]){display:flex;order:4;max-width:100%;gap:6px}
+.focusG .app .newsbar{height:30px}
+}
+@media(orientation:portrait){
+.focusG .app .main{flex-direction:column;gap:6px;padding:0 12px 10px}
+.focusG .app .main .panel.right{width:100%;max-height:39vh;gap:9px;padding:6px 0;align-self:stretch}
+.focusG .app .phaseG strong{font-size:15px}
+.focusG .app #hand{grid-template-columns:repeat(6,1fr);gap:5px}
+.focusG .app .main #hand .htile{height:58px;font-size:17px;gap:4px}
+.focusG .app .main #hand .htile:after{font-size:10px}
+.focusG .app #quotesG:not(:empty){display:none}
+.focusG .app #buyzone .buylist{max-height:18vh;overflow:auto}
+.focusG .app .main .board-area{padding:0;min-height:110px}
+}
+@media(orientation:landscape) and (max-height:540px){
+.focusG .app .main .panel.right{width:210px;gap:8px}
+.focusG .app .main #hand .htile{height:48px;font-size:16px;gap:2px}
+.focusG .app .topbar{min-height:0;padding:5px 10px}
+.focusG .app .newsbar{height:24px}
+}
+.focusG .app #actions .actions-row{flex-direction:row;flex-wrap:nowrap}
+.focusG .app .main .cell.empty.can{background:#ebd29e!important;box-shadow:none!important}
+.focusG .app .main .cell.empty.can:is(.aimG,:hover){background:#fff6d3!important}
+.focusG .app .main #hand .htile{font-family:Arial,sans-serif;font-weight:650}
+.focusG .app #buyzone .buyrow{display:flex;gap:6px;font-size:13px;align-items:center}
+.focusG .app #buyzone .buyrow .bp{margin-left:auto}
+.focusG .app #buyzone .buyrow .bl{display:block;font-size:11px}
+#sheetG .paneG .pcard{display:block;width:auto;max-width:none;border-radius:5px;padding:10px}
+#sheetG .paneG .pc-row{display:flex;justify-content:space-between;margin:3px 0}
+#sheetG .paneG .pc-stocks{display:flex}
+#sheetG .paneG .pc-top{display:flex;gap:9px}
+#sheetG .paneG .pc-row .lbl-short{display:none}
+#sheetG .paneG .pc-row .lbl-long{display:inline}
+.focusG .app .panel.right .buylist{flex-shrink:0}
+.focusG.aiG .app .panel.right .phaseG strong{font-size:16px}
+@media(max-height:540px) and (orientation:landscape){.focusG .app .main .panel.right{align-self:stretch}.focusG .app .phaseG strong{font-size:15px}.focusG .app #actions .btn{padding:7px;min-height:32px}}
+.focusG .app #newsBar{min-height:44px;display:flex;gap:14px;align-items:center}
+.focusG .app #newsBar .rivalsH{display:flex;align-items:center;gap:12px;overflow-x:auto;scrollbar-width:none;margin-right:auto;min-width:0}
+.rivalH,.marketH{border:none;display:flex;align-items:center;gap:5px;background:none;color:#f1e6c8;cursor:pointer;white-space:nowrap;font:600 13px Arial;padding:4px}
+.rivalH .brokerD,.l-portrait .rivalH .brokerD{width:28px;height:28px;border:1px solid #77958c;margin:0}
+.rivalH.active .brokerD,.rivalH:hover .brokerD{outline:2px solid #ffcc71}
+.rivalH.low{color:#ff927d}.rivalH.out{filter:grayscale(1);opacity:.55}
+.marketH{color:#f4cf89;border-radius:6px;background:#22483f;padding:7px 11px;flex:none}
+.marketH.good{background:#83e8be;color:#0b392c}.marketH.bad{background:#ff9e7e;color:#4e1a12}
+.alertH{--tint:#ffd281;position:fixed;transform:translate(-50%,-50%);width:385px;border:1px solid var(--tint);border-radius:8px;padding:16px 15px 20px;z-index:205;box-shadow:0 16px 48px #031b19aa;background:linear-gradient(135deg,#17463e,#082525);color:var(--tint);cursor:pointer;overflow:hidden;animation:enterH .32s ease-out}
+.alertH.good{--tint:#92f4c7}.alertH.bad{--tint:#ffa084}
+.alertH small{font:bold 13px sans-serif;letter-spacing:2px}.alertH strong{display:block;font-size:clamp(21px,3vw,29px);margin:6px auto}.alertH span{color:#fff4d8;font:15px/1.5 sans-serif}
+.alertH i{position:absolute;height:4px;background:var(--tint);left:0;bottom:0;width:100%;transform-origin:left;animation:clockH 4s linear forwards}
+@keyframes clockH{to{transform:scaleX(0)}}
+@keyframes enterH{from{opacity:.1;transform:translate(-50%,-50%) scale(.8)}}
+.choicesH{display:grid;gap:8px;margin:12px 0}
+.choicesH button{background:#fffaee;border:1px solid #bfa478;border-radius:6px;cursor:pointer;text-align:left;color:#53442e;font:14px/1.55 sans-serif;padding:11px 14px}
+.choicesH button:hover{background:#ffe6ad;border-color:#775c28}
+.choicesH b{display:block;font-size:16px;color:#10493d}
+.warnH{background:#f4d4ad;padding:9px;border-radius:5px}
+.deskBox small{display:block;margin-top:6px}
+@media(max-width:760px){.focusG .app #newsBar{height:auto;gap:6px;flex-wrap:wrap;padding:3px 10px}.focusG .app #newsBar .rivalsH{flex-basis:100%;gap:10px}.rivalH{font-size:12px}.rivalH .brokerD,.l-portrait .rivalH .brokerD{width:24px;height:24px}.marketH{margin-left:auto;padding:5px;font-size:11px}.alertH{width:85vw}.alertH span{font-size:13px}}
+@media(orientation:landscape) and (max-height:510px){.focusG .app #newsBar .rivalsH{flex-basis:0;flex-grow:1}.focusG .app #newsBar{flex-wrap:nowrap}}
 </style>
 </head>
 <body>
@@ -1080,23 +1328,28 @@ body.l-portrait .ws-desc{font-size:11.5px;line-height:1.7}
 
 <div class="ambient" id="ambient"></div>
 <div class="home" id="home">
-  <canvas id="rain"></canvas>
+  <svg class="city" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="towers" x2="1" y2="0"><stop stop-color="#071f24"/><stop offset=".7" stop-color="#14423f"/><stop offset="1" stop-color="#092629"/></linearGradient>
+<pattern id="lit" width="11" height="17" patternUnits="userSpaceOnUse"><path stroke="#d4b472" stroke-width="3" d="M5 2v9"/></pattern>
+</defs><circle cx="720" cy="580" r="360" fill="none" stroke="#c9af69" opacity=".23"/><circle cx="720" cy="580" r="376" fill="none" stroke="#c9af69" opacity=".23"/><circle cx="720" cy="580" r="470" fill="none" stroke="#c9af69" opacity=".23"/><circle cx="720" cy="580" r="476" fill="none" stroke="#c9af69" opacity=".23"/><circle cx="720" cy="580" r="580" fill="none" stroke="#c9af69" opacity=".23"/><path d="M720 580L1700.0 580.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1699.2 541.5" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1697.0 503.1" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1693.2 464.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1687.9 426.7" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1681.2 388.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1672.9 351.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1663.2 314.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1652.0 277.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1639.4 240.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1625.4 205.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1610.0 169.7" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1593.2 135.1" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1575.0 101.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1555.6 68.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1534.8 35.5" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1512.8 4.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1489.6 -26.7" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1465.2 -56.5" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1439.6 -85.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1413.0 -113.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1385.2 -139.6" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1356.5 -165.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1326.7 -189.6" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1296.0 -212.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1264.5 -234.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1232.0 -255.6" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1198.8 -275.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1164.9 -293.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1130.3 -310.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1095.0 -325.4" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1059.2 -339.4" stroke="#e3c88c" opacity=".08"/><path d="M720 580L1022.8 -352.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L986.0 -363.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L948.8 -372.9" stroke="#e3c88c" opacity=".08"/><path d="M720 580L911.2 -381.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L873.3 -387.9" stroke="#e3c88c" opacity=".08"/><path d="M720 580L835.2 -393.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L796.9 -397.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L758.5 -399.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L720.0 -400.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L681.5 -399.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L643.1 -397.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L604.8 -393.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L566.7 -387.9" stroke="#e3c88c" opacity=".08"/><path d="M720 580L528.8 -381.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L491.2 -372.9" stroke="#e3c88c" opacity=".08"/><path d="M720 580L454.0 -363.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L417.2 -352.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L380.8 -339.4" stroke="#e3c88c" opacity=".08"/><path d="M720 580L345.0 -325.4" stroke="#e3c88c" opacity=".08"/><path d="M720 580L309.7 -310.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L275.1 -293.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L241.2 -275.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L208.0 -255.6" stroke="#e3c88c" opacity=".08"/><path d="M720 580L175.5 -234.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L144.0 -212.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L113.3 -189.6" stroke="#e3c88c" opacity=".08"/><path d="M720 580L83.5 -165.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L54.8 -139.6" stroke="#e3c88c" opacity=".08"/><path d="M720 580L27.0 -113.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L0.4 -85.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-25.2 -56.5" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-49.6 -26.7" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-72.8 4.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-94.8 35.5" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-115.6 68.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-135.0 101.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-153.2 135.1" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-170.0 169.7" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-185.4 205.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-199.4 240.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-212.0 277.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-223.2 314.0" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-232.9 351.2" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-241.2 388.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-247.9 426.7" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-253.2 464.8" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-257.0 503.1" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-259.2 541.5" stroke="#e3c88c" opacity=".08"/><path d="M720 580L-260.0 580.0" stroke="#e3c88c" opacity=".08"/><rect x="0" y="667" width="45" height="113" fill="#486659" opacity=".55"/><rect x="35" y="718" width="45" height="62" fill="#486659" opacity=".55"/><rect x="70" y="587" width="45" height="193" fill="#486659" opacity=".55"/><rect x="105" y="532" width="45" height="248" fill="#486659" opacity=".55"/><rect x="140" y="711" width="45" height="69" fill="#486659" opacity=".55"/><rect x="175" y="680" width="45" height="100" fill="#486659" opacity=".55"/><rect x="210" y="487" width="45" height="293" fill="#486659" opacity=".55"/><rect x="245" y="659" width="45" height="121" fill="#486659" opacity=".55"/><rect x="280" y="716" width="45" height="64" fill="#486659" opacity=".55"/><rect x="315" y="706" width="45" height="74" fill="#486659" opacity=".55"/><rect x="350" y="495" width="45" height="285" fill="#486659" opacity=".55"/><rect x="385" y="514" width="45" height="266" fill="#486659" opacity=".55"/><rect x="420" y="546" width="45" height="234" fill="#486659" opacity=".55"/><rect x="455" y="683" width="45" height="97" fill="#486659" opacity=".55"/><rect x="490" y="501" width="45" height="279" fill="#486659" opacity=".55"/><rect x="525" y="543" width="45" height="237" fill="#486659" opacity=".55"/><rect x="560" y="626" width="45" height="154" fill="#486659" opacity=".55"/><rect x="595" y="659" width="45" height="121" fill="#486659" opacity=".55"/><rect x="630" y="691" width="45" height="89" fill="#486659" opacity=".55"/><rect x="665" y="634" width="45" height="146" fill="#486659" opacity=".55"/><rect x="700" y="601" width="45" height="179" fill="#486659" opacity=".55"/><rect x="735" y="539" width="45" height="241" fill="#486659" opacity=".55"/><rect x="770" y="629" width="45" height="151" fill="#486659" opacity=".55"/><rect x="805" y="649" width="45" height="131" fill="#486659" opacity=".55"/><rect x="840" y="620" width="45" height="160" fill="#486659" opacity=".55"/><rect x="875" y="653" width="45" height="127" fill="#486659" opacity=".55"/><rect x="910" y="632" width="45" height="148" fill="#486659" opacity=".55"/><rect x="945" y="662" width="45" height="118" fill="#486659" opacity=".55"/><rect x="980" y="481" width="45" height="299" fill="#486659" opacity=".55"/><rect x="1015" y="501" width="45" height="279" fill="#486659" opacity=".55"/><rect x="1050" y="668" width="45" height="112" fill="#486659" opacity=".55"/><rect x="1085" y="497" width="45" height="283" fill="#486659" opacity=".55"/><rect x="1120" y="630" width="45" height="150" fill="#486659" opacity=".55"/><rect x="1155" y="516" width="45" height="264" fill="#486659" opacity=".55"/><rect x="1190" y="640" width="45" height="140" fill="#486659" opacity=".55"/><rect x="1225" y="663" width="45" height="117" fill="#486659" opacity=".55"/><rect x="1260" y="642" width="45" height="138" fill="#486659" opacity=".55"/><rect x="1295" y="484" width="45" height="296" fill="#486659" opacity=".55"/><rect x="1330" y="534" width="45" height="246" fill="#486659" opacity=".55"/><rect x="1365" y="590" width="45" height="190" fill="#486659" opacity=".55"/><rect x="1400" y="613" width="45" height="167" fill="#486659" opacity=".55"/><rect x="1435" y="661" width="45" height="119" fill="#486659" opacity=".55"/><g transform="translate(0 435)"><path d="M45.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="34.02" y="-54" width="21.959999999999994" height="399" stroke="#b69960" fill="url(#towers)"/><rect x="22.68" y="-36" width="44.64" height="381" stroke="#b69960" fill="url(#towers)"/><rect x="11.34" y="-18" width="67.32" height="363" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="90.0" height="345" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="72" height="333" fill="url(#lit)" opacity=".5"/><path d="M58.5 1V345" stroke="#052626" stroke-width="10"/></g><g transform="translate(77 370)"><path d="M36.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="27.216" y="-54" width="17.567999999999998" height="464" stroke="#b69960" fill="url(#towers)"/><rect x="18.144" y="-36" width="35.712" height="446" stroke="#b69960" fill="url(#towers)"/><rect x="9.072" y="-18" width="53.856" height="428" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="72.0" height="410" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="54" height="398" fill="url(#lit)" opacity=".5"/><path d="M46.800000000000004 1V410" stroke="#052626" stroke-width="10"/></g><g transform="translate(182 454)"><path d="M47.5 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="35.910000000000004" y="-54" width="23.179999999999993" height="380" stroke="#b69960" fill="url(#towers)"/><rect x="23.94" y="-36" width="47.12" height="362" stroke="#b69960" fill="url(#towers)"/><rect x="11.97" y="-18" width="71.06" height="344" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="95.0" height="326" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="77" height="314" fill="url(#lit)" opacity=".5"/><path d="M61.75 1V326" stroke="#052626" stroke-width="10"/></g><g transform="translate(294 405)"><path d="M30.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="22.68" y="-54" width="14.64" height="429" stroke="#b69960" fill="url(#towers)"/><rect x="15.120000000000001" y="-36" width="29.759999999999998" height="411" stroke="#b69960" fill="url(#towers)"/><rect x="7.5600000000000005" y="-18" width="44.879999999999995" height="393" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="60.0" height="375" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="42" height="363" fill="url(#lit)" opacity=".5"/><path d="M39.0 1V375" stroke="#052626" stroke-width="10"/></g><g transform="translate(372 514)"><path d="M43.5 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="32.886" y="-54" width="21.227999999999994" height="320" stroke="#b69960" fill="url(#towers)"/><rect x="21.924" y="-36" width="43.152" height="302" stroke="#b69960" fill="url(#towers)"/><rect x="10.962" y="-18" width="65.076" height="284" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="87.0" height="266" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="69" height="254" fill="url(#lit)" opacity=".5"/><path d="M56.550000000000004 1V266" stroke="#052626" stroke-width="10"/></g><g transform="translate(1040 470)"><path d="M34.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="25.704" y="-54" width="16.592" height="364" stroke="#b69960" fill="url(#towers)"/><rect x="17.136" y="-36" width="33.728" height="346" stroke="#b69960" fill="url(#towers)"/><rect x="8.568" y="-18" width="50.864000000000004" height="328" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="68.0" height="310" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="50" height="298" fill="url(#lit)" opacity=".5"/><path d="M44.2 1V310" stroke="#052626" stroke-width="10"/></g><g transform="translate(1120 388)"><path d="M41.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="30.996" y="-54" width="20.008000000000003" height="446" stroke="#b69960" fill="url(#towers)"/><rect x="20.664" y="-36" width="40.672" height="428" stroke="#b69960" fill="url(#towers)"/><rect x="10.332" y="-18" width="61.336" height="410" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="82.0" height="392" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="64" height="380" fill="url(#lit)" opacity=".5"/><path d="M53.300000000000004 1V392" stroke="#052626" stroke-width="10"/></g><g transform="translate(1275 485)"><path d="M48.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="36.288" y="-54" width="23.424000000000007" height="349" stroke="#b69960" fill="url(#towers)"/><rect x="24.192" y="-36" width="47.616" height="331" stroke="#b69960" fill="url(#towers)"/><rect x="12.096" y="-18" width="71.80799999999999" height="313" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="96.0" height="295" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="78" height="283" fill="url(#lit)" opacity=".5"/><path d="M62.400000000000006 1V295" stroke="#052626" stroke-width="10"/></g><g transform="translate(1370 359)"><path d="M38.5 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="29.106" y="-54" width="18.787999999999997" height="475" stroke="#b69960" fill="url(#towers)"/><rect x="19.404" y="-36" width="38.192" height="457" stroke="#b69960" fill="url(#towers)"/><rect x="9.702" y="-18" width="57.596000000000004" height="439" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="77.0" height="421" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="59" height="409" fill="url(#lit)" opacity=".5"/><path d="M50.050000000000004 1V421" stroke="#052626" stroke-width="10"/></g><g transform="translate(150 266)"><path d="M51.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="38.556" y="-54" width="24.888000000000005" height="568" stroke="#b69960" fill="url(#towers)"/><rect x="25.704" y="-36" width="50.592" height="550" stroke="#b69960" fill="url(#towers)"/><rect x="12.852" y="-18" width="76.29599999999999" height="532" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="102.0" height="514" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="84" height="502" fill="url(#lit)" opacity=".5"/><path d="M66.3 1V514" stroke="#052626" stroke-width="10"/></g><g transform="translate(1190 215)"><path d="M54.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="40.824" y="-54" width="26.352000000000004" height="619" stroke="#b69960" fill="url(#towers)"/><rect x="27.216" y="-36" width="53.568" height="601" stroke="#b69960" fill="url(#towers)"/><rect x="13.608" y="-18" width="80.78399999999999" height="583" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="108.0" height="565" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="90" height="553" fill="url(#lit)" opacity=".5"/><path d="M70.2 1V565" stroke="#052626" stroke-width="10"/></g><g transform="translate(24 561)"><path d="M47.5 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="35.910000000000004" y="-54" width="23.179999999999993" height="273" stroke="#b69960" fill="url(#towers)"/><rect x="23.94" y="-36" width="47.12" height="255" stroke="#b69960" fill="url(#towers)"/><rect x="11.97" y="-18" width="71.06" height="237" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="95.0" height="219" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="77" height="207" fill="url(#lit)" opacity=".5"/><path d="M61.75 1V219" stroke="#052626" stroke-width="10"/></g><g transform="translate(311 555)"><path d="M55.5 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="41.958" y="-54" width="27.084000000000003" height="279" stroke="#b69960" fill="url(#towers)"/><rect x="27.972" y="-36" width="55.056" height="261" stroke="#b69960" fill="url(#towers)"/><rect x="13.986" y="-18" width="83.02799999999999" height="243" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="111.0" height="225" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="93" height="213" fill="url(#lit)" opacity=".5"/><path d="M72.15 1V225" stroke="#052626" stroke-width="10"/></g><g transform="translate(1314 546)"><path d="M46.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="34.776" y="-54" width="22.447999999999993" height="288" stroke="#b69960" fill="url(#towers)"/><rect x="23.184" y="-36" width="45.632" height="270" stroke="#b69960" fill="url(#towers)"/><rect x="11.592" y="-18" width="68.816" height="252" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="92.0" height="234" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="74" height="222" fill="url(#lit)" opacity=".5"/><path d="M59.800000000000004 1V234" stroke="#052626" stroke-width="10"/></g><g transform="translate(1019 601)"><path d="M50.0 -92V0" stroke="#d9b168" stroke-width="2"/><rect x="37.8" y="-54" width="24.400000000000006" height="233" stroke="#b69960" fill="url(#towers)"/><rect x="25.2" y="-36" width="49.6" height="215" stroke="#b69960" fill="url(#towers)"/><rect x="12.6" y="-18" width="74.8" height="197" stroke="#b69960" fill="url(#towers)"/><rect x="0.0" y="0" width="100.0" height="179" stroke="#b69960" fill="url(#towers)"/><rect x="9" y="12" width="82" height="167" fill="url(#lit)" opacity=".5"/><path d="M65.0 1V179" stroke="#052626" stroke-width="10"/></g><path d="M0 780H1440V900H0Z" fill="#072728" stroke="#b79862"/><path stroke="#e2bd75" opacity="0.2" d="M1182 842h37"/><path stroke="#e2bd75" opacity="0.4" d="M161 843h57"/><path stroke="#e2bd75" opacity="0.4" d="M737 840h26"/><path stroke="#e2bd75" opacity="0.2" d="M1421 866h31"/><path stroke="#e2bd75" opacity="0.1" d="M134 846h18"/><path stroke="#e2bd75" opacity="0.1" d="M287 852h45"/><path stroke="#e2bd75" opacity="0.4" d="M1414 892h7"/><path stroke="#e2bd75" opacity="0.2" d="M586 851h15"/><path stroke="#e2bd75" opacity="0.2" d="M204 798h9"/><path stroke="#e2bd75" opacity="0.4" d="M150 843h59"/><path stroke="#e2bd75" opacity="0.2" d="M1136 821h65"/><path stroke="#e2bd75" opacity="0.1" d="M1028 813h40"/><path stroke="#e2bd75" opacity="0.1" d="M1024 829h21"/><path stroke="#e2bd75" opacity="0.1" d="M635 823h58"/><path stroke="#e2bd75" opacity="0.2" d="M1282 824h63"/><path stroke="#e2bd75" opacity="0.2" d="M975 827h56"/><path stroke="#e2bd75" opacity="0.2" d="M151 880h36"/><path stroke="#e2bd75" opacity="0.4" d="M291 798h37"/><path stroke="#e2bd75" opacity="0.1" d="M798 832h59"/><path stroke="#e2bd75" opacity="0.1" d="M532 878h24"/><path stroke="#e2bd75" opacity="0.2" d="M131 789h63"/><path stroke="#e2bd75" opacity="0.1" d="M121 816h58"/><path stroke="#e2bd75" opacity="0.2" d="M1023 856h61"/><path stroke="#e2bd75" opacity="0.4" d="M1020 789h9"/><path stroke="#e2bd75" opacity="0.1" d="M971 891h42"/><path stroke="#e2bd75" opacity="0.4" d="M946 813h34"/><path stroke="#e2bd75" opacity="0.2" d="M1418 876h49"/><path stroke="#e2bd75" opacity="0.1" d="M173 862h9"/><path stroke="#e2bd75" opacity="0.4" d="M682 880h59"/><path stroke="#e2bd75" opacity="0.2" d="M777 839h9"/><path stroke="#e2bd75" opacity="0.2" d="M1266 874h44"/><path stroke="#e2bd75" opacity="0.4" d="M912 823h58"/><path stroke="#e2bd75" opacity="0.2" d="M63 886h63"/><path stroke="#e2bd75" opacity="0.4" d="M788 785h64"/><path stroke="#e2bd75" opacity="0.2" d="M712 862h64"/><path stroke="#e2bd75" opacity="0.1" d="M1061 784h22"/><path stroke="#e2bd75" opacity="0.4" d="M510 847h27"/><path stroke="#e2bd75" opacity="0.4" d="M665 815h43"/><path stroke="#e2bd75" opacity="0.2" d="M644 846h6"/><path stroke="#e2bd75" opacity="0.4" d="M1238 829h20"/><path stroke="#e2bd75" opacity="0.1" d="M696 791h47"/><path stroke="#e2bd75" opacity="0.1" d="M1035 877h59"/><path stroke="#e2bd75" opacity="0.2" d="M1179 835h61"/><path stroke="#e2bd75" opacity="0.1" d="M263 826h26"/><path stroke="#e2bd75" opacity="0.4" d="M703 842h45"/><path stroke="#e2bd75" opacity="0.2" d="M1121 863h42"/><path stroke="#e2bd75" opacity="0.4" d="M248 834h6"/><path stroke="#e2bd75" opacity="0.1" d="M205 884h51"/><path stroke="#e2bd75" opacity="0.1" d="M1342 843h47"/><path stroke="#e2bd75" opacity="0.4" d="M401 858h41"/><path stroke="#e2bd75" opacity="0.2" d="M1264 880h29"/><path stroke="#e2bd75" opacity="0.4" d="M830 813h47"/><path stroke="#e2bd75" opacity="0.1" d="M1065 864h39"/><path stroke="#e2bd75" opacity="0.1" d="M956 859h59"/><path stroke="#e2bd75" opacity="0.2" d="M1403 883h35"/><path stroke="#e2bd75" opacity="0.4" d="M1238 856h67"/><path stroke="#e2bd75" opacity="0.2" d="M835 787h27"/><path stroke="#e2bd75" opacity="0.2" d="M266 881h28"/><path stroke="#e2bd75" opacity="0.2" d="M382 791h64"/><path stroke="#e2bd75" opacity="0.1" d="M1427 858h12"/><path stroke="#e2bd75" opacity="0.2" d="M137 866h19"/><path stroke="#e2bd75" opacity="0.4" d="M1386 793h34"/><path stroke="#e2bd75" opacity="0.1" d="M1096 804h26"/><path stroke="#e2bd75" opacity="0.1" d="M321 862h29"/><path stroke="#e2bd75" opacity="0.2" d="M856 812h53"/><path stroke="#e2bd75" opacity="0.4" d="M348 831h15"/><path stroke="#e2bd75" opacity="0.2" d="M1026 806h36"/><path stroke="#e2bd75" opacity="0.4" d="M958 843h16"/><path stroke="#e2bd75" opacity="0.2" d="M885 792h23"/><path stroke="#e2bd75" opacity="0.1" d="M904 878h48"/><path stroke="#e2bd75" opacity="0.2" d="M48 841h31"/><path stroke="#e2bd75" opacity="0.1" d="M1335 805h48"/><path stroke="#e2bd75" opacity="0.4" d="M1196 784h49"/><path stroke="#e2bd75" opacity="0.1" d="M941 840h27"/><path stroke="#e2bd75" opacity="0.2" d="M923 897h44"/><path stroke="#e2bd75" opacity="0.2" d="M536 833h57"/><path stroke="#e2bd75" opacity="0.4" d="M905 835h46"/><path stroke="#e2bd75" opacity="0.1" d="M1028 881h16"/><path stroke="#e2bd75" opacity="0.2" d="M1369 824h64"/><path stroke="#e2bd75" opacity="0.4" d="M982 826h42"/><path stroke="#e2bd75" opacity="0.1" d="M959 850h19"/><path stroke="#e2bd75" opacity="0.4" d="M450 805h38"/><path stroke="#e2bd75" opacity="0.1" d="M817 868h50"/><path stroke="#e2bd75" opacity="0.2" d="M817 871h26"/><path stroke="#e2bd75" opacity="0.1" d="M921 816h65"/><path stroke="#e2bd75" opacity="0.1" d="M555 837h25"/><path stroke="#e2bd75" opacity="0.1" d="M1411 872h23"/><path stroke="#e2bd75" opacity="0.2" d="M334 857h65"/><path stroke="#e2bd75" opacity="0.2" d="M594 803h48"/><path stroke="#e2bd75" opacity="0.1" d="M1045 814h36"/><path stroke="#e2bd75" opacity="0.4" d="M1060 799h21"/><path stroke="#e2bd75" opacity="0.2" d="M443 834h20"/><path stroke="#e2bd75" opacity="0.2" d="M1259 820h50"/><path stroke="#e2bd75" opacity="0.4" d="M1321 844h46"/><path stroke="#e2bd75" opacity="0.4" d="M1385 835h57"/><path stroke="#e2bd75" opacity="0.1" d="M963 883h26"/><path stroke="#e2bd75" opacity="0.2" d="M780 829h30"/><path stroke="#e2bd75" opacity="0.2" d="M673 869h12"/><path stroke="#e2bd75" opacity="0.1" d="M269 847h67"/><path stroke="#e2bd75" opacity="0.1" d="M1378 878h42"/><path stroke="#e2bd75" opacity="0.1" d="M1345 889h17"/><path stroke="#e2bd75" opacity="0.4" d="M1416 851h25"/><path stroke="#e2bd75" opacity="0.1" d="M525 811h37"/><path stroke="#e2bd75" opacity="0.1" d="M513 847h59"/><path stroke="#e2bd75" opacity="0.2" d="M480 891h65"/><path stroke="#e2bd75" opacity="0.4" d="M759 804h47"/><path stroke="#e2bd75" opacity="0.4" d="M1349 811h60"/><path stroke="#e2bd75" opacity="0.4" d="M1088 861h56"/><path stroke="#e2bd75" opacity="0.1" d="M673 863h57"/><path stroke="#e2bd75" opacity="0.2" d="M1224 789h55"/><path stroke="#e2bd75" opacity="0.1" d="M123 812h28"/><path stroke="#e2bd75" opacity="0.4" d="M806 826h24"/><path stroke="#e2bd75" opacity="0.4" d="M1208 865h64"/><path stroke="#e2bd75" opacity="0.2" d="M648 825h32"/><path stroke="#e2bd75" opacity="0.4" d="M1343 854h30"/><path stroke="#e2bd75" opacity="0.2" d="M16 893h62"/><path stroke="#e2bd75" opacity="0.1" d="M1167 865h32"/><path stroke="#e2bd75" opacity="0.4" d="M1426 792h64"/><path stroke="#e2bd75" opacity="0.1" d="M343 839h13"/><path stroke="#e2bd75" opacity="0.1" d="M127 863h8"/><path stroke="#e2bd75" opacity="0.4" d="M1292 833h44"/><path stroke="#e2bd75" opacity="0.2" d="M1097 886h28"/><path stroke="#e2bd75" opacity="0.4" d="M314 809h28"/><path stroke="#e2bd75" opacity="0.1" d="M186 801h28"/><path stroke="#e2bd75" opacity="0.4" d="M1070 817h67"/><path stroke="#e2bd75" opacity="0.2" d="M1040 790h38"/><path stroke="#e2bd75" opacity="0.1" d="M59 802h43"/><path stroke="#e2bd75" opacity="0.2" d="M902 885h20"/><path stroke="#e2bd75" opacity="0.4" d="M1413 802h16"/><path stroke="#e2bd75" opacity="0.2" d="M1038 863h21"/><path stroke="#e2bd75" opacity="0.2" d="M448 875h60"/><path stroke="#e2bd75" opacity="0.2" d="M679 867h9"/><path stroke="#e2bd75" opacity="0.4" d="M247 882h17"/><path stroke="#e2bd75" opacity="0.4" d="M814 893h24"/><path stroke="#e2bd75" opacity="0.4" d="M646 880h12"/><path stroke="#e2bd75" opacity="0.4" d="M556 803h66"/><path stroke="#e2bd75" opacity="0.2" d="M24 815h34"/><path stroke="#e2bd75" opacity="0.2" d="M292 880h24"/><path stroke="#e2bd75" opacity="0.4" d="M1294 793h39"/><path stroke="#e2bd75" opacity="0.4" d="M777 812h59"/><path stroke="#e2bd75" opacity="0.2" d="M108 877h45"/><path stroke="#e2bd75" opacity="0.1" d="M713 805h64"/><path stroke="#e2bd75" opacity="0.1" d="M402 798h24"/><path stroke="#e2bd75" opacity="0.1" d="M753 871h21"/><path stroke="#e2bd75" opacity="0.4" d="M270 896h24"/><path stroke="#e2bd75" opacity="0.4" d="M887 801h36"/><path stroke="#e2bd75" opacity="0.1" d="M510 873h14"/><path stroke="#e2bd75" opacity="0.4" d="M1057 866h54"/><path stroke="#e2bd75" opacity="0.2" d="M77 884h33"/><path stroke="#e2bd75" opacity="0.2" d="M170 845h44"/><path stroke="#e2bd75" opacity="0.4" d="M346 866h29"/><path stroke="#e2bd75" opacity="0.4" d="M1148 791h47"/><path stroke="#e2bd75" opacity="0.2" d="M943 791h48"/><path stroke="#e2bd75" opacity="0.4" d="M683 860h16"/><path stroke="#e2bd75" opacity="0.4" d="M492 835h29"/><path stroke="#e2bd75" opacity="0.2" d="M900 858h49"/><path stroke="#e2bd75" opacity="0.1" d="M751 832h15"/><path stroke="#e2bd75" opacity="0.4" d="M567 871h21"/><path stroke="#e2bd75" opacity="0.1" d="M1260 799h10"/><path stroke="#e2bd75" opacity="0.1" d="M445 835h26"/><path stroke="#e2bd75" opacity="0.2" d="M156 839h19"/><path stroke="#e2bd75" opacity="0.4" d="M88 889h30"/><path stroke="#e2bd75" opacity="0.2" d="M1410 809h41"/><path stroke="#e2bd75" opacity="0.4" d="M852 786h56"/><path stroke="#e2bd75" opacity="0.1" d="M1315 786h15"/><path stroke="#e2bd75" opacity="0.2" d="M175 796h26"/><path stroke="#e2bd75" opacity="0.2" d="M371 850h51"/><path stroke="#e2bd75" opacity="0.4" d="M945 875h8"/><path stroke="#e2bd75" opacity="0.1" d="M238 874h30"/><path stroke="#e2bd75" opacity="0.1" d="M313 887h14"/><path stroke="#e2bd75" opacity="0.2" d="M1010 820h41"/><path stroke="#e2bd75" opacity="0.2" d="M624 825h35"/><path stroke="#e2bd75" opacity="0.1" d="M1249 848h66"/><path stroke="#e2bd75" opacity="0.1" d="M137 884h25"/><path stroke="#e2bd75" opacity="0.4" d="M768 826h61"/><path stroke="#e2bd75" opacity="0.2" d="M1019 864h23"/><path stroke="#e2bd75" opacity="0.2" d="M1081 806h34"/><path stroke="#e2bd75" opacity="0.1" d="M605 812h29"/><path stroke="#e2bd75" opacity="0.1" d="M780 868h31"/><path stroke="#e2bd75" opacity="0.2" d="M767 865h10"/><path stroke="#e2bd75" opacity="0.1" d="M22 809h29"/><path stroke="#e2bd75" opacity="0.2" d="M64 868h59"/><path stroke="#e2bd75" opacity="0.4" d="M1055 813h57"/><path stroke="#e2bd75" opacity="0.1" d="M612 786h17"/><path stroke="#e2bd75" opacity="0.1" d="M302 879h9"/><path stroke="#e2bd75" opacity="0.4" d="M1370 861h54"/><path stroke="#e2bd75" opacity="0.1" d="M651 882h60"/><path stroke="#e2bd75" opacity="0.4" d="M649 794h23"/><path stroke="#e2bd75" opacity="0.1" d="M1236 865h57"/><path stroke="#e2bd75" opacity="0.1" d="M1057 790h45"/></svg>
   <div class="home-inner">
-    <div class="hm-kicker">M&A · ROGUE</div>
+    <div class="hm-kicker">◆　M &amp; A　·　ROGUE　◆</div>
     <div class="hm-title">宾果</div>
-    <div class="hm-sub">并购、杠杆、破产 —— 直到所有对手出局</div>
-    <div class="hm-btns">
+    <div class="hm-sub">资本博弈</div>
+    <div class="hm-btns"><button id="resumeD" class="hm-btn" hidden>继续游戏</button>
       <button class="hm-btn primary" id="hmStart">开始游戏</button>
       <button class="hm-btn" id="hmNet">多人游戏</button>
-      <button class="hm-btn" id="hmStory">剧情模式</button>
+      
       <button class="hm-btn" id="hmWorkshop">创意工坊</button>
       <button class="hm-btn" id="hmAch">成 就</button>
       <button class="hm-btn" id="hmRules">规 则</button>
-      <button class="hm-btn" id="hmAbout">关 于</button>
+      <button class="hm-btn" id="configD">存档设置</button>
     </div>
-    <div class="hm-foot" id="hmFoot"></div>
+    <div class="hm-foot">v0.70.0　 /　 <button id="hmAbout">关于宾果</button></div>
   </div>
 </div>
+
+
 <script>
 /* ===== 引擎横幅与基础工具 ===== */
 /* =========================================================================
@@ -1154,8 +1407,8 @@ function popCashStat(){
   c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
 }
 function trackCash(){
-  if (!S.players || !S.players[0]) return;
-  const cur = (isHumanTurn() ? CP() : S.players[0]).cash;
+  if (!S.players || !FH()) return;
+  const cur = (isHumanTurn() ? CP() : FH()).cash;
   if (_prevCash !== null) {
     const d = Math.round(cur - _prevCash);
     if (Math.abs(d) >= 800) {
@@ -1401,9 +1654,10 @@ const RELICS = [
 const RELIC_MAP = {}; RELICS.forEach(r => RELIC_MAP[r.id] = r);
 function hasRelic(id){ return RUN.relics.includes(id); }
 function buyMaxNow(){ return Math.max(1, RULES.buyMax + (hasRelic('market') ? 1 : 0) - (RUN.buyPenalty || 0) - (RUN.reg && RUN.reg.buyMinus ? 1 : 0)); }
-function handSizeNow(){ return RULES.startHand + (hasRelic('boardroom') ? 2 : 0); }
+function handSizeNow(){ return RULES.startHand + (RUN.h?.study===RUN.year?2:0) - (traitH('land')?1:0) + (hasRelic('boardroom') ? 2 : 0); }
 function dpFactors(kind, size){
   const parts = [];
+  for (const c of combinations()) if(c.ids.every(hasRelic) && (!c.kind || c.kind===kind)) parts.push({l:c.name,v:c.mul});
   if (kind === 'maj' && hasRelic('premium')) parts.push({ l:'多数股溢价', v:1.6 });
   if (kind === 'min' && hasRelic('alliance')) parts.push({ l:'少数股联盟', v:2.2 });
   if (hasRelic('scale')) {
@@ -1466,7 +1720,7 @@ function bankHintOn(){
   const minShare = prices.length ? Math.min(...prices) : 0;
   return p.cash < need + minShare + 300;
 }
-function loanRate(){ return Math.max(0.025, 0.05 - RUN.credit / 20000); }
+function loanRate(){ return (traitH('bank')?.5:1)*Math.max(0.025, 0.05 - RUN.credit / 20000); }
 function interestDue(){ return Math.round(RUN.debt * loanRate()); }
 /* 负债等级：按"债务 / 授信额度"分黄红两级 */
 function debtLevel(){
@@ -1528,6 +1782,7 @@ function chargeInterest(){
 }
 function creditDelta(v){ RUN.credit = Math.max(0, Math.min(1000, RUN.credit + v)); }
 function borrowAmt(v){
+
   const room = creditLimit() - RUN.debt;
   if (room <= 0) { toast('已超授信额度，须先还款'); return 0; }
   const amt = Math.min(v, room);
@@ -1619,7 +1874,7 @@ function upkeepOf(p){
   const regMul = RUN.reg && RUN.reg.costMul ? RUN.reg.costMul : 1;
   // 持股计入成本的上限 20 股：避免大盘面下"多持股 = 罚款"
   const weighed = Math.min(shares, 20);
-  return Math.round((100 + 22 * weighed) * (1 + 0.12 * (RUN.year - 1)) * regMul);
+  return (!p.isAI&&traitH("eye")?80:0)+Math.round((100 + 22 * weighed) * (1 + 0.12 * (RUN.year - 1)) * regMul * (!p.isAI&&hasRelic("shieldH")?.75:1));
 }
 /* AI 付不出才按 7 折强制抛售；人类玩家走 askShortfall 弹窗 */
 function interestOf(p){ return Math.min(5, Math.floor(p.cash / 6000)) * 150; }
@@ -1627,7 +1882,9 @@ function chargeUpkeep(p){
   const sq = (p.squeeze && p.squeeze > 1) ? p.squeeze : 1;
   const noLiq = !!p.noLiquidate;
   p.squeeze = 1; p.noLiquidate = false;
-  const cost = Math.round(upkeepOf(p) * sq);
+  const fee=Math.round((p.aiDebt||0)*.04);
+  const cost = Math.round(upkeepOf(p) * sq)+fee;
+  if(fee)addLog(p.name+' 本回合应付拆借利息 '+money(fee));
   if (p.cash >= cost) { p.cash -= cost; return { ok:true, cost, sold:0, broke:false }; }
   // 被施压者：现金见底时由银行宽限（不再因断贷直接破产），缺口部分免除
   if (noLiq) {
@@ -1656,17 +1913,23 @@ function chargeUpkeep(p){
 /* ---------- 新闻：先出风声，下一回合才生效 ---------- */
 function drawNews(){
   const act = activeChains();
-  const tpl = NEWS[Math.floor(Math.random() * NEWS.length)];
+  const pool=NEWS.filter(t=>(act.length||!t.text.includes('{c}'))&&(!t.buyPenalty||!RUN.buyPenalty)&&(!t.mergerMul||RUN.mergerMul===1));
+  const tpl = pool[Math.floor(rollH()*pool.length)];
   let chainId = null;
-  if (tpl.mod || tpl.freeze) {
+  if (tpl.text.includes('{c}')) {
     if (!act.length) return null;
-    chainId = act[Math.floor(Math.random() * act.length)];
+    chainId = act[Math.floor(rollH() * act.length)];
   }
   const text = tpl.text.replace('{c}', chainId ? brandOf(chainId).zh : '');
   return { tpl, chainId, text, turns: tpl.turns || 1 };
 }
 function applyNews(n){
   const t = n.tpl;
+  if(n.chainId&&!S.chains[n.chainId]?.size){
+    n.cancelled=true;n.text=brandOf(n.chainId).zh+' 已退市，本次事件取消';n.turnsLeft=1;
+    if(RUN.h)S.pendingAlertH=['行情变更',t.title,n.text,'boss','已取消'];
+    addLog(n.text);return;
+  }
   if (t.mod) {
     if (n.chainId) {
       const ch = S.chains[n.chainId];
@@ -1680,7 +1943,7 @@ function applyNews(n){
   if (t.buyPenalty) RUN.buyPenalty = 1;
   if (t.grant) FH().cash += t.grant;
   addLog(`<b>新闻</b>：${n.text}`);
-  toast(n.text);
+  if(RUN.h)S.pendingAlertH=['市场生效',t.title,n.text,t.kind,eventDurationH(t)];else toast(n.text);
 }
 function decayNews(){
   for (const id in S.chains) {
@@ -1697,10 +1960,11 @@ function tickNews(){
     S.news.turnsLeft = S.news.turns;
     applyNews(S.news);
   }
-  if (S.roundNo % 3 === 0 && !S.newsForecast && !S.news && activeChains().length) {
+  if (S.roundNo % 3 === 0 && !S.newsForecast && !S.news && (RUN.h||activeChains().length) && RUN.playerTurns<RULES.turnsPerYear) {
     const n = drawNews();
     if (n) {
       S.newsForecast = n;
+      if(RUN.h)S.pendingAlertH=['下轮预告',n.tpl.title,n.text,n.tpl.kind,eventDurationH(n.tpl)];
       addLog(`<b>风声</b>：${n.text}（下回合生效）`);
     }
   }
@@ -1730,16 +1994,19 @@ function neighbors(k){
   if (S.cells.has(c+'_'+(r-1))) out.push(c+'_'+(r-1));
   return out;
 }
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rollH() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const threshold = () => RULES.safeAt + S.thresholdBonus + (hasRelic('antitrust') ? 4 : 0);
 const activeChains = () => S.unlocked.filter(id => S.chains[id].size > 0);
 const availableBrands = () => S.unlocked.filter(id => S.chains[id].size === 0);
 
 /* ---------- 初始化：一局 Roguelike = 若干财年 ----------
    humans: 人类数量（座位连续排布）；seats: 显式座位数组（'human'|'ai'，可交错，最多 8 位） */
-function newRun(modeId, humans, seats){
+function newRun(modeId, humans, seats,journey=null){
+  RUN.h=journey;
   /* 创意工坊：先复位基础规则，再应用 Mod 补丁 */
   Object.assign(RULES, JSON.parse(JSON.stringify(BASE_RULES)));
+  window.deskPlaying=!!window.deskReady && !TUT.active;
+  window.deskYear=0; RUN.finale=false;
   RUN.mod = null;
   if (typeof PENDING_MOD !== 'undefined' && PENDING_MOD) {
     RUN.mod = PENDING_MOD;
@@ -1761,7 +2028,7 @@ function newRun(modeId, humans, seats){
     RUN.seats = Array(h).fill('human').concat(Array(aiN).fill('ai'));
   }
   RUN.humans = RUN.seats.filter(s => s === 'human').length;
-  RUN.year = 1; RUN.dp = 0; RUN.totalDP = 0; RUN.playerTurns = 0;
+  RUN.seatCash = null; S.resolving = false; RUN.year = 1; RUN.dp = 0; RUN.totalDP = 0; RUN.playerTurns = 0;
   RUN.relics = []; RUN.hostileUsed = 0; RUN.over = false; RUN.bestYear = 0;
   RUN.credit = RUN.mode.credit;
   RUN.debt = RUN.mode.debt;
@@ -1770,6 +2037,7 @@ function newRun(modeId, humans, seats){
   RUN.aiSqueezedTurn = false;
   RUN.classic = !!RUN.mode.classic;
   document.body.classList.toggle('mode-classic', RUN.classic);
+  startTraitsH();
   RUN.target = targetFor(1);
   S.carryCash = RUN.mode.cash;
   startYear();
@@ -1785,9 +2053,10 @@ function targetFor(year){
 }
 function relicPrice(r){
   const base = RARITY_PRICE[(r && r.rarity) || 'common'];
-  return Math.round(base * (1 + 0.18 * (RUN.year - 1)));
+  return Math.round(base * (hasRelic("saleH")?.75:1) * (1 + 0.18 * (RUN.year - 1)));
 }
 function startYear(){
+  S.pendingAlertH=null; RUN.orders={}; S.payouts=null;
   S.gen++;                        // 作废在途异步步骤
   const cols = RUN.classic ? 12 : RULES.board.cols;
   const rows = RUN.classic ? 9 : RULES.board.rows;
@@ -1805,10 +2074,10 @@ function startYear(){
   S.unlocked = BRANDS.slice(0, 7).map(b => b.id);
   S.everFounded = new Set();
 
-  RUN.reg = (!RUN.classic && RUN.year % 3 === 0) ? REGS[Math.floor(Math.random() * REGS.length)] : null;
+  RUN.reg = RUN.h&&!RUN.h.endless ? RUN.h.bosses[RUN.year]||null : (!RUN.classic && RUN.year % 3 === 0) ? REGS[Math.floor(rollH() * REGS.length)] : null;
   const HUMCOL = ['#D8B45F', '#4a7fb5', '#5c8a4a', '#b03a2e', '#7d5aa0', '#a06a8f', '#3e7a3e', '#c9a24a'];
   const POOL = ['沈万山', '吕慕白', '顾北辰', '孟千棠', '陆云舟', '宋知远', '韩清野', '白景舟', '苏鸿儒', '唐书白'];
-  for (let i = POOL.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [POOL[i], POOL[j]] = [POOL[j], POOL[i]]; }
+  for (let i = POOL.length - 1; i > 0; i--) { const j = Math.floor(rollH() * (i + 1)); [POOL[i], POOL[j]] = [POOL[j], POOL[i]]; }
   const AICOL = ['#8b7355', '#a06a8f', '#7d5aa0', '#5c8a4a', '#4a7fb5', '#b03a2e'];
   const aiBase = ((RUN.mode && RUN.mode.aiCash) || 5000) + 1000 * (RUN.year - 1);
   const aiCash = Math.round(aiBase * (RUN.reg && RUN.reg.aiCashCut ? RUN.reg.aiCashCut : 1));
@@ -1819,7 +2088,7 @@ function startYear(){
       // 多人局：各自带走上财年现金；单人局沿用 carryCash
       const carry = RUN.humans > 1 ? (RUN.seatCash ? RUN.seatCash[humIdx] : RUN.mode.cash)
                                    : (humIdx === 0 ? S.carryCash : RUN.mode.cash);
-      const cash = carry + (humIdx === 0 && hasRelic('parachute') ? 2500 : 0);
+      const cash = carry + (humIdx===0&&hasRelic("grantH")?1600:0) + (humIdx === 0 && hasRelic('parachute') ? 2500 : 0);
       S.players.push({ id:idx, name: RUN.humans > 1 ? ('玩家' + (humIdx + 1)) : '你', isAI:false,
                        cash: Math.max(0, Math.round(cash)), hand:[], stocks:{}, color:HUMCOL[humIdx % HUMCOL.length] });
       humIdx++;
@@ -1831,7 +2100,7 @@ function startYear(){
   });
   RUN.firstHuman = S.players.findIndex(p => !p.isAI);
   const hs = handSizeNow();
-  S.players.forEach(p => { for (let i = 0; i < hs; i++) { const t = S.deck.pop(); if (t) p.hand.push(t); } p.cashShown = p.cash });
+  S.players.forEach(p => { for (let i = 0; i < (p.isAI&&RUN.h?RULES.startHand:hs); i++) { const t = S.deck.pop(); if (t) p.hand.push(t); } p.cashShown = p.cash });
 
   RUN.dp = 0; RUN.playerTurns = 0; RUN.hostileUsed = 0;
   RUN.aiSqueezeCount = 0;
@@ -1846,13 +2115,18 @@ function startYear(){
   addLog(RUN.classic
     ? `<b>经典对局</b> 开始 · 棋盘 12×9 · 只比净资产`
     : `<b>第 ${RUN.year} 财年</b> 开始 · 目标 ${RUN.target.toLocaleString('en-US')} DP · 棋盘 ${S.cols}×${S.rows}`);
-  if (RUN.reg) { addLog(`<b>监管年</b>：${RUN.reg.name} — ${RUN.reg.desc}`); toast(`监管年：${RUN.reg.name}`); }
+  if(RUN.h){RUN.h.orderWon=false;RUN.h.shop=null;RUN.h.stage='turn';RUN.h.counted=false;
+    if(RUN.h.receipt){toast(RUN.h.receipt);addLog(RUN.h.receipt);RUN.h.receipt=null}
+    if(RUN.reg)S.pendingAlertH=['监管财年',RUN.reg.name,RUN.reg.desc,'boss','第 '+RUN.year+' 年'];
+    else if(nextBossH())S.pendingAlertH=['下年监管预告',nextBossH().name,nextBossH().desc,'boss','第 '+(RUN.year+1)+' 年']
+  }
+  if (RUN.reg) { addLog(`<b>监管年</b>：${RUN.reg.name} — ${RUN.reg.desc}`); if(!RUN.h)toast(`监管年：${RUN.reg.name}`); }
   if (aiLevel() > 0) addLog(`<b>对手强度</b> Lv.${aiLevel()}　${['','会算分红账','多买一股','懂得留现金','会打敌意收购','全力绞杀'][aiLevel()] || ''}`);
   if (RUN.humans > 1) unlock('multi');
   if (RUN.humans >= 8) unlock('party8');
   if (RUN.mod) unlock('modded');
   window.__S_REF = S;
-  buildBoard(); renderAll(); startTurn();
+  buildBoard(); renderAll(); startTurn(); if(window.deskPlaying)saveDesk();
 }
 
 ;
@@ -1964,9 +2238,9 @@ function classicOver(){
 function endClassic(){
   S.gen++; S.busy = true; S.over = true; RUN.over = true;
   const ranked = [...S.players].sort((a, b) => netWorth(b) - netWorth(a));
-  const rank = ranked.findIndex(p => p.id === 0) + 1;
+  const rank = ranked.findIndex(p => p === FH()) + 1;
   if (rank === 1) unlock('classic_champ');
-  addLog(`<b>经典对局结束</b>：你以 ${money(netWorth(S.players[0]))} 净资产排名第 ${rank}`);
+  addLog(`<b>经典对局结束</b>：你以 ${money(netWorth(FH()))} 净资产排名第 ${rank}`);
   showClassicResult(ranked, rank);
 }
 function showClassicResult(ranked, rank){
@@ -1976,7 +2250,7 @@ function showClassicResult(ranked, rank){
   m.innerHTML = `<div class="m-title">经典对局结束 · 第 ${rank} 名</div>
     <div class="m-sub">所有连锁都已安全，牌局收官。经典模式只比净资产，没有破产与负债。</div>
     <div class="rank">${ranked.map((p, i) => `
-      <div class="rrow${p.id === 0 ? ' me' : ''}">
+      <div class="rrow${p === FH() ? ' me' : ''}">
         <span class="rk">${i + 1}</span>
         <span class="rn">${p.name}</span>
         <span class="rv">现金 <b>${money(p.cash)}</b></span>
@@ -2015,7 +2289,7 @@ function endYear(){
     }
     const fee = Math.round(liq * 0.08);      // 清算手续费 8%
     liq -= fee;
-    let div = Math.round(liq * 0.5);         // 分红按"实际到手"的净额计算
+    let div = Math.round(liq * (traitH("expert")?.7:.5));         // 分红按"实际到手"的净额计算
     if (RUN.reg && RUN.reg.noDiv) div = 0;
     RUN.dp += div;
     p.cash += liq;
@@ -2023,7 +2297,7 @@ function endYear(){
   });
   // 财年末：理财与债券强制到期（桌面共担资金 → 归 1 号位）
   let fin = 0, finBad = 0;
-  RUN.deposits.forEach(d => { fin += Math.round(d.amt * (1 + depositRate() * d.left / 3)); });
+  RUN.deposits.forEach(d => { fin += Math.round(d.amt * (1 + depositRate() * (3 - d.left) / 3)); });
   RUN.bonds.forEach(b => {
     const ch = S.chains[b.chainId];
     if (ch && ch.size > 0) fin += b.face;
@@ -2052,12 +2326,19 @@ function endYear(){
     RUN.arrears = 0;
     RUN.seatCash[0] = Math.round(p0.cash);
   }
+  S.carryCash = p0.cash; renderAll();
   const ok = RUN.dp >= RUN.target;
   if (ok && !RUN.classic && RUN.dp >= RUN.target * 1.5) unlock('overachieve');
   addLog(`<b>财年 ${RUN.year} 结束</b>：结息 +${div.toLocaleString('en-US')} DP · 合计 ${RUN.dp.toLocaleString('en-US')} / ${RUN.target.toLocaleString('en-US')} · 清算 ${money(liq)}（手续费 ${money(fee)}）`);
+  if(RUN.h){
+    Object.assign(RUN.h,{liq,div,counted:true});
+    if(!ok){RUN.over=true;retireH()}
+    else{recordH();if(RUN.year===8)return wonH();checkpointH('year')}
+  }
   showYearEnd(ok, liq, div);
 }
 function beginNextYear(){
+  if (RUN.seatCash) RUN.seatCash[0] = S.carryCash = FH().cash;
   RUN.year++;
   RUN.bestYear = Math.max(RUN.bestYear, RUN.year - 1);
   startYear();
@@ -2066,7 +2347,6 @@ function gameOver(){
   RUN.over = true;
   showRunOver();
 }
-
 ;
 /* ===== 棋盘构建 ===== */
 /* ---------- 棋盘构建 ---------- */
@@ -2285,20 +2565,24 @@ function holdingsOf(cid){
 }
 /* 分红点数：只有你的分红计入得分，倍率只放大分数、不影响现金 */
 function awardDP(p, base, kind, size){
-  if (p.id !== 0) return;
+  if (p.isAI) return;
   const parts = dpFactors(kind, size);
+  if(!RUN.classic && p===CP() && S.linkBonus>1)parts.unshift({l:'连击收购',v:S.linkBonus});
+  if(RUN.h)factorH(parts,p,kind,size);
   const mul = parts.reduce((a, x) => a * x.v, 1);
   RUN.mergerMul = 1;
   let v = Math.round(base * mul);
   let capped = false;
   if (RUN.reg && RUN.reg.dpCap && v > RUN.reg.dpCap) { v = RUN.reg.dpCap; capped = true; }
   if (hasRelic('shortsell')) v += Math.round(size * 200);
+  if(hasRelic("cashH"))p.cash+=Math.round(base*.1);
   RUN.dp += v;
   unlock('first_merge');
   if (kind === 'maj') unlock('majority');
   if (RUN.dp >= 50000) unlock('dp50k');
-  showScorePop(kind === 'maj' ? '多数股分红' : '少数股分红', base, parts, v, capped);
+  showScorePop(kind === 'maj' ? '多数股分红' : '少数股分红', base, parts, v, capped,p.name);
   addLog(`<b>分红计分</b>：+${v.toLocaleString('en-US')} DP${parts.length ? '　' + parts.map(x => x.l + '×' + x.v.toFixed(2)).join(' ') : ''}`);
+  if(S.payouts && fullMotionF() && !RUN.classic)return;
   const el = $('#dpCur'); if (el) el.textContent = Math.round(RUN.dp).toLocaleString('en-US');
   const fill = $('#dpFill');
   if (fill) {
@@ -2313,24 +2597,9 @@ function awardDP(p, base, kind, size){
   }
 }
 /* 计分分解：把 base × 倍率链 = 总分 一行行摊开 */
-function showScorePop(title, base, parts, total, capped){
-  const layer = $('#scoreLayer'); if (!layer) return;
-  const d = document.createElement('div'); d.className = 'scorepop';
-  const rows = parts.map(x => `<div class="sp-row"><span>×${x.v.toFixed(2)}</span><i>${x.l}</i></div>`).join('');
-  d.innerHTML = `<div class="sp-title">${title}</div>
-    <div class="sp-base">基础 ${money(base)}</div>${rows}
-    <div class="sp-total"><span>${capped ? '封顶' : '='}</span><b>0</b><em>DP</em></div>`;
-  layer.appendChild(d);
-  const num = d.querySelector('.sp-total b');
-  const t0 = Date.now(), dur = 620;
-  function step(){
-    const k = Math.max(0, Math.min(1, (Date.now() - t0) / dur));
-    num.textContent = Math.round(total * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US');
-    if (k < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-  setTimeout(() => { num.textContent = total.toLocaleString('en-US'); }, dur + 80);
-  setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 420); }, 1500);
+function showScorePop(title, base, parts, total, capped,who){
+  const args=[title,base,parts,total,capped,who];
+  if(S.payouts)S.payouts.push(args);else dividendE(...args);
 }
 /* 原版规则：被并购方的股东在领完奖金后，可自行决定换股还是变现 */
 function askMergeChoice(o){
@@ -2338,7 +2607,7 @@ function askMergeChoice(o){
     const ov = document.createElement('div'); ov.className = 'overlay';
     const m = document.createElement('div'); m.className = 'modal';
     m.style.maxWidth = '560px';
-    m.innerHTML = `<div class="m-title">并购处置 · ${o.absName}</div>
+    m.innerHTML = `<div class="m-title">${o.owner} · 并购处置 · ${o.absName}</div>
       <div class="m-sub">${o.survName} 吞并了 ${o.absName}，你持有 ${o.n} 股。选择如何处理这些股票。</div>
       <div class="merge-opts">
         <button class="mopt" id="moConv" ${o.convShares > 0 ? '' : 'disabled'}>
@@ -2367,6 +2636,7 @@ function askMergeChoice(o){
 }
 
 async function absorbChain(survId, absId){
+  S.acquiredH=absId;S.payouts=[];
   const gen = S.gen;
   const surv = S.chains[survId], abs = S.chains[absId];
   const absBrand = brandOf(absId), survBrand = brandOf(survId);
@@ -2417,8 +2687,8 @@ async function absorbChain(survId, absId){
     const allCash = n * absPrice;
 
     let mode = 'cash';
-    if (p.id === 0) {
-      mode = await askMergeChoice({
+    if (!p.isAI) {
+      mode = await askMergeChoice({ owner:p.name,
         n, ratio, absName: absBrand.zh, survName: survBrand.zh,
         absPrice, convShares, convCash, allCash
       });
@@ -2429,7 +2699,7 @@ async function absorbChain(survId, absId){
       const tops = holdingsOf(survId);
       const top = tops.length ? tops[0].n : 0;
       mode = (convShares > 0 && mine + convShares > top) ? 'convert' : 'cash';
-      if (aiLevel() >= 4 && !(convShares > 0)) mode = Math.random() < 0.3 ? 'keep' : 'cash';
+      if (aiLevel() >= 4 && !(convShares > 0)) mode = rollH() < 0.3 ? 'keep' : 'cash';
     }
 
     if (mode === 'keep') {
@@ -2448,12 +2718,17 @@ async function absorbChain(survId, absId){
       lines.push(`${p.name}：${n} 股 ${absBrand.zh} 变现 ${money(allCash)}`);
     }
   }
+  const lostTiles=chainCells(absId);
   for (const cell of S.cells.values()) if (cell.chain === absId) cell.chain = survId;
   surv.size += abs.size;
   surv.safe = surv.size >= threshold();
   abs.size = 0; abs.safe = false;
   abs.issued = keptTotal;                   // 休眠股份仍占用发行额度，重新开业后可继续交易
   addLog(`<b>并购</b>：${survBrand.zh} 吞并 ${absBrand.zh} → ${surv.size} 格${surv.safe ? '（安全）' : ''}`);
+  const payouts=S.payouts||[];S.payouts=null;
+  let shown=false;
+  try{shown=await mergerF(survId,absId,lostTiles,payouts)}catch(err){console.warn('并购动画',err)}
+  if(!shown)payouts.forEach(a=>dividendE(...a));
   return { survId, absId, lines };
 }
 /* 原版：两家安全规模（≥11）的公司不能互相合并 */
@@ -2467,12 +2742,13 @@ function mergeIllegal(k){
 async function mergeChains(chainIds, group, player){
   const list = chainIds.map(id => S.chains[id])
     .sort((a, b) => (b.size - a.size) || (brandOf(a.id).tier - brandOf(b.id).tier));
-  const surv = list[0];
+  const surv = list[0], before = dealSnapshot(surv);
   if (group && group.length) joinChain(group, surv.id, player);
   const reports = [];
   for (let i = 1; i < list.length; i++) reports.push(await absorbChain(surv.id, list[i].id));
   const detail = reports.map(r => r.lines.join('；')).filter(Boolean).join(' ／ ');
   toast(`并购：${brandOf(surv.id).zh} 吸并 ${reports.map(r => brandOf(r.absId).zh).join('、')}`);
+  dealReport(surv,reports,before,player);
   if (detail) addLog('　' + detail);
   checkEra();
 }
@@ -2576,14 +2852,21 @@ async function doPlay(playerIdx, k){
   } else if (adj.length === 1) {
     joinChain(group, adj[0], p);
   } else {
-    await mergeChains(adj, group, p);
+    S.linkBonus=p.isAI?1:1+Math.min(2,S.combo||0)*.25;
+    try{await mergeChains(adj, group, p)}finally{if(S.gen===gen)S.linkBonus=1}
   }
+  if(gen!==S.gen)return;
+  if(!p.isAI&&adj.length===1&&traitH("land"))p.cash+=180;
+  if(!p.isAI&&cell.chain&&adj.length===0&&hasRelic("buildH"))p.cash+=450;
+  if(!p.isAI&&adj.length===1&&hasRelic("rentH"))p.cash+=120;
+  pulsePlay(p,k,adj.length>1?"并购":adj.length?"扩张":"创立");
   checkTrust(p);
   checkEra();
   renderAll();
 }
 
 async function flyTileToCell(k){
+  if(deskRead('fast',false))return;
   const t = document.querySelector('.htile[data-k="' + k + '"]');
   const cell = document.querySelector('.cell[data-k="' + k + '"]');
   if (!t || !cell) return;
@@ -2640,7 +2923,7 @@ function buyShare(cid){
   if (CP().squeeze > 1) return toast('融资渠道被切断，本回合无法购股');
   if (S.buys >= buyMaxNow()) return;
   const p = CP(), ch = S.chains[cid];
-  const price = chainPrice(cid);
+  const price = priceH(cid);
   if (!canTrade(cid)) return toast('该连锁已停牌，暂不可交易');
   if (ch.issued >= RULES.shareCap) return toast('该连锁股票已售罄');
   if (p.cash < price) return toast('现金不足');
@@ -2665,6 +2948,7 @@ function undoLastBuy(){
   renderAll();
 }
 async function finishTurn(){
+  if(!CP().isAI && !S.resolving)saveDesk();
   if (S.resolving) return;
   const p = S.players[S.turn];
   const t = S.deck.pop();
@@ -2720,7 +3004,7 @@ async function finishTurn(){
 }
 function bankruptAI(p){
   const worth = netWorth(p);
-  const reward = Math.round(worth * 0.12);
+  const reward = Math.max(0,Math.round(worth * 0.12));
   for (const id in p.stocks) {
     const n = p.stocks[id] || 0;
     if (n) S.chains[id].issued = Math.max(0, S.chains[id].issued - n);
@@ -2728,7 +3012,7 @@ function bankruptAI(p){
   p.bankrupt = true; p.stocks = {}; p.cash = 0;
   RUN.dp += reward;
   addLog(`<b>对手破产</b>：${p.name} 现金链断裂退出本财年，你获得 ${reward.toLocaleString('en-US')} DP 清算红利`);
-  toast(`${p.name} 破产 · +${reward.toLocaleString('en-US')} DP`);
+  chime([294,220,147]); toast(`${p.name} 破产 · +${reward.toLocaleString('en-US')} DP`);
   unlock('hunter');
   if (RUN.squeezedName === p.name) unlock('squeeze_win');
   if (S.players.filter(x => x.isAI).every(x => x.bankrupt)) unlock('all_out');
@@ -2740,8 +3024,8 @@ function checkVictory(){
   if (RUN.over || S.over) return;
   const ais = S.players.filter(p => p.isAI);
   if (!ais.length || !ais.every(p => p.bankrupt)) return;
-  RUN.finale = true;
-  setTimeout(() => { if (!S.gen) return; triggerFinale(); }, 700);
+  RUN.finale = true;retireH();
+  const stamp=S.gen;setTimeout(() => { if (stamp!==S.gen) return; triggerFinale(); }, 700);
 }
 function triggerFinale(){
   if (RUN.over || S.over) return;
@@ -2770,11 +3054,14 @@ function triggerFinale(){
   const tycoon = net >= line;                 // 财富线只影响成就，不影响通关
   unlock('victory');
   if (RUN.mode && RUN.mode.id === 'hell') unlock('hell_victory');
+  
   if (tycoon) unlock('tycoon');
   addLog(`<b>最大赢家</b>：对手全部出局，净资产 ${money(net)}${tycoon ? '（越过财富成就线）' : ''}`);
-  showFinale(net, div, liq, tycoon, line);
+  recordH(true);retireH();showFinale(net, div, liq, tycoon, line);
 }
 function startTurn(){
+  document.querySelectorAll(".alertH,.rivalDetailH").forEach(e=>e.remove());
+  if(RUN.finale){S.busy=true;return;}
   S.phase = 'play'; S.plays = 0; S.buys = 0;
   RUN.turnBuys = [];                           // 撤回只限本回合：新回合清空，防止跨回合退款
   RUN.hostileThisTurn = false; RUN.squeezeUsed = false; RUN.aiSqueezedTurn = false;
@@ -2800,13 +3087,16 @@ function startTurn(){
   } else if (!p.isAI) {
     RUN.seatTurns[S.turn] = (RUN.seatTurns[S.turn] || 0) + 1;
   }
+  pulseTurn();
   renderAll();
   if (S.over) return;
   if (p.isAI) {
     S.busy = true;
-    setTimeout(() => aiTurn(p), 420);
+    checkpointH('ai');
+    const generation=S.gen; setTimeout(() => { if(S.gen===generation) aiTurn(p); }, 420);
   } else {
     S.busy = false;
+    checkpointH();
     const hm0 = document.getElementById('home');
     if (!(hm0 && !hm0.classList.contains('hide'))) showTurnBanner(RUN.humans > 1 ? `${p.name} 的回合` : '你的回合');
     const who = RUN.humans > 1 ? `<b>${p.name}</b>` : '<b>你</b>';
@@ -2938,6 +3228,10 @@ function pickBestTile(p, cands){
   for (const k of cands) {
     const base = scoreTile(p, k);
     let sc = lv >= 1 ? base * 0.45 + evalPlacement(p, k) : base;
+    const style = investor(p), links = analyze(k).adj;
+    if(style===0 && links.length>1) sc+=24;
+    if(style===1 && links.length===1 && p.stocks[links[0]]) sc+=18;
+    if(style===2 && !links.length && analyze(k).group.length>1) sc+=16;
     if (leader && lv >= 3) {
       // 压制：优先选择能削减领先者收益、或能截断其连锁扩张的落点
       const { group, adj } = analyze(k);
@@ -2954,17 +3248,18 @@ function pickBestTile(p, cands){
 function aiChooseBrand(p, avail){
   const lv = aiLevel();
   const sorted = [...avail].sort((a, b) => brandOf(b).tier - brandOf(a).tier);
-  if (lv < 1) return sorted[Math.floor(Math.random() * sorted.length)];
+  if (lv < 1) return sorted[Math.floor(rollH() * sorted.length)];
   const cap = Math.max(500, p.cash * 0.3);
   const aff = sorted.filter(id => priceOf(2, brandOf(id).tier) <= cap);
   return aff[0] || sorted[sorted.length - 1];
 }
 
 function aiBuy(p){
+  if(p.noLiquidate)return;
   const lv = aiLevel();
   const cap = RULES.buyMax + (lv >= 2 ? 1 : 0);
   for (let i = 0; i < cap; i++) {
-    const reserve = lv >= 3 ? upkeepOf(p) + 120 : 0;   // 高等级会留过冬粮
+    const reserve = (lv >= 3 ? upkeepOf(p) + 120 : 0) + (investor(p)===1 ? 450 : 0);   // 高等级会留过冬粮
     let best = null, bestScore = -1e9;
     for (const id of activeChains()) {
       const ch = S.chains[id], price = chainPrice(id);
@@ -2975,6 +3270,10 @@ function aiBuy(p){
       const top = holders.length ? holders[0].n : 0;
       const lead = aiLevel() >= 2 ? aiLeader(p.id) : null;
       let sc = ch.size * 1.1 + mine * 2;
+      if(investor(p)===0 && !ch.safe) sc+=12;
+      if(investor(p)===1) sc+=Math.min(ch.size,14);
+      if(investor(p)===2) sc+=Math.max(0,22-price/35);
+      if(investor(p)===3 && top && mine<=top && top-mine<=2) sc+=25;
       if (mine > 0 && mine >= top) sc += 34;                        // 已是多数，加厚护城河
       else if (mine > 0) sc += Math.max(0, 10 - (top - mine)) * 3.4; // 逼近多数
       else sc += 4;                                                  // 空仓入场要不要？
@@ -3001,10 +3300,12 @@ function aiBuy(p){
 /* Lv.4+：对手也会发动敌意收购，逼你交出多数股 */
 /* ---------- AI 回合驱动 ---------- */
 function aiBank(p){
-  if (!RUN.mode.aiSkill) return;
+  if (!RUN.mode.aiSkill || p.noLiquidate || RUN.classic) return;
   const need = upkeepOf(p);
   if (p.cash < need * 1.5) {
-    const amt = Math.max(Math.round(need * 5), 2000);
+    const room = 4000 - (p.aiDebt || 0);
+    if(room<=0)return;
+    const amt = Math.min(room,Math.max(Math.round(need * 5), 2000));
     p.cash += amt;
     p.aiDebt = (p.aiDebt || 0) + amt;
     addLog(`${p.name} 向银行拆借 ${money(amt)}`);
@@ -3013,10 +3314,10 @@ function aiBank(p){
 function aiAggression(p){
   if (!RUN.mode.aiSkill || RUN.aiSqueezedTurn) return;
   if ((RUN.aiSqueezeCount || 0) >= 1) return;        // 每财年最多抽贷 1 次
-  const me = S.players[0];
+  const me = FH();
   const pressure = upkeepOf(me) * 2 + interestDue();
   if (me.cash >= pressure) return;
-  if (Math.random() > RUN.mode.squeeze) return;
+  if (rollH() > RUN.mode.squeeze) return;
   me.squeeze = 3;
   RUN.aiSqueezedTurn = true;
   RUN.aiSqueezeCount = (RUN.aiSqueezeCount || 0) + 1;
@@ -3174,7 +3475,7 @@ function onDragEnd(e){
 
 /* ---------- 净资产 / 结算 ---------- */
 function netWorth(p){
-  let n = p.cash;
+  let n = p.cash - (p.aiDebt || 0);
   for (const id in p.stocks) {
     const ch = S.chains[id];
     if (!ch || !ch.size) continue;
@@ -3187,6 +3488,7 @@ function netWorth(p){
 /* ===== 渲染 ===== */
 /* ---------- 渲染 ---------- */
 function renderAll(){
+  queueDeskSave();
   const prPanel = document.querySelector('.panel.right');
   const _st0 = prPanel ? prPanel.scrollTop : 0;   // 竖屏连点购股：保留滚动位置
   paintBoard();
@@ -3202,7 +3504,7 @@ function renderAll(){
   const tar = $('#dpTar'); if (tar) tar.textContent = Math.round(RUN.target).toLocaleString('en-US');
   const y = $('#stYear'); if (y) y.textContent = RUN.year;
   const t = $('#stTurn'); if (t) t.textContent = RUN.classic ? String(S.turnNo) : `${RUN.playerTurns}/${RULES.turnsPerYear}`;
-  const c = $('#stCash'); if (c) c.textContent = money((isHumanTurn() ? CP() : S.players[0]).cash);
+  const c = $('#stCash'); if (c) c.textContent = money((isHumanTurn() ? CP() : FH()).cash);
   trackCash();
   paintAmbient();
   const db = $('#stDebt');
@@ -3227,11 +3529,12 @@ function renderAll(){
   const hi = $('#handInfo');
   if (hi) {
     const up = document.body.classList.contains('l-portrait');
-    const hp = isHumanTurn() ? CP() : S.players[0];
+    const hp = isHumanTurn() ? CP() : FH();
     hi.textContent = (up && !RUN.classic)
       ? `${hp.hand.length} 张 · 维护 ${money(upkeepOf(hp))}`
       : `出牌 ${S.plays}/${RULES.playMax} · 购股 ${S.buys}/${buyMaxNow()} · ${hp.hand.length} 张`;
   }
+  refreshFocusG();marketH();
   if (prPanel) prPanel.scrollTop = _st0;
 }
 function showTurnBanner(txt){
@@ -3248,7 +3551,7 @@ function renderNews(){
   if (S.news) html += `<span class="nw now ${S.news.tpl.kind}">${S.news.tpl.title} · ${S.news.text}</span>`;
   if (S.newsForecast) html += `<span class="nw next">预告 · ${S.newsForecast.text}</span>`;
   if (!html) html = '<span class="nw calmer">市场平静 · 无突发事件</span>';
-  w.innerHTML = html;
+  w.innerHTML = html; orderBar(w);
 }
 function renderRelics(){
   const w = $('#relicStrip'); if (!w) return;
@@ -3258,6 +3561,10 @@ function renderRelics(){
     const d = document.createElement('div');
     d.className = 'relic t-' + r.tag + (r.rarity === 'legend' ? ' legend' : '');
     d.textContent = r.short;
+    const pair=combinations().find(c=>c.ids.includes(id)&&c.ids.every(hasRelic));
+    if(pair){d.style.outline='2px solid #f8ce78';d.style.boxShadow='0 0 8px #ffe390'}
+    d.style.cursor='pointer';
+    d.onclick=()=>deskModal(r.name,'<p>'+r.desc+'</p>'+ (pair?'<p>已激活 · '+pair.name+' ×'+pair.mul+'</p>':pairTip(id)));
     d.title = `${r.name} · ${r.desc}`;
     w.appendChild(d);
   });
@@ -3292,14 +3599,14 @@ function renderPlayers(){
     if (!p.isAI && i === S.turn && isHumanTurn() && !S.over) {
       const sk = [];
       if (hasRelic('squeeze')) sk.push('<button class="pcskill" data-sk="squeeze">断贷施压</button>');
-      const bannedH = RUN.reg && RUN.reg.id === 'noHostile';
+      const bannedH = RUN.reg && (RUN.reg.id === 'noHostile'||RUN.reg.noHostile);
       if (hasRelic('hostile') && !RUN.classic && !bannedH) sk.push('<button class="pcskill" data-sk="hostile">敌意收购</button>');
       if (sk.length) skillHtml = `<div class="skillstrip">${sk.join('')}</div>`;
     }
     c.innerHTML =
       `<div class="pc-top">
          <span class="pc-av" style="background:${p.color};color:${p.color}"></span>
-         <span class="pc-name">${p.name}</span>
+         <span class="pc-name">${brokerIcon(p)}${p.name}${p.isAI?'<small class="styleTag">'+styleName(p)+'</small>':''}</span>
          ${i === S.turn ? `<span class="pc-turn${p.thinking ? ' thinking' : ''}">${p.thinking ? '思考中' : '行动中'}</span>` : ''}
        </div>
        ${skillHtml}
@@ -3316,7 +3623,7 @@ function renderPlayers(){
 function renderChains(){
   const wrap = $('#chains'); wrap.innerHTML = '';
   S.unlocked.forEach(id => {
-    const b = brandOf(id), ch = S.chains[id], mine = (isHumanTurn() ? CP() : S.players[0]).stocks[id] || 0;
+    const b = brandOf(id), ch = S.chains[id], mine = (isHumanTurn() ? CP() : FH()).stocks[id] || 0;
     const founded = ch.size > 0;
     const d = document.createElement('div');
     d.className = 'crow' + (founded ? '' : ' off');
@@ -3332,7 +3639,7 @@ function renderChains(){
 }
 function renderHand(){
   const wrap = $('#hand'); wrap.innerHTML = '';
-  const p = isHumanTurn() ? CP() : S.players[0];   // 显示当前行动玩家的手牌（AI 回合时观战 1 号位）
+  const p = isHumanTurn() ? CP() : FH();   // 显示当前行动玩家的手牌（AI 回合时观战 1 号位）
   if (!p.hand.length) { wrap.innerHTML = '<div class="none" style="padding:4px 0">手牌已空，回合结束时补牌</div>'; return; }
   const sorted = [...p.hand].sort((a, b) => {
     const [ac, ar] = a.split('_').map(Number), [bc, br] = b.split('_').map(Number);
@@ -3344,6 +3651,7 @@ function renderHand(){
     btn.className = 'htile' + (dead ? ' dead' : '');
     btn.dataset.k = k;
     btn.textContent = tileName(k);
+    if(!dead&&!RUN.classic&&isHumanTurn()&&S.phase==='play'){btn.dataset.kind=actionName(k);btn.setAttribute?.('aria-label',tileName(k)+' '+btn.dataset.kind)}
     const canPlay = !dead && isHumanTurn() && S.phase === 'play' && S.plays < RULES.playMax && !S.busy;
     if (dead) { btn.title = '该格已被占，点击弃掉换 1 张新牌'; btn.onclick = () => discardDead(k); }
     else if (canPlay) { btn.title = '拖到棋盘，或直接点击落子'; btn.onclick = () => { if (_suppressClick) return; humanPlace(k); }; }
@@ -3380,10 +3688,10 @@ function renderActions(){
     b.onclick = () => { if (S.busy) return; S.phase = 'buy'; renderAll(); };
     row.appendChild(b); row.appendChild(bank);
     a.appendChild(row);
-    a.appendChild(Object.assign(document.createElement('div'), { className:'hint', textContent:`已出 ${S.plays}/${RULES.playMax} 张，点击手牌落子` }));
+    a.appendChild(Object.assign(document.createElement('div'), { className:'hint', textContent:`${RUN.classic?"经典":(S.combo||0)+" 连击"}　·　已出 ${S.plays}/${RULES.playMax} 张` }));
     const pairs = hostilePairs();
     if (RUN.classic) return;
-    if (!hasRelic('hostile')) return;
+
     if (hasRelic('squeeze')) {
       const sb = document.createElement('button');
       sb.className = 'btn sk';
@@ -3393,7 +3701,8 @@ function renderActions(){
       else sb.onclick = () => { if (S.busy) return; showSqueeze(); };
       a.appendChild(sb);
     }
-    const banned = RUN.reg && RUN.reg.id === 'noHostile';
+    if(!hasRelic('hostile'))return;
+    const banned = RUN.reg && (RUN.reg.id === 'noHostile'||RUN.reg.noHostile);
     const hb = document.createElement('button');
     hb.className = 'btn sk';
     hb.textContent = banned ? '敌意收购 · 本年已被禁止' : '敌意收购（一次性）';
@@ -3421,7 +3730,7 @@ function renderBuy(){
   const ids = activeChains();
   if (!ids.length) list.innerHTML = '<div class="none">暂无已上市连锁</div>';
   ids.forEach(id => {
-    const b = brandOf(id), ch = S.chains[id], price = chainPrice(id);
+    const b = brandOf(id), ch = S.chains[id], price = priceH(id);
     const left = RULES.shareCap - ch.issued;
     const btn = document.createElement('button');
     btn.className = 'buyrow';
@@ -3510,7 +3819,8 @@ function showRules(){
     <h4>主动技能（董事会商店 · 一次性）</h4>
     <ul>
       <li><b>敌意收购</b>：一次性技能（用后消失，可再次购入）——花 1 个技能槽强行让两家<b>相邻且都未安全</b>的连锁合并，规模大者存续。<b>不花现金</b>，但每次使用都会招来<b>反垄断调查</b>：罚款 <code>max(¥600, 现金 12%)</code>，且本年度购股上限 −1。遗物「白手套」可挡住每财年前 2 次调查。</li>
-      <li><b>断贷施压</b>：一次性技能——指定对手本回合运营成本 ×3、当回合禁止购股与抛股补缴。它是<b>非致命</b>的节奏干扰，不能直接把人压破产；真正的绞杀要靠棋盘上的并购。</li>
+      <li>允许融资的 AI 每财年最多拆借 ¥4,000，回合末按未还本金支付 4% 利息，负债从净资产中扣除。断贷时无法新增拆借。</li>
+      <li>肉鸽中连续创立、扩张、并购依次获得 20、40、80 DP，之后每次 80 DP。孤立落子或新回合重置。连击第 2 张落子并购时本人分红 DP ×1.25，第 3 张起 ×1.5。点击行情栏的委托可签约，未接单没有损失。</li><li><b>断贷施压</b>：一次性技能——指定对手本回合运营成本 ×3、当回合禁止购股与抛股补缴。它是<b>非致命</b>的节奏干扰，不能直接把人压破产；真正的绞杀要靠棋盘上的并购。</li>
       <li>监管年「并购审查」条款生效期间，敌意收购无法发动。</li>
     </ul>
     <h4>并购时你可以自己选</h4>
@@ -3528,9 +3838,9 @@ function showRules(){
     </ul>
     <h4>终局条件</h4>
     <ul>
-      <li>唯一的通关条件：<b>让所有对手在同一财年内全部破产</b>。达成即获胜，不再检查资产规模。</li>
+      <li><b>八年闯关</b>：每年达到 DP 目标，连续通过八年获胜。同年淘汰全部 AI 可提前获胜。</li>
       <li>每个模式另有一条<b>财富成就线</b>：通关时净资产（现金 + 持仓 − 债务）越过它，额外解锁成就「富可敌国」。</li>
-      <li>正常打法是逐年过 DP 目标线；一旦某个财年内对手全部出局且净资产达标，立刻获胜。</li>
+      <li>肉鸽仅续玩最新进度，年度未达标或破产则本局结束。点击行情标签可查天赋、种子与监管预告。</li>
       <li>肉鸽模式为 10×8 棋盘（80 格），经典模式为原版 12×9；每条连锁固定 25 股，先抢到多数股才吃得到 10 倍分红。</li>
       <li>四种开局：经典（只比净资产）、稳健（无债，成就线 ¥85,000）、负债（欠 ¥8,000，成就线 ¥78,000）、地狱（欠 ¥9,600，占满 96% 授信，成就线 ¥50,000）。</li>
       <li>非经典模式下，对手的段位随财年上升，并有模式加成：稳健 +1、负债 +2、地狱 +2。</li>
@@ -3542,14 +3852,14 @@ function showRules(){
       <li><b>负债警戒</b>：债务达到授信额度的 60% 时全屏泛起<b>黄光</b>，95% 转为<b>红光</b>并伴随呼吸脉动。</li>
       <li><b>现金不足</b>：不会自动卖你的股票。系统会弹窗让你选择——<b>自己卖指定股数</b>（按市价即时成交）、<b>向银行借款</b>（计入债务并计息）、<b>先记账</b>（无利息，年末董事会结算时一次性扣款，现金不够则转入债务），或<b>商业认输</b>直接以破产结束本局。</li>
       <li><b>复利</b>：每回合开始自动结息，现金付不出的部分<b>并入本金</b>，下回合按更大的本金计息——拖得越久滚得越快。债务一旦超出授信额度，银行会以 7 折强制平仓你的持股抵债；抵押物不足即<b>资不抵债</b>，本局结束。</li>
-      <li><b>理财</b>：投 ¥3,000 锁定 3 回合，到期 +12%，信用 +8。钱锁住了意味着遇到突发成本会很难受。</li>
+      <li><b>理财</b>：投 ¥3,000 锁定 3 回合，到期 +12%，信用 +12。钱锁住了意味着遇到突发成本会很难受。</li>
       <li><b>公司债</b>：面值 ¥2,000，4 回合内每回合票息 ¥150，到期还本；但<b>发行连锁一旦被并购，本金直接归零</b>——赌的就是这家连锁能活到还本。</li>
       <li>借款会掉信用，还款与兑付会涨信用。信用是额度的上限，也是利率的下限。</li>
       <li>财年结束时所有理财与债券强制到期结算，债务<b>不会</b>自动清零。</li>
     </ul>
     <h4>监管年（Boss 财年）</h4>
     <ul>
-      <li>每逢第 <code>3、6、9…</code> 财年进入监管年，随机附加一条直接破坏打法的条款。</li>
+      <li>点击对手头像查看详情。默认显示上轮现金，情报网可查看实时持股。第 3、6 年各有一条监管规则，第 8 年同时生效两条。无尽模式每三年触发监管。</li>
       <li>并购审查（禁敌意收购）、分红上限 ¥4,000、合规审计（成本 ×2）、清算风暴（成本 ×1.6 且对手现金 −30%）、牌照收紧（购股 −1）、股息税、反垄断加压（倍率 ×0.7）。</li>
       <li>所以不能一套构筑打到底，得准备备用方案。</li>
     </ul>
@@ -3557,7 +3867,7 @@ function showRules(){
     <ul>
       <li>年终持仓清算要付 <b>8% 手续费</b>——囤股到年底不是免费变现，这也是现金的主要收口之一。</li>
       <li>遗物分普通／稀有／传奇三档，<b>槽位只有 5 个</b>；<b>满格后仍可购入</b>——弹窗选择替换掉一件持有遗物（被替换的立即失去效果，不可恢复）。一次性遗物用完直接腾出空位，当年即可补购。</li>
-      <li>传奇遗物：国会游说（全倍率 ×1.5）、做空机构（每次并购额外按被并购方规模给 DP）。</li>
+      <li>传奇遗物包括复写纸（重复最后一个大于 1 的分红倍率）、国会游说（全倍率 ×1.5）、做空机构（每次并购额外按被并购方规模给 DP）。</li>
     </ul>
     <h4>新闻事件</h4>
     <ul>
@@ -3592,7 +3902,7 @@ function showRules(){
     </ul>
     <h4>财年结算与构筑</h4>
     <ul>
-      <li>达标后，持仓按现价自动清算为现金，进入董事会：3 件候选中最多购入 <code>2 件</code>（可花现金刷新候选）；多人局由 1 号位代为采购，遗物全员共享。</li>
+      <li>达标后选择路线。董事会可采购遗物，其他路线包括银行、研究所、基金、拍卖与黑市。董事会提供 3 件候选中最多购入 <code>2 件</code>（可花现金刷新候选）；多人局由 1 号位代为采购，遗物全员共享。</li>
       <li>遗物分三类：资源（现金/手牌/购股上限）、倍率（乘在 DP 上）、规则（解除迷雾、放宽安全线、改换股比例，以及<b>一次性技能</b>：敌意收购、断贷施压、白手套挡调查）。</li>
       <li>目标逐年 ×1.38（再乘模式系数：稳健 ×1.12、负债/地狱 ×1.28）：第 1 财年 6,000 DP，第 2 财年约 8,500，第 3 财年约 11,500，第 4 财年约 16,000……</li>
     </ul>
@@ -3605,7 +3915,7 @@ function showRules(){
 
 /* ---------- 关于：项目仓库与发行信息 ---------- */
 const REPO_URL = 'https://github.com/lightningmc418/bingo-ma';
-const ABOUT_VERSION = 'v0.61';
+const ABOUT_VERSION = 'v0.70.0';
 function showAbout(){
   const ov = document.createElement('div'); ov.className = 'overlay';
   const m = document.createElement('div'); m.className = 'modal';
@@ -3613,7 +3923,7 @@ function showAbout(){
   <div class="m-title">关于 · 宾果 / M&A</div>
   <div class="m-sub">基于经典桌游 Acquire 的 Roguelike 商业大亨 · ${ABOUT_VERSION}</div>
   <div class="rules-txt">
-    <h4>本版本亮点</h4>
+    <h4>本版本亮点</h4><p>随机委托与连击、三格手动存档、四种对手风格、四组遗物组合与并购快讯。可在存档设置中查阅策略手册。</p>
     <ul>
       <li><b>新手教程</b>：沈万山像素教练手把手带打一局脚本化《并购风云》，毕业解锁肉鸽模式</li>
       <li><b>进阶路线</b>：教程 → 经典并购 → 肉鸽入门（比标准更温和的新档位）→ 稳健开局</li>
@@ -3745,7 +4055,7 @@ function showHome(){
   if (!hm) return;
   hm.classList.remove('hide');
   hm.style.display = '';
-  startHomeRain();
+  refreshDesk();
 }
 
 ;
@@ -3773,7 +4083,7 @@ function showFinale(net, div, liq, tycoon, line){
   ov.appendChild(m); document.body.appendChild(ov);
   fireworks(2600); m.classList.add('shake');
   m.querySelector('#finAgain').onclick = () => { ov.remove(); stopFireworks(); showModeSelect(); };
-  m.querySelector('#finSame').onclick = () => { ov.remove(); stopFireworks(); newRun(RUN.mode.id); };
+  m.querySelector('#finSame').onclick = () => { ov.remove(); stopFireworks(); embarkH(RUN.mode.id,RUN.humans,RUN.seats); };
 }
 
 /* ---------- 烟花 ---------- */
@@ -3855,13 +4165,13 @@ function showModeSelect(){
   const ov = document.createElement('div'); ov.className = 'overlay';
   const m = document.createElement('div'); m.className = 'modal';
   m.style.maxWidth = '760px';
-  const tdone = tutDone();
+  const tdone = tutDone() || deskRead("skip",false);
   m.innerHTML = `<div class="m-title">选择开局</div>
     <div class="m-sub">${tdone
-      ? '让所有对手破产即可通关；卡面上的「成就线」是通关后的额外财富挑战。'
+      ? '肉鸽一命闯八年，淘汰全部对手可提前通关。经典模式可自由存读档。'
       : '第一次来？先玩「新手教程」，沈万山手把手教你 5 分钟入门。教程毕业前，肉鸽模式处于锁定状态。'}</div>
     <div class="mode-grid" id="modeGrid"></div>
-    <div class="m-close"><button class="btn" id="mdBack">返回</button></div>`;
+    <div class="m-close"><button class="btn" id="skipIntro">${tdone?"重玩教程":"跳过教程"}</button> <button class="btn" id="mdBack">返回</button></div>`;
   const grid = m.querySelector('#modeGrid');
   /* 新手教程卡（未毕业时置顶） */
   if (!tdone) {
@@ -3904,12 +4214,13 @@ function showModeSelect(){
            <span>信用 <b>${md.credit}</b></span>
            <span>成就线 <b>${money(md.winNet)}</b></span>`}</div>
       <div class="md-go">开始</div>`;
-    card.onclick = () => { ov.remove(); newRun(md.id, PENDING_HUMANS || 1); PENDING_HUMANS = 1; };
+    card.onclick = () => { ov.remove(); embarkH(md.id, PENDING_HUMANS || 1); PENDING_HUMANS = 1; };
     grid.appendChild(card);
   });
   ov.appendChild(m); document.body.appendChild(ov);
-  m.querySelector('#mdBack').onclick = () => ov.remove();
-  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  m.querySelector('#skipIntro').onclick=()=>{ov.remove();if(tdone)startTutorial();else{deskWrite('skip',true);showModeSelect()}};
+  m.querySelector('#mdBack').onclick = () => {ov.remove();showHome()};
+  ov.onclick = e => { if (e.target === ov) {ov.remove();showHome()} };
 }
 
 /* ---------- 银行 ---------- */
@@ -4068,8 +4379,8 @@ function doSqueeze(p){
   renderAll();
 }
 async function doHostile(survId, absId){
-  if (RUN.reg && RUN.reg.id === 'noHostile') { toast('本年监管禁止敌意收购'); return; }
-  const p = S.players[0];
+  if (RUN.reg && (RUN.reg.id === 'noHostile'||RUN.reg.noHostile)) { toast('本年监管禁止敌意收购'); return; }
+  const p = FH();
   if (!hasRelic('hostile')) return;
   RUN.relics = RUN.relics.filter(x => x !== 'hostile');      // 一次性：用后消失
   RUN.hostileUsed++;
@@ -4090,7 +4401,6 @@ async function doHostile(survId, absId){
   await absorbChain(survId, absId);
   renderAll();
 }
-
 ;
 /* ===== 财年结算/商店/终局 ===== */
 /* ---------- 财年结算 / 商店 / 终局 ---------- */
@@ -4113,11 +4423,11 @@ function showYearEnd(ok, liq, div){
       <div class="db-row"><span>累计滚存</span><b class="${RUN.capitalized ? 'bad' : ''}">${money(RUN.capitalized || 0)}</b></div>
     </div>` : ''}
     <div class="m-close">
-      ${ok ? '<button class="btn primary" id="yeOk">进入董事会</button>'
+      ${ok ? `<button class="btn primary" id="yeOk">${RUN.h?'选择路线':'进入董事会'}</button>`
            : '<button class="btn primary" id="yeEnd">查看本局战绩</button>'}
     </div>`;
   ov.appendChild(m); document.body.appendChild(ov);
-  if (ok) m.querySelector('#yeOk').onclick = () => { ov.remove(); showShop(); };
+  if (ok) m.querySelector('#yeOk').onclick = () => { ov.remove(); RUN.h?routesH():showShop(); };
   else m.querySelector('#yeEnd').onclick = () => { ov.remove(); showRunOver(); };
 }
 function drawOffers(pool, n){
@@ -4127,16 +4437,17 @@ function drawOffers(pool, n){
   const out = [];
   let guard = 0;
   while (out.length < n && bag.length && guard++ < 80) {
-    const pick = bag[Math.floor(Math.random() * bag.length)];
+    const pick = bag[Math.floor(rollH() * bag.length)];
     if (!out.some(x => x.id === pick.id)) out.push(pick);
   }
   return out;
 }
 function showShop(){
-  let bought = 0, rerolls = 0;
+  const resume=RUN.h?.shop;
+  let bought = resume?.bought||0, rerolls = resume?.rerolls||0;
   const MAXBUY = 2;
   const rerollCost = () => 500 + 350 * rerolls + 150 * (RUN.year - 1);
-  let offers = drawOffers(RELICS.filter(r => !RUN.relics.includes(r.id)), 3);
+  let offers = resume?resume.ids.map(id=>RELIC_MAP[id]):drawOffers(RELICS.filter(r => !RUN.relics.includes(r.id)), 3);
 
   const ov = document.createElement('div'); ov.className = 'overlay';
   const m = document.createElement('div'); m.className = 'modal';
@@ -4152,7 +4463,8 @@ function showShop(){
   const reBtn = m.querySelector('#shopReroll');
 
   function paint(){
-    const cash = S.players[0].cash;
+    if(RUN.h){RUN.h.shop={ids:offers.map(r=>r.id),bought,rerolls};checkpointH('shop')}
+    const cash = FH().cash;
     const free = RELIC_SLOTS - RUN.relics.length;   // 实时计算：一次性遗物用完会腾出空位
     const cost = rerollCost();
     const canReroll = cash >= cost && bought < MAXBUY && offers.length;
@@ -4183,11 +4495,11 @@ function showShop(){
       card.innerHTML = `<div class="rc-tag">${RARITY_NAME[r.rarity]} · ${r.tag}</div>
         <div class="rc-ic">${r.short}</div>
         <div class="rc-name">${r.name}</div>
-        <div class="rc-desc">${r.desc}</div>
+        <div class="rc-desc">${r.desc}${pairTip(r.id)}</div>
         <div class="rc-pick">${pickTxt}</div>`;
       card.onclick = () => {
         if (owned || quota) return;
-        if (S.players[0].cash < price) { toast('现金不足'); return; }
+        if (FH().cash < price) { toast('现金不足'); return; }
         if (full) { askReplace(r, price); return; }
         doBuy(r, price);
       };
@@ -4196,8 +4508,8 @@ function showShop(){
   }
 
   function doBuy(r, price, replaced){
-    S.players[0].cash -= price;
-    S.carryCash = S.players[0].cash;
+    FH().cash -= price;
+    S.carryCash = FH().cash;
     RUN.relics.push(r.id);
     if (RUN.relics.length >= RELIC_SLOTS) unlock('relicfull');
     bought++;
@@ -4222,7 +4534,7 @@ function showShop(){
       card.innerHTML = `<div class="rc-tag">${RARITY_NAME[r.rarity]} · ${r.tag}</div>
         <div class="rc-ic">${r.short}</div>
         <div class="rc-name">${r.name}</div>
-        <div class="rc-desc">${r.desc}</div>
+        <div class="rc-desc">${r.desc}${pairTip(r.id)}</div>
         <div class="rc-pick">移除并装备新遗物</div>`;
       card.onclick = () => {
         RUN.relics = RUN.relics.filter(x => x !== id);
@@ -4240,9 +4552,9 @@ function showShop(){
 
   reBtn.onclick = () => {
     const cost = rerollCost();
-    if (S.players[0].cash < cost) return toast('现金不足，无法刷新');
-    S.players[0].cash -= cost;
-    S.carryCash = S.players[0].cash;
+    if (FH().cash < cost) return toast('现金不足，无法刷新');
+    FH().cash -= cost;
+    S.carryCash = FH().cash;
     rerolls++;
     offers = drawOffers(RELICS.filter(r => !RUN.relics.includes(r.id)), 3);
     addLog(`董事会重新物色人选（${money(cost)}）`);
@@ -4251,12 +4563,13 @@ function showShop(){
 
   m.querySelector('#skipShop').onclick = () => {
     ov.remove();
-    if (bought === 0) { S.players[0].cash += 300; S.carryCash = S.players[0].cash; addLog('未采购，保留现金 +¥300'); }
+    if (bought === 0) { FH().cash += 300; S.carryCash = FH().cash; addLog('未采购，保留现金 +¥300'); }
     beginNextYear();
   };
 }
 
 function showRunOver(reason){
+  RUN.over=true;retireH();
   const ov = document.createElement('div'); ov.className = 'overlay';
   const m = document.createElement('div'); m.className = 'modal';
   m.style.maxWidth = '520px';
@@ -4264,12 +4577,14 @@ function showRunOver(reason){
     <div class="m-sub">${reason || `第 ${RUN.year} 财年未达 ${Math.round(RUN.target).toLocaleString('en-US')} DP`}</div>
     <div class="hero-line">
       <div class="hero-stat"><span>抵达财年</span><b>${RUN.year}</b></div>
-      <div class="hero-stat"><span>累计 DP</span><b>${Math.round(RUN.totalDP + RUN.dp).toLocaleString('en-US')}</b></div>
+      <div class="hero-stat"><span>累计 DP</span><b>${Math.round(RUN.totalDP + (RUN.h?.counted?0:RUN.dp)).toLocaleString('en-US')}</b></div>
       <div class="hero-stat"><span>遗物</span><b>${RUN.relics.length}</b></div>
     </div>
-    <div class="m-close"><button class="btn primary" id="roNew">再来一局</button></div>`;
+    <div class="m-sub">${RUN.h?RUN.h.trait.name+' · 种子 '+RUN.h.seed:''}　${RUN.relics.map(id=>RELIC_MAP[id].name).join(' · ')}</div>
+    <div class="m-close"><button class="btn" id="roHome">主页</button><button class="btn primary" id="roNew">再来一局</button></div>`;
   ov.appendChild(m); document.body.appendChild(ov);
-  m.querySelector('#roNew').onclick = () => { ov.remove(); newRun(); };
+  m.querySelector('#roHome').onclick=()=>{ov.remove();showHome()};
+  m.querySelector('#roNew').onclick = () => { ov.remove(); embarkH(RUN.mode.id,RUN.humans,RUN.seats); };
 }
 function showSettle(){
   const ranked = [...S.players].sort((a, b) => netWorth(b) - netWorth(a));
@@ -4278,7 +4593,7 @@ function showSettle(){
   m.innerHTML = `<div class="m-title">本财年战况 · 第 ${RUN.playerTurns}/${RULES.turnsPerYear} 回合</div>
     <div class="m-sub">净资产 = 现金 + 持股 × 当前股价 ｜ DP ${Math.round(RUN.dp).toLocaleString('en-US')} / ${Math.round(RUN.target).toLocaleString('en-US')}</div>
     <div class="rank">${ranked.map((p, i) => `
-      <div class="rrow${p.id === 0 ? ' me' : ''}">
+      <div class="rrow${!p.isAI ? ' me' : ''}">
         <span class="rk">${i + 1}</span>
         <span class="rn">${p.name}</span>
         <span class="rv">现金 <b>${money(p.cash)}</b></span>
@@ -4295,15 +4610,17 @@ function showSettle(){
 $('#btnRules').onclick = showRules;
 $('#btnAbout').onclick = showAbout;
 $('#btnHome').onclick = () => {
-  if (confirm('回到主页？当前对局会保留（点「重开」才会清空进度）。')) {
+  if(S.busy||S.resolving)return toast('请等待本次行动结束');
+  if (confirm('保存当前进度并返回主页？')) {
+    saveDesk();
     document.querySelectorAll('.overlay').forEach(o => o.remove());
     showHome();
   }
 };
 /* 银行入口已移至行动区（结束出牌/结束回合按钮旁），由 renderActions 绑定 */
-$('#btnNew').onclick = () => { if (confirm('重开一局？当前进度将清空。')) { document.querySelectorAll('.overlay').forEach(o => o.remove()); showModeSelect(); } };
+$('#btnNew').onclick = () => { if(S.busy||S.resolving)return; if (confirm('重开一局？当前进度将清空。')) { document.querySelectorAll('.overlay').forEach(o => o.remove()); showModeSelect(); } };
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') return;
+  if (e.key === 'Escape' || !$('#home').classList.contains('hide') || document.querySelector('.overlay') || e.target.matches('input,select,textarea')) return;
   if (e.code === 'Space' && isHumanTurn() && !S.busy && !S.over && !S.resolving && !(typeof TUT !== 'undefined' && TUT.active)) { e.preventDefault(); if (S.phase === 'play') { S.phase = 'buy'; renderAll(); } else finishTurn(); }
 });
 
@@ -4313,24 +4630,11 @@ document.addEventListener('keydown', e => {
   const s2 = document.getElementById('hmAch');
   const s3 = document.getElementById('hmRules');
   const sN = document.getElementById('hmNet');
-  const sT = document.getElementById('hmStory');
   const sW = document.getElementById('hmWorkshop');
   if (s1) s1.onclick = () => { hideHome(); PENDING_HUMANS = 1; PENDING_MOD = null; showModeSelect(); };
   if (s2) s2.onclick = () => showAchievements();
   if (s3) s3.onclick = () => showRules();
   if (sN) sN.onclick = () => { hideHome(); showNetLobby(); };
-  if (sT) sT.onclick = () => {
-    // 剧情模式占位：章节化关卡（预设棋局 + 剧情文本 + 通关条件），规划中
-    const ov = document.createElement('div'); ov.className = 'overlay';
-    const m = document.createElement('div'); m.className = 'modal';
-    m.style.maxWidth = '460px';
-    m.innerHTML = `<div class="m-title">剧情模式</div>
-      <div class="m-sub">章节化关卡正在筹备：预设棋局、剧情演出与专属通关条件。<br>敬请期待后续版本。</div>
-      <div class="m-close"><button class="btn primary" id="spOk">好的</button></div>`;
-    ov.appendChild(m); document.body.appendChild(ov);
-    m.querySelector('#spOk').onclick = () => ov.remove();
-    ov.onclick = e => { if (e.target === ov) ov.remove(); };
-  };
   if (sW) sW.onclick = () => { hideHome(); showWorkshop(); };
   const s4 = document.getElementById('hmAbout');
   if (s4) s4.onclick = () => showAbout();
@@ -4346,7 +4650,6 @@ initDrag();
 newRun('normal');     // 先铺好牌桌作为背景，主页盖在上面
 initLayout();
 showHome();
-
 ;
 /* ===== 网络接口层：本地多人现在直连本地状态；未来云端接入只需实现同一接口 ===== */
 /* ---------- 后端接口预留（云端多人/云存档的接缝） ----------
@@ -4728,7 +5031,7 @@ async function showWorkshop(){
     // Mod 全自由：跳过难度选择，直接按 Mod 规则开局（未自定义座位时按人数自动配 AI）
     const seats = _wsSeats || null;
     ov.remove();
-    newRun('normal', _wsHumans, seats);
+    embarkH('normal', _wsHumans, seats);
     _wsSeats = null;
   };
 }
@@ -4937,6 +5240,666 @@ function tutExitSkip(){
   showModeSelect();
 }
 /* 步骤 5 等待条件的辅助：turnPassed 在 aiTurn 接管跳回时由 startTurn 间接成立 */
+
+;
+/* 本地试玩版 • 交易所 */
+function investor(p){
+ return ['孟千棠','沈万山','宋知远','顾北辰','韩清野','陆云舟','白景舟','吕慕白','唐书白','苏鸿儒'].indexOf(p.name)&3;
+}
+function styleName(p){return ['并购','稳健','低吸','控股'][investor(p)]}
+function combinations(){return [
+ {ids:['market','premium'],kind:'maj',name:'控股集团',mul:1.25},
+ {ids:['swap','alliance'],kind:'min',name:'交叉持股',mul:1.35},
+ {ids:['scale','antitrust'],name:'规模经济',mul:1.2},
+ {ids:['intel','boardroom'],name:'内部研究',mul:1.15}
+]}
+function pairTip(id){return combinations().filter(x=>x.ids.includes(id)).map(x=>{
+ const other=x.ids.find(i=>i!==id);
+ return `<div class="pair">${hasRelic(other)?'可激活':'搭配 '+RELIC_MAP[other].name} · ${x.name}<br>${x.kind==='maj'?'多数股':x.kind?'少数股':'全部'}分红 DP ×${x.mul}</div>`
+}).join('')}
+function deskRead(k,f){try{return JSON.parse(localStorage.getItem('bingoH.'+k))??f}catch{return f}}
+function deskWrite(k,v){try{localStorage.setItem('bingoH.'+k,JSON.stringify(v));return true}catch{return false}}
+function refreshDesk(){
+ if(!window.deskReady)return;
+ document.querySelector('.alertH')?.remove();
+ const b=document.getElementById('resumeD');if(!b)return;
+ const d=deskRead('journey',null)||deskRead('auto',null);b.hidden=!d;
+ if(d)b.textContent='继续游戏　'+d.run.mode.name+' · 第 '+d.run.year+' 年';
+}
+function queueDeskSave(){
+ if(!window.deskReady || !window.deskPlaying)return;
+ if(RUN.h&&safeDesk()){checkpointH();return}
+ clearTimeout(window.deskTimer);
+ window.deskTimer=setTimeout(()=>saveDesk(),80)
+}
+function safeDesk(){
+ return window.deskPlaying && !TUT.active && !S.busy && !S.resolving && !RUN.over && !S.over && !RUN.finale && isHumanTurn()
+}
+function saveDesk(k='auto'){
+ if(!safeDesk())return false;
+ if(RUN.h){if(k!=="auto")return false;checkpointH();return true}
+ const record={v:1,date:Date.now(),state:{...S,cells:Array.from(S.cells),everFounded:Array.from(S.everFounded)},run:RUN,rules:RULES};
+ if(!deskWrite(k,record)){if(!window.deskWarn){window.deskWarn=true;toast('浏览器未允许保存，请保持本页打开')}return false}
+ if(k==='auto' && window.deskYear!==RUN.year){window.deskYear=RUN.year;deskWrite('year',record)}
+ return true
+}
+function resumeDesk(k){
+ const d=deskRead(k,null);if(!d||d.v!==1||(d.run.h&&k!=='journey'))return;
+ if(RUN.h&&window.deskPlaying&&k!=='journey'&&$('#home').classList.contains('hide'))return;
+ const gen=S.gen+1;
+ for(const key of Object.keys(S))delete S[key];for(const key of Object.keys(RUN))delete RUN[key];
+ Object.assign(S,d.state,{gen,cells:new Map(d.state.cells),everFounded:new Set(d.state.everFounded)});
+ Object.assign(RUN,d.run);Object.assign(RULES,d.rules);
+ window.deskYear=RUN.year;window.deskPlaying=true;PENDING_MOD=null;
+ document.body.classList.toggle('mode-classic',RUN.classic);
+ hideHome();buildBoard();$('#log').innerHTML=S.log.map(l=>'<div>'+l+'</div>').join('');
+ renderAll();if(RUN.h)return restoreH();showTurnBanner('已恢复 · '+CP().name+'的回合')
+}
+function deskModal(title,content){
+ const ov=document.createElement('div');ov.className='overlay deskOverlay';
+ ov.innerHTML=`<div class="modal deskBox"><div class="m-title">${title}</div>${content}<div class="m-close"><button class="btn closeDesk">返回</button></div></div>`;
+ document.body.appendChild(ov);ov.querySelector('.closeDesk').onclick=()=>ov.remove();return ov
+}
+function deskOptions(){
+ const running=!!safeDesk()&&$('#home').classList.contains('hide');
+ const slots=running&&RUN.h?'<p>挑战中 · 只能继续最新进度</p>':['auto','year','slot1','slot2','slot3'].map((k,i)=>{
+ const d=deskRead(k,null);
+ return `<div class="slot"><div><b>${['自动','年初','存档一','存档二','存档三'][i]}</b>　${d?d.run.mode.name+' · 财年 '+d.run.year+' · '+money(d.state.players[d.run.firstHuman].cash):'空'}<small>${d?new Date(d.date).toLocaleString():''}</small></div>${running&&i>1?'<button class="btn" data-store="'+k+'">保存</button>':''}${d?'<button class="btn" data-load="'+k+'">读取</button>':''}</div>`
+ }).join('');
+ const ov=deskModal('存档与设置',`<p>肉鸽一命通关，仅保存最新进度。以下存档槽供经典模式使用。</p>${slots}
+ <p><label><input type="checkbox" id="audioD" ${deskRead('sound',true)?'checked':''}> 成交音效</label>　　 <label><input type="checkbox" id="motionD" ${deskRead('fast',false)?'checked':''}> 精简动画</label></p>
+ <details><summary>策略手册 · 对手与遗物</summary><p>并购型偏爱连通公司，稳健型保留现金并扩张，低吸型偏爱平价股票，控股型会争抢第一大股东。</p>${combinations().map(c=>'<p>'+c.ids.map(i=>RELIC_MAP[i].name).join(' ＋ ')+pairTip(c.ids[0])+'</p>').join('')}</details>`);
+ ov.querySelectorAll('[data-store]').forEach(b=>b.onclick=()=>{if(deskRead(b.dataset.store,null)&&!confirm('覆盖这个手动存档？'))return;if(saveDesk(b.dataset.store)){ov.remove();deskOptions()}});
+ ov.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{if(running&&!confirm('读取存档会替换当前进度，继续吗？'))return;ov.remove();resumeDesk(b.dataset.load)});
+ $('#audioD').onchange=e=>{deskWrite('sound',e.target.checked);chime([440,660])};
+ $('#motionD').onchange=e=>{deskWrite('fast',e.target.checked);document.body.classList.toggle('simpleD',e.target.checked)}
+}
+function chime(notes){
+ if(!deskRead('sound',true)||!window.AudioContext)return;
+ try{const a=window.deskAudio||(window.deskAudio=new AudioContext());
+ notes.forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.085;o.frequency.value=f;g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+.42);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.43)})}catch{}
+}
+function dealSnapshot(c){return {size:c.size,price:chainPrice(c.id),cash:S.players.filter(p=>!p.isAI).reduce((s,p)=>s+p.cash,0),dp:RUN.dp}}
+function dealReport(c,reports,before,actor){
+ const after=dealSnapshot(c),title=brandOf(c.id).zh+' 收购 '+reports.map(r=>brandOf(r.absId).zh).join('、');
+ const caption=`规模 ${before.size} → ${after.size} 格　股价 ${money(before.price)} → ${money(after.price)}`;
+ const result=`${RUN.humans>1?'真人合计':'你'}到账 +${money(after.cash-before.cash)}${RUN.classic?'':'　+'+(after.dp-before.dp)+' DP'}`;
+ addLog(caption+' · '+result);
+ if(actor?.isAI)addLog(actor.name+'「'+['先拿下这家公司，下一步轮到谁？','留够过冬的钱，才能做大生意。','买得便宜，才有今天这笔利润。','董事会里，多一票就够了。'][investor(actor)]+'」');
+ if(!window.deskReady||TUT.active||!document.querySelector('.home-inner'))return;
+ if(after.dp===before.dp)chime([330,415,494,659]);if(deskRead('fast',false))return;
+ document.querySelector('.dealD')?.remove();
+ const card=document.createElement('button');card.className='dealD';
+ card.innerHTML=`<small>并购快讯　 /　 ${actor?.name||'市场'} 发起</small><strong>${title}</strong>${caption}<b>${result}</b>`;
+ document.body.appendChild(card);card.onclick=()=>card.remove();setTimeout(()=>card.remove(),3200)
+}
+if(document.getElementById('resumeD') && document.documentElement?.nodeType===1 && typeof window.addEventListener==='function'){
+ window.deskReady=true;window.deskPlaying=false;
+ $('#resumeD').onclick=()=>resumeDesk(deskRead('journey',null)?'journey':'auto');
+ $('#configD').onclick=deskOptions;
+ $('#btnAbout').textContent='存档';$('#btnAbout').onclick=()=>{if(safeDesk())deskOptions();else toast('请在你的行动阶段打开存档')};
+ document.body.classList.toggle('simpleD',deskRead('fast',false));
+ window.addEventListener('pagehide',()=>saveDesk());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDesk()});
+ refreshDesk()
+}
+function brokerIcon(p){
+ if(!p.isAI)return `<i class="seal" style="background:${p.color}">${p.name[0]}</i>`;
+ const k=investor(p),h=['#2a2020','#e4ded1','#442820','#201e20'][k];
+ const hairstyle=[
+ 'M7 15Q4 4 17 5L25 2Q29 7 23 9L25 15L21 10L9 12L8 17Z',
+ 'M7 16Q4 8 11 7Q16 1 23 8L25 17L22 14L20 9L11 10L9 15Z',
+ 'M4 24Q2 4 16 4Q29 3 28 25L21 22L22 11L17 8L10 14L10 23Z',
+ 'M6 15Q3 5 14 4Q26 3 25 16L22 12L20 8L9 12L8 17Z'][k];
+ return `<svg class="brokerD" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="${p.color}"/><path fill="#e6ad79" d="M8 9H24V18L19 24V28H13V24L8 18Z"/><path fill="${h}" d="${hairstyle}"/><path fill="#162a31" d="M1 32L4 26L12 23L16 26L20 23L28 26L31 32Z"/><path fill="ivory" d="M11 23L16 26L21 23L17 32H15Z"/><path stroke="#372a22" stroke-width="1.7" d="M10 15h3m5 0h3m-7 5h4"/>${k%2?'<g fill="none" stroke="#372a22"><circle cx="12" cy="15" r="3"/><circle cx="20" cy="15" r="3"/><path d="M15 15h2"/></g>':''}${k===1?'<path fill="white" d="M9 18L16 22L23 18L20 24L16 26L11 23Z"/>':''}</svg>`
+}
+
+
+;
+/* 行情委托及连锁经营 */
+function pulseTurn(){
+ S.combo=0;
+ if(RUN.classic||!isHumanTurn())return;
+ const i=S.turn,round=RUN.seatTurns[i],book=RUN.orders||(RUN.orders={});
+ if(book[i]&&round<=book[i].until)return;
+ if(book[i]?.taken&&!book[i].won)addLog(CP().name+' 的委托到期，保证金未收回');
+ const left=Math.min(3,RULES.turnsPerYear-round+1);
+ const offers=[['经营',left+1,320],['扩张',left,400],['连击',1,450],['创立',1,360],['并购',1,750]];
+ const [label,need,reward]=offers[Math.floor(rollH()*(activeChains().length>=2?5:4))];
+ book[i]={label,need,reward,until:round+left-1,count:0,taken:false,won:false}
+}
+function orderBar(w){
+ const o=RUN.orders?.[S.turn];
+ if(RUN.classic||!isHumanTurn()||!o||S.over)return;
+ const b=document.createElement('button');b.className='orderE'+(o.taken?' signed':'');
+ b.textContent= o.won?'✓ 委托完成　+'+o.reward+' DP':(o.taken?'已接':'接单')+' · '+o.label+' '+o.count+'/'+o.need+'　余'+(o.until-RUN.seatTurns[S.turn]+1)+'轮';
+ b.onclick=()=>{
+ if(S.busy||S.resolving||S.over||!isHumanTurn())return;
+ const gen=S.gen,p=CP();
+ const v=deskModal('交易所委托 · '+o.label,`<p>第 ${o.until} 轮结束前，${({经营:'完成创立、扩张或并购共',扩张:'向已有公司扩张',连击:'同回合连续经营两张，累计',创立:'创立新公司',并购:'通过落子发起并购'})[o.label]} ${o.need} 次。只计接单后你本人的落子。</p><p>签约扣 ¥200。达标返还 ¥200 并加 ${o.reward} DP，超时损失保证金。每三轮更换委托。</p><p>连续创立、扩张或并购可获得 20、40、80 DP，之后每次 80 DP。孤立落子或换人会中断连击。第 2、3 张及以后连击落子触发并购时，你的分红 DP 分别乘 1.25、1.5。</p>${o.taken?'<b>'+(o.won?'结算完成':'已接单 · '+o.count+'/'+o.need)+'</b>':'<button class="btn primary" id="signE">支付 ¥200 接单</button>'}`);
+ const sign=v.querySelector('#signE');if(!sign)return;
+ if(p.cash<200){sign.disabled=true;sign.textContent='现金不足'}
+ sign.onclick=()=>{if(o.taken||S.gen!==gen||CP()!==p||p.cash<200)return;o.taken=true;p.cash-=200;addLog(p.name+' 接下'+o.label+'委托，支付 ¥200');v.remove();renderAll();chime([392,523])}
+ };
+ w.prepend(b)
+}
+function actionName(k){
+ const a=analyze(k);
+ return a.adj.length>1?'并购':a.adj.length?'扩张':a.group.length>1&&availableBrands().length?'创立':'布局'
+}
+function pulsePlay(p,k,kind){
+ if(p.isAI||RUN.classic)return;
+ if(!S.cells.get(k).chain){
+ if(S.combo)toast('布局 · 连击中断');S.combo=0;chime([247]);return
+ }
+ S.combo=(S.combo||0)+1;
+ const o=RUN.orders?.[p.id],points=(hasRelic("comboH")&&S.combo>1?40:20)*2**Math.min(2,S.combo-1);
+ let extra=0;
+ if(o?.taken&&!o.won&&(o.label===kind||o.label==='经营'||(o.label==='连击'&&S.combo===2))){
+ if(++o.count>=o.need){o.won=true;if(RUN.h)RUN.h.orderWon=true;extra=o.reward+(hasRelic("orderH")?300:0);p.cash+=200;addLog('委托达标 · 返还 ¥200，奖励 '+extra+' DP')}
+ }
+ RUN.dp+=points+extra;
+ addLog(p.name+' · '+kind+' '+S.combo+' 连击　+'+points+' DP');
+ if(!window.deskReady)return;
+ rippleF(k,S.combo);
+ const target=document.querySelector('.cell[data-k="'+k+'"]');
+ if(target&&!deskRead('fast',false)){
+ const r=target.getBoundingClientRect(),f=document.createElement('div');f.className='pointE';
+ f.style.left=Math.max(85,Math.min(innerWidth-85,r.left+r.width/2))+'px';f.style.top=Math.max(105,r.top)+'px';
+ f.textContent=kind+' ×'+S.combo+'　+'+(points+extra)+' DP';document.body.appendChild(f);setTimeout(()=>f.remove(),1150);
+ target.animate?.([{transform:'scale(.75)'},{transform:'scale(1.14)',filter:'brightness(1.6)'},{transform:'scale(1)'}],{duration:340});
+ }
+ if(extra)toast('委托兑现　+¥200　+'+extra+' DP');
+ chime(extra?[392,494,587,784]:[330,392,494,659].slice(0,Math.min(4,S.combo+1)));
+}
+function dividendE(title,base,parts,total,capped){
+ if(!window.deskReady||RUN.classic||TUT.active)return;
+ const gen=S.gen,fast=deskRead('fast',false);
+ const d=document.createElement('aside');d.className='payE';
+ d.innerHTML=`<small>${title}　/　基础 ${base.toLocaleString()}</small><div></div><strong></strong>`;
+ const layer=$('#scoreLayer');layer.appendChild(d);
+ let x=base,idx=0;const val=d.querySelector('strong');
+ function beat(){
+ if(S.gen!==gen||!d.isConnected){d.remove();return}
+ const item=parts[idx++];
+ if(item){x*=item.v;const tag=document.createElement('span');tag.textContent=item.l+' ×'+Number(item.v.toFixed(2));d.querySelector('div').appendChild(tag)}
+ val.textContent=(item?Math.round(x).toLocaleString():(capped?'封顶 ':'')+'+'+total.toLocaleString())+' DP';
+ if(!fast){chime([Math.min(1250,392*1.16**idx)]);val.animate?.([{transform:'scale(1.24)'},{transform:'scale(1)'}],{duration:240})}
+ if(item)setTimeout(beat,fast?0:260);
+ else{d.classList.add('jackpotE');setTimeout(()=>d.remove(),fast?650:1450)}
+ }
+ beat()
+}
+function flushPay(){
+ const batch=S.payouts||[];S.payouts=null;
+ batch.forEach(a=>dividendE(...a))
+}
+function paintCity(){
+ const city=document.querySelector('svg.city');if(!city)return;
+ const ns='http://www.w3.org/2000/svg';
+ for(let i=0;i<56;i++){
+ const star=document.createElementNS(ns,'circle');
+ star.setAttribute('cx',(i*193)%1430);star.setAttribute('cy',50+i*79%680);star.setAttribute('r',1+i%3*.45);
+ star.setAttribute('fill','#f7d17c');star.style.animation='driftE '+(6+i%7)+'s '+(-i%11)+'s linear infinite';city.appendChild(star)
+ }
+}
+if(window.deskReady)paintCity()
+
+;
+/* 纯表现层。所有计分、现金及持股已经由引擎结算。 */
+function fullMotionF(){
+ return window.deskReady && !!document.body.animate && !deskRead('fast',false) &&
+ !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches && !TUT.active
+}
+function strikeF(n,final=false){
+ if(!deskRead('sound',true)||!window.AudioContext)return;
+ try{
+ const ctx=window.deskAudio||(window.deskAudio=new AudioContext());
+ if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+ const tone=(f,end,vol,len,delay,type)=>{
+ const osc=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;
+ osc.type=type;osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(end,t+len);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+ osc.connect(g);g.connect(ctx.destination);osc.start(t);osc.stop(t+len+.02)
+ };
+ tone(final?180:135,44,final?.17:.09,.29,0,'sine');
+ const pitch=[261.63,329.63,392,523.25,659.26,784,1046.5][Math.min(6,n)];
+ (final?[523.25,659.26,784,1046.5,1568]:[pitch,pitch*2]).forEach((f,i)=>tone(f,f,.064/(1+i*.28),final?1:.36,i*.042,'triangle'))
+ }catch{}
+}
+function burstF(el,x,y,n,big=false){
+ for(let i=0;i<n;i++){
+ const a=i*2.39996,r=(big?240:85)*(.38+(i*73%101)/110);
+ const dx=Math.cos(a)*r,dy=Math.sin(a)*r*.8;
+ const p=document.createElement('i');p.className='foilF';
+ p.style.cssText=`left:${x}px;top:${y}px;background:${['#ffcd58','#fff5bb','#71ffce','#ff8a49'][i%4]};width:${i%4+2}px;height:${big?14:7}px`;
+ el.appendChild(p);
+ const m=p.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${dx*.72}px,${dy*.75}px) rotate(${i*37}deg)`,opacity:1,offset:.4},{transform:`translate(${dx}px,${dy+(big?150:48)}px) rotate(${i*61}deg) scale(.2)`,opacity:0}],{duration:(big?720:370)+i%8*40,easing:'ease-out'});
+ m.onfinish=()=>p.remove()
+ }
+}
+function rippleF(k,combo){
+ if(!fullMotionF())return;
+ const el=document.querySelector('.cell[data-k="'+k+'"]');if(!el)return;
+ const pos=el.getBoundingClientRect();
+ burstF(document.body,pos.left+pos.width/2,pos.top+pos.height/2,8+combo*4);
+ const id=S.cells.get(k).chain;
+ neighbors(k).forEach(key=>{
+ if(S.cells.get(key).chain!==id)return;
+ document.querySelector('.cell[data-k="'+key+'"]')?.animate([{filter:'brightness(1)'},{filter:'brightness(1.8)',transform:'translateY(-4px)'},{filter:'brightness(1)'}],{delay:65,duration:360})
+ })
+}
+function prepareSoundF(){
+ if(!deskRead('sound',true)||!window.AudioContext)return;
+ try{const a=window.deskAudio||(window.deskAudio=new AudioContext());if(a.state==='suspended')a.resume().catch(()=>{})}catch{}
+}
+if(window.deskReady)document.addEventListener('pointerdown',prepareSoundF,{passive:true});
+async function mergerF(survId,absId,keys,batch){
+ const gen=S.gen;
+ if(!fullMotionF()||RUN.classic||!batch.length||document.hidden)return false;
+ const stage=document.createElement('div');stage.className='impactF';
+ stage.innerHTML=`<div class="auraF"></div><section class="ticketF"><header>${brandTile(survId,30)} ${brandOf(survId).zh} <small>收购</small> ${brandTile(absId,30)} ${brandOf(absId).zh}</header><div class="captionF"></div><div class="totalF"><b></b><em>DP</em></div><div class="stepsF"></div></section><button type="button">跳过演出　›</button>`;
+ let skip=false,release;
+ const halt=()=>{skip=true;release?.()};
+ const keydown=e=>{if(['Space','Escape','Enter'].includes(e.code)){e.stopImmediatePropagation();e.preventDefault();halt()}};
+ const wait=ms=>new Promise(resolve=>{const id=setTimeout(resolve,ms);release=()=>{clearTimeout(id);resolve()}});
+ const stop=()=>skip||S.gen!==gen||document.hidden;
+ const ticket=stage.querySelector('section'),num=stage.querySelector('b'),caption=stage.querySelector('.captionF'),steps=stage.querySelector('.stepsF');
+ const fmt=n=>Math.round(n).toLocaleString('en-US');
+ stage.onclick=halt;document.addEventListener('keydown',keydown,true);
+ document.body.appendChild(stage);
+ const active=[];
+ try{
+ const oldDP=RUN.dp-batch.reduce((sum,a)=>sum+a[3],0);document.getElementById("dpCur").textContent=fmt(oldDP);document.getElementById("dpFill").style.width=Math.min(100,oldDP/RUN.target*100)+"%";
+ const tiles=keys.map(k=>document.querySelector('.cell[data-k="'+k+'"]')).filter(Boolean);
+ for(const [i,t] of tiles.entries()){
+ const r=t.getBoundingClientRect();
+ const chip=document.createElement('div');chip.className='chipF';chip.innerHTML=brandTile(absId,Math.round(r.width));
+ chip.style.left=r.left+'px';chip.style.top=r.top+'px';stage.appendChild(chip);
+ chip.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(-12deg)',offset:.25},{transform:`translate(${innerWidth/2-r.left}px,${innerHeight/2-r.top}px) scale(.2) rotate(120deg)`,opacity:0}],{duration:430,delay:Math.min(i*32,160),fill:'forwards',easing:'ease-in'})
+ }
+ strikeF(0);await wait(430);if(stop())return true;
+ paintBoard();stage.classList.add('openF');
+ for(const [title,base,parts,total,capped,who] of batch){
+ if(stop())break;
+ steps.replaceChildren();ticket.classList.remove('wonF');
+ caption.textContent=(RUN.humans>1?who+' · ':'')+title+'　/　基础 '+fmt(base);
+ num.style.fontSize='min('+Math.min(11,86/(fmt(total).length+2))+'vw,'+Math.min(88,670/(fmt(total).length+2))+'px)';num.textContent=fmt(base);
+ const labels=parts.map(p=>{const s=document.createElement('span');s.innerHTML=`${p.l} <strong>×${Number(p.v.toFixed(2))}</strong>`;steps.appendChild(s);return s});
+ await wait(350);let x=base;
+ for(let i=0;i<parts.length&&!stop();i++){
+ const p=parts[i],tag=labels[i];tag.classList.add('hitF');
+ x*=p.v;num.textContent=fmt(x);
+ strikeF(i+1);
+ num.animate([{transform:'scale(1.1) rotate(-2deg)',color:'#fff8ce'},{transform:'scale(1) rotate(0deg)'}],{duration:280,easing:'ease-out'});
+ const r=tag.getBoundingClientRect();burstF(stage,r.left+r.width/2,r.top,12);
+ const slot=RUN.relics.findIndex(id=>RELIC_MAP[id]?.name===p.l);
+ const icon=document.querySelectorAll('#relicStrip .relic')[slot];
+ if(icon)active.push(icon.animate([{transform:'scale(1.6)',filter:'brightness(2)'},{transform:'scale(1)'}],{duration:370}));
+ await wait(Math.max(230,395-i*32))
+ }
+ if(stop())break;
+ const bonus=hasRelic('shortsell')?Math.max(0,total-(capped?RUN.reg.dpCap:Math.round(x))):0;
+ caption.textContent=title+'　·　'+(capped?'监管封顶':'基础 '+fmt(base))+(bonus?'　做空 +'+fmt(bonus):'');
+ num.textContent='+'+fmt(total);ticket.classList.add('wonF');strikeF(4,true);
+ burstF(stage,innerWidth/2,innerHeight/2,80,true);
+ ticket.animate([{transform:'scale(.92)'},{transform:'scale(1.1) rotate(-1deg)',offset:.28},{transform:'scale(1)'}],{duration:400});
+ await wait(920);
+ if(stop())break;
+ const meter=document.querySelector('#dpCur').getBoundingClientRect();
+ const fly=document.createElement('div');fly.className='flyF';fly.textContent='+'+fmt(total);stage.appendChild(fly);
+ fly.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:`translate(calc(-50% + ${meter.left-innerWidth/2}px),calc(-50% + ${meter.top-innerHeight/2}px)) scale(.4)`,opacity:.25}],{duration:365,fill:'forwards',easing:'ease-in'});
+ await wait(360);fly.remove()
+ }
+ return true
+ }finally{
+ document.removeEventListener('keydown',keydown,true);stage.remove();active.forEach(m=>m.cancel());
+ if(S.gen===gen){$('#dpCur').textContent=fmt(RUN.dp);$('#dpFill').style.width=Math.min(100,RUN.dp/RUN.target*100)+'%'}
+ document.querySelector('#dpCur')?.animate([{color:'#fff',transform:'scale(1.6)'},{color:'#ffd76c',transform:'scale(1)'}],{duration:520})
+ }
+}
+
+
+;
+/* 专注布局只调整展示。教程沿用原控件位置。 */
+function focusSheetG(page){
+ if(document.querySelector('.overlay')||S.busy||S.resolving||S.over)return;
+ document.querySelector('.alertH')?.remove();
+ const dlg=deskModal(page==='menu'?'本局菜单':'本局概览','<div id="sheetG"></div>');
+ const box=dlg.querySelector('#sheetG');
+ const close=()=>{document.removeEventListener('keydown',escape);dlg.remove()};
+ const escape=e=>{if(e.key==='Escape'&&dlg.isConnected&&[...document.querySelectorAll('.overlay')].at(-1)===dlg)close()};
+ document.addEventListener('keydown',escape);
+ dlg.querySelector('.closeDesk').onclick=close;
+ dlg.onclick=e=>{if(e.target===dlg)close()};
+ if(page==='menu'){
+ const list=[['存档与设置','btnAbout'],['游戏规则','btnRules'],['回到主页','btnHome'],['重新开局','btnNew']];
+ for(const [label,id] of list){
+ const b=document.createElement('button');b.className='btn';b.textContent=label;
+ b.onclick=()=>{close();document.getElementById(id).click()};box.appendChild(b)
+ }
+ return
+ }
+ const tabs=document.createElement('nav'),pane=document.createElement('div');
+ pane.className='paneG';box.append(tabs,pane);
+ const select=k=>{
+ pane.replaceChildren();pane.scrollTop=0;
+ for(const b of tabs.children)b.classList.toggle('currentG',b.dataset.key===k);
+ if(k==='log'){pane.innerHTML=S.log.map(x=>'<div class="rowG">'+x+'</div>').join('')||'暂无交易';return}
+ if(k==='chains'){
+ const line=document.createElement('p');line.textContent='安全规模 '+threshold()+' 格';pane.append(line);
+ for(const id of S.unlocked){
+ const ch=S.chains[id],p=CP(),n=p.stocks[id]||0;
+ const row=document.createElement('div');row.className='rowG quoteG';
+ row.innerHTML=brandTile(id,22)+'<b>'+brandOf(id).zh+'</b><span>'+(ch.size?ch.size+' 格'+(ch.safe?' · 安全':''):'未上市')+'</span><span>'+(ch.frozen?'停牌':ch.size?money(chainPrice(id)):'—')+'</span><span>'+n+' 股</span>';pane.appendChild(row)
+ }
+ return
+ }
+ for(const c of document.querySelectorAll('#players .pcard')){
+ const copy=c.cloneNode(true);copy.querySelectorAll('.skillstrip').forEach(x=>x.remove());pane.appendChild(copy)
+ }
+ if(!RUN.classic)pane.insertAdjacentHTML('beforeend','<p>共担债务 '+money(RUN.debt||0)+'　下轮利息 '+money(interestDue())+'</p>')
+ };
+ for(const [key,label] of [['players','玩家'],['chains','公司'],['log','交易记录']]){
+ const b=document.createElement('button');b.textContent=label;b.dataset.key=key;b.onclick=()=>select(key);tabs.appendChild(b)
+ }
+ select(page)
+}
+function refreshFocusG(){
+ if(!window.focusReadyG)return;
+ document.body.classList.toggle('focusG',!TUT.active);
+ if(TUT.active)return;
+ const p=CP(),buy=!p.isAI&&S.phase==='buy';
+ document.body.classList.toggle('buyG',buy);
+ document.body.classList.toggle('aiG',p.isAI);
+ document.body.classList.toggle('debtG',RUN.debt>0);
+ document.body.classList.toggle('quietG',!S.news&&!S.newsForecast);
+ $('#headlineG').textContent=p.isAI?p.name+' 的回合':(RUN.humans>1?p.name+' · ':'')+(buy?'购入股票':'选择落点');
+ $('#limitG').textContent=p.isAI?'':buy?S.buys+' / '+buyMaxNow():'还可出 '+Math.max(0,RULES.playMax-S.plays)+' 张';
+ if(buy){const ids=activeChains();document.querySelectorAll('#buyzone .buyrow .bl').forEach((el,i)=>{el.title=el.textContent;el.textContent='持 '+(p.stocks[ids[i]]||0)+' 股'})}
+ const primary=$('#actions .btn.primary');
+ if(primary)primary.textContent=buy?'结束回合':'进入购股';
+ const hint=$('#actions .hint');
+ if(hint)hint.textContent=!buy&&S.combo?S.combo+' 连击':'';
+ const rel=$('#relicStrip');rel.hidden=!RUN.relics.length;
+ const quotes=$('#quotesG');quotes.replaceChildren();
+ const hp=p.isAI?FH():p;
+ for(const id of activeChains()){
+ const n=hp.stocks[id]||0;
+ const b=document.createElement('button');b.innerHTML=brandTile(id,19)+'<span>'+brandOf(id).zh+'</span><b>'+(S.chains[id].frozen?'停牌':money(chainPrice(id)))+'</b>'+(n?'<small>'+n+' 股</small>':'');
+ b.onclick=()=>focusSheetG('chains');quotes.appendChild(b)
+ }
+ for(const b of document.querySelectorAll('.toolsG button'))b.disabled=S.busy||S.resolving||S.over;
+ for(const t of document.querySelectorAll('#hand .htile:not(.dead)')){
+ const cell=document.querySelector('.cell[data-k="'+t.dataset.k+'"]');if(!cell)continue;
+ t.onmouseenter=()=>cell.classList.add('aimG');t.onmouseleave=()=>cell.classList.remove('aimG');
+ t.onfocus=t.onmouseenter;t.onblur=t.onmouseleave;
+ }
+ document.querySelectorAll('.aimG').forEach(e=>e.classList.remove('aimG'));
+}
+if(window.deskReady){
+ window.focusReadyG=true;
+ $('.topbar').insertAdjacentHTML('beforeend','<nav class="toolsG"><button id="overviewG">概览</button><button id="moreG">菜单</button></nav>');
+ $('.panel.right').insertAdjacentHTML('afterbegin','<div class="phaseG"><strong id="headlineG"></strong><span id="limitG"></span></div>');
+ $('.panel.right').insertAdjacentHTML('beforeend','<div id="quotesG"></div>');
+ $('#overviewG').onclick=()=>focusSheetG('players');$('#moreG').onclick=()=>focusSheetG('menu');
+ refreshFocusG();requestAnimationFrame(fitBoard)
+}
+
+
+;
+/* 行情、对手和年度规则 */
+function currentEffectsH(){
+ const list=[];
+ if(RUN.reg)list.push('监管 · '+RUN.reg.name+'　'+RUN.reg.desc);
+ if(S.newsForecast)list.push('下轮 · '+S.newsForecast.text+' · '+eventDurationH(S.newsForecast.tpl));
+ if(S.news?.tpl.grant)list.push(S.news.text);
+ if(S.news?.cancelled)list.push(S.news.text);else if(S.news?.tpl.mod)list.push('剩 '+S.news.turnsLeft+' 轮 · '+S.news.text);
+ if(RUN.buyPenalty)list.push('本年购股上限 −1');
+ if(RUN.mergerMul>1)list.push('下次真人并购分红 ×'+RUN.mergerMul);
+ for(const id of S.unlocked)if(S.chains[id].frozen)list.push(brandOf(id).zh+' 本年停牌，清算按六折');
+ return list
+}
+function eventDurationH(t){
+ return t.mod?'持续 '+(t.turns||1)+' 轮':t.grant?'立即到账':t.mergerMul?'本年下一次真人分红':'至财年结束'
+}
+function flashH(label,title,text,kind='boss',duration='本财年'){
+ if(!window.deskReady||!window.deskPlaying||TUT.active)return;
+ document.querySelector('.alertH')?.remove();
+ const box=document.createElement('button');box.className='alertH '+kind;
+ box.setAttribute('role','status');box.setAttribute('aria-live','polite');
+ box.innerHTML=`<small>${label}　 ·　 ${duration}</small><strong>${title}</strong><span>${text}</span><i></i>`;
+ const bounds=$('.board-area').getBoundingClientRect();
+ box.style.left=(bounds.left+bounds.width/2)+'px';box.style.top=(bounds.top+bounds.height*.38)+'px';
+ box.style.maxWidth=Math.max(220,bounds.width-20)+'px';
+ box.onclick=()=>box.remove();document.body.appendChild(box);
+ chime(kind==='bad'?[392,311,233]:kind==='good'?[392,494,659]:[330,440,330]);
+ setTimeout(()=>box.remove(),4000)
+}
+function marketH(){
+ if(!window.focusReadyG||TUT.active||!S.players.length)return;
+ const w=$('#newsBar');
+ w.querySelectorAll('.nw,.rivalsH,.marketH').forEach(e=>e.remove());
+ const rivals=document.createElement('div');rivals.className='rivalsH';
+ S.players.filter(p=>p.isAI).forEach(p=>{
+ const cash=hasRelic('intel')?p.cash:p.cashShown??p.cash;
+ const b=document.createElement('button');
+ b.className='rivalH'+(p.bankrupt?' out':CP()===p?' active':cash<upkeepOf(p)*2?' low':'');
+ b.innerHTML=brokerIcon(p)+'<span>'+(p.bankrupt?'出局':money(cash))+'</span>';
+ b.title=p.name+' · '+styleName(p)+' · '+(hasRelic('intel')?'现金':'上轮现金');
+ b.setAttribute('aria-label',p.name+' '+b.textContent);
+ b.onclick=()=>{if(!document.querySelector('.overlay')){document.querySelector('.alertH')?.remove();rivalDetailH(p)}};
+ rivals.appendChild(b)
+ });
+ w.prepend(rivals);
+ if(!RUN.h){if(S.news||S.newsForecast){const note=document.createElement('span');note.className='nw';note.textContent=(S.news||S.newsForecast).text;w.append(note)}return}
+ $('#stYear').textContent=RUN.year+(RUN.h.endless?' ∞':'/8');
+ const f=S.newsForecast,n=S.news,status=currentEffectsH();
+ const b=document.createElement('button');b.className='marketH';
+ const cur=f||n;
+ if(cur)b.classList.add(cur.tpl.kind);
+ b.textContent=f?'下轮 · '+f.tpl.title:n?(n.cancelled?'取消 · ':'生效 · ')+n.tpl.title:RUN.reg?'监管 · '+RUN.reg.name:status.length?'生效中 · '+status.length+' 项':RUN.h.trait.name;
+ b.title='查看市场、天赋及监管预告';
+ b.onclick=()=>{if(!document.querySelector('.overlay')){document.querySelector('.alertH')?.remove();marketDetailH()}};
+ w.appendChild(b);
+ if(RUN.playerTurns>0&&!S.busy&&isHumanTurn()&&!S.over&&S.pendingAlertH){const args=S.pendingAlertH;S.pendingAlertH=null;flashH(...args)}
+}
+function rivalDetailH(p){
+ const fog=!hasRelic('intel'),cash=fog?(p.cashShown??p.cash):p.cash;
+ const shares=Object.entries(p.stocks).filter(([,n])=>n).map(([id,n])=>brandOf(id).zh+' '+n+' 股').join('、');
+ const dialog=deskModal(p.name+' · '+styleName(p),`<p>${['优先连接公司，促成并购。','倾向留存现金，扩大已有业务。','偏爱低价股票与新公司。','优先争夺第一大股东。'][investor(p)]}</p>
+ <p>${p.bankrupt?'已破产':(fog?'上轮现金 ':'现金 ')+money(cash)}　运营成本 ${money(upkeepOf(p))} / 轮</p>
+ <p>${fog?'持股与净资产暂不可见，获得「情报网」后可查看。':'净资产 '+money(netWorth(p))+'　负债 '+money(p.aiDebt||0)+'<br>'+(shares||'无持股')}</p>`);dialog.classList.add('rivalDetailH')
+}
+function nextBossH(){
+ const h=RUN.h;return h&&h.bosses[RUN.year+1]
+}
+function marketDetailH(){
+ const h=RUN.h,now=currentEffectsH();
+ deskModal('市场与本局规则',`<p><b>${h.trait.name}</b>　${h.trait.desc}</p><p>${now.join('<br>')||'当前没有持续中的市场事件'}</p>
+ <p>${Object.entries(h.bosses).filter(([y])=>+y>=RUN.year).map(([y,r])=>'第 '+y+' 年 · '+r.name+'<br>'+r.desc).join('<br>')}</p>
+ <p>本局种子 ${h.seed}　·　${h.hard?'进阶':'普通'}　·　一命模式</p>`)
+}
+
+;
+/* 单局随机数与年度进程 */
+function rollH(h=RUN.h){
+ if(!h)return Math.random();
+ h.rng=(Math.imul(1664525,h.rng)+1013904223)>>>0;
+ return h.rng/4294967296
+}
+function sampleH(a,n,h=RUN.h){
+ const src=a.slice(),out=[];
+ while(src.length&&out.length<n)out.push(src.splice(Math.floor(rollH(h)*src.length),1)[0]);
+ return out
+}
+function planH(seed){
+ const h={seed,rng:seed,bosses:{},endless:false,hard:false};
+ const [a,b,c]=sampleH(REGS,3,h);
+ const d=sampleH(REGS.filter(r=>![a,b,c].includes(r)&&!(r.costMul&&c.costMul)),1,h)[0];
+ h.bosses[3]=a;h.bosses[6]=b;
+ h.bosses[8]={...c,...d,id:'last',name:'终局 · '+c.name+'＋'+d.name,desc:c.desc+'；'+d.desc,noHostile:[c,d].some(r=>r.id==='noHostile')};
+ return h
+}
+function traitsH(){
+ const list=[
+ ['bank','银行世家','贷款利率减半，初始现金 −20%'],
+ ['deal','并购专家','并购分红 DP ×1.4，购股价格 +10%'],
+ ['land','城市开发商','每次落子扩张获 ¥180，起手少一张'],
+ ['eye','消息灵通','开局自带情报网，每轮运营费 +¥80'],
+ ['risk','逆势投机','每次并购分红 DP 随机 ×0.65、×1.1 或 ×2'],
+ ['light','轻装上阵','开局随机获得一件稀有遗物，初始现金 −30%']
+ ];
+ if(deskRead('record',{}).best>=3)list.push(['expert','长线投资','年末股票结息 DP 提高 40%，并购分红 DP ×0.9']);
+ if(deskRead('record',{}).wins)list.push(['lev','杠杆收购','负债时并购分红 DP ×1.6，开局增加 ¥2,000 债务']);
+ return list.map(([id,name,desc])=>({id,name,desc}))
+}
+function traitH(id){return RUN.h?.trait?.id===id}
+function embarkH(id,humans=1,seats){
+ if(id==='classic')return newRun(id,humans,seats);
+ const seed=crypto.getRandomValues(new Uint32Array(1))[0],h=planH(seed);
+ const opts=sampleH(traitsH(),3,h),record=deskRead('record',{});
+ const ov=deskModal('选择开局天赋',`<p>连续 8 年达标，或同年淘汰全部对手。破产或年度未达标即结束。开局后仅保留最新进度。</p>
+ <div class="choicesH">${opts.map((t,i)=>'<button data-t="'+i+'"><b>'+t.name+'</b>'+t.desc+'</button>').join('')}</div>
+ <p>第三年监管 · ${h.bosses[3].name}　${h.bosses[3].desc}</p>
+ ${record.wins?'<label><input type="checkbox" id="hardH"> 进阶挑战 · 目标提高 20%</label>':''}
+ <small>种子 ${seed}　·　已通过 ${record.best||0} 年　·　通关 ${record.wins||0} 次</small>`);
+ ov.querySelector('.closeDesk').onclick=()=>{ov.remove();PENDING_MOD=null;showHome()};
+ ov.querySelectorAll('[data-t]').forEach((b,i)=>b.onclick=()=>{
+ if(deskRead('journey',null)&&!confirm('开始新挑战会放弃现有肉鸽进度，继续吗？'))return;
+ h.trait=opts[i];h.hard=!!$('#hardH')?.checked;ov.remove();hideHome();
+ newRun(id,humans,seats,h)
+ })
+}
+function startTraitsH(){
+ if(!RUN.h)return;
+ if(traitH('bank'))RUN.mode.cash=Math.round(RUN.mode.cash*.8);
+ if(traitH('eye'))RUN.relics.push('intel');
+ if(traitH('light')){RUN.mode.cash=Math.round(RUN.mode.cash*.7);RUN.relics.push(sampleH(RELICS.filter(r=>r.rarity==='rare'),1)[0].id)}
+ if(traitH('lev'))RUN.debt+=2000;
+ RUN.mode.targetMul=(RUN.mode.targetMul||1)*(RUN.h.hard?1.2:1)
+}
+function priceH(id){return Math.round(chainPrice(id)*(traitH('deal')?1.1:1))}
+function recordH(win=false){
+ if(!RUN.h)return;
+ const r=deskRead('record',{});r.best=Math.max(r.best||0,RUN.year);
+ if(win&&!RUN.h.won){r.wins=(r.wins||0)+1;RUN.h.won=true}
+ deskWrite('record',r)
+}
+function retireH(){
+ if(!RUN.h)return;
+ clearTimeout(window.deskTimer);window.deskPlaying=false;
+ deskWrite('journey',null);refreshDesk()
+}
+function checkpointH(stage='turn'){
+ if(!RUN.h||!window.deskPlaying||RUN.over||RUN.finale)return;
+ RUN.h.stage=stage;
+ const rec={v:1,date:Date.now(),state:{...S,cells:[...S.cells],everFounded:[...S.everFounded]},run:RUN,rules:RULES};
+ if(!deskWrite('journey',rec)&&!window.deskWarn){window.deskWarn=true;toast('浏览器未允许存档，关闭页面会失去进度')}
+}
+function restoreH(){
+ const h=RUN.h;
+ if(h.stage==='routes')return routesH();
+ if(h.stage==='shop')return showShop();
+ if(h.stage==='victory')return wonH();
+ if(h.stage==='year')return showYearEnd(true,h.liq,h.div);
+ if(h.stage==='ai'){S.busy=true;aiTurn(CP());return}
+ showTurnBanner('继续挑战 · 第 '+RUN.year+' 年')
+}
+function wonH(){
+ recordH(true);unlock('victory');if(RUN.mode.id==='hell')unlock('hell_victory');
+ if(myNet()>=RUN.mode.winNet)unlock('tycoon');
+ checkpointH('victory');
+ const ov=deskModal('八年达标 · 资本之巅',`<p>累计 ${RUN.totalDP.toLocaleString()} DP　净资产 ${money(myNet())}</p>
+ <p>已解锁进阶难度与杠杆收购。继续无尽模式会保留这次通关记录。</p><button class="btn primary" id="endlessH">挑战第九年</button>`);
+ const close=ov.querySelector('.closeDesk');close.textContent='结束并返回主页';close.onclick=()=>{ov.remove();retireH();showHome()};
+ $('#endlessH').onclick=()=>{ov.remove();RUN.h.endless=true;routesH()}
+}
+function routesH(){
+ const h=RUN.h;
+ const opts=[['bank','银行','偿还最多 ¥2,000 债务，无债时获得 ¥1,000'],['fund','私人基金','立即获得 ¥1,600 现金'],['risk','黑市','支付 ¥900，随机获得 ¥3,600 或一无所获'],['auction','拍卖行','花费 ¥1,800 随机购入一件稀有或传奇遗物'],['research','研究所','下一年额外抽两张起手牌']];
+ if(!h.routes)h.routes=[['shop','董事会','从三件遗物中采购，最多两件'],...sampleH(opts.filter(([k])=>k==='auction'?FH().cash>=1800&&RUN.relics.length<RELIC_SLOTS&&RELICS.some(r=>r.rarity!=='common'&&!hasRelic(r.id)):k!=='risk'||FH().cash>=900),2)];
+ checkpointH('routes');
+ const boss=nextBossH();
+ const ov=deskModal('下一站 · 三选一',`<p>第 ${RUN.year+1} 年　目标 ${targetFor(RUN.year+1).toLocaleString()} DP</p>
+ ${boss?'<p class="warnH">监管预告 · '+boss.name+'<br>'+boss.desc+'</p>':''}
+ <div class="choicesH">${h.routes.map(([k,name,desc])=>'<button data-route="'+k+'"><b>'+name+'</b>'+desc+'</button>').join('')}</div>`);
+ ov.querySelector('.closeDesk').remove();
+ ov.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{
+ ov.remove();h.routes=null;const k=b.dataset.route,p=FH();
+ if(k==='shop')return showShop();
+ if(k==='bank'){if(RUN.debt>0)RUN.debt=Math.max(0,RUN.debt-2000);else p.cash+=1000}
+ if(k==='fund')p.cash+=1600;
+ if(k==='research')h.study=RUN.year+1;
+ if(k==='risk'){const v=rollH()<.5?2700:-900;p.cash+=v;h.receipt='黑市净收益 '+money(v)}
+ if(k==='auction'){p.cash-=1800;const r=sampleH(RELICS.filter(x=>x.rarity!=='common'&&!hasRelic(x.id)),1)[0];RUN.relics.push(r.id);h.receipt='拍得 '+r.name}
+ beginNextYear()
+ })
+}
+
+;
+/* 组合池。触发条件保存在模块内，存档只写遗物编号。 */
+function factorH(parts,p,kind,size){
+ if(traitH('deal'))parts.push({l:'并购专家',v:1.4});
+ if(traitH('expert'))parts.push({l:'长线投资',v:.9});
+ if(traitH('lev')&&RUN.debt>0)parts.push({l:'杠杆收购',v:1.6});
+ if(traitH('risk'))parts.push({l:'逆势投机',v:[.65,1.1,2][Math.floor(rollH()*3)]});
+ const ids=Object.keys(p.stocks).filter(id=>p.stocks[id]>0),shares=ids.reduce((s,id)=>s+p.stocks[id],0);
+ for(const id of RUN.relics){
+ const r=RELIC_MAP[id];
+ if(r?.when&&r.when(p,kind,size,ids,shares))parts.push({l:r.name,v:r.mul})
+ }
+ if(hasRelic('mirror')&&parts.length){const x=parts.filter(x=>x.v>1).at(-1);if(x)parts.push({l:'复写纸',v:x.v})}
+}
+function expandH(){
+ function add(id,name,desc,short,rarity='common',when,mul){
+ const r={id,name,desc,short,rarity,tag:when?'倍率':'资源',when,mul};RELICS.push(r);RELIC_MAP[id]=r
+ }
+ for(const b of BRANDS.slice(0,7))add('trust_'+b.id,b.zh+'信托','持有至少 2 股'+b.zh+' 时，并购分红 DP ×1.55',b.zh[0],'common',p=>p.stocks[b.id]>=2,1.55);
+ const triggers=[
+ ['孤注一掷','只持有一家公司的股票',2.2,(p,k,s,ids)=>ids.length===1],
+ ['多元经营','持有至少三家公司',1.6,(p,k,s,ids)=>ids.length>=3],
+ ['小盘猎手','存续规模不超过 6 格',1.9,(p,k,s)=>s<=6],
+ ['超级都市','存续规模达到 12 格',1.7,(p,k,s)=>s>=12],
+ ['大宗交易','合计持有至少 10 股',1.55,(p,k,s,ids,n)=>n>=10],
+ ['轻资产','合计持有不超过 3 股',1.5,(p,k,s,ids,n)=>n<=3],
+ ['清偿证明','没有银行负债',1.3,()=>!RUN.debt],
+ ['高杠杆','银行负债达到 ¥3,000',1.7,()=>RUN.debt>=3000],
+ ['逆风翻盘','本年分数不足目标的一半',1.45,()=>RUN.dp<RUN.target/2],
+ ['乘胜追击','本年已达目标的一半',1.5,()=>RUN.dp>=RUN.target/2],
+ ['开盘钟','前 4 轮',1.75,()=>RUN.playerTurns<=4],
+ ['尾盘突袭','最后 3 轮',1.85,()=>RUN.playerTurns>RULES.turnsPerYear-3],
+ ['监管套利','监管财年',1.8,()=>!!RUN.reg],
+ ['风口','市场事件生效期间',1.65,()=>!!S.news&&!S.news.cancelled],
+ ['提前布局','已有下轮市场预告',1.8,()=>!!S.newsForecast],
+ ['借力打力','AI 行动期间',1.5,()=>CP().isAI],
+ ['主动出击','本人行动期间',1.4,p=>p===CP()],
+ ['储蓄凭证','持有未到期理财',1.55,()=>RUN.deposits.length>0],
+ ['债券经理','持有未到期债券',1.65,()=>RUN.bonds.length>0],
+ ['绝对控股','持有被并购公司至少 5 股',1.75,p=>p.stocks[S.acquiredH]>=5],
+ ['一股之力','仅持有被并购公司 1 股',1.9,p=>p.stocks[S.acquiredH]===1],
+ ['同舟共济','获得少数股分红',1.7,(p,k)=>k==='min'],
+ ['首席董事','获得多数股分红',1.35,(p,k)=>k==='maj'],
+ ['奇数地块','存续规模为奇数',1.55,(p,k,s)=>s%2],
+ ['偶数地块','存续规模为偶数',1.55,(p,k,s)=>!(s%2)],
+ ['紧密合作','本年已有完成的委托',1.6,()=>Object.values(RUN.orders).some(o=>o.won)||RUN.h?.orderWon],
+ ['连环交易','本次由本人连续经营触发',1.5,p=>p===CP()&&S.linkBonus>1],
+ ['逆向投资','登场的公司至少四家',1.75,()=>activeChains().length>=4],
+ ['寡头市场','登场的公司仅两家',1.55,()=>activeChains().length===2],
+ ['满载而归','五个遗物槽全部占用',1.5,()=>RUN.relics.length===5]
+ ];
+ triggers.forEach(([name,desc,mul,when],i)=>add('factor'+i,name,desc+'时，并购分红 DP ×'+mul,name[0],mul>=1.7?'rare':'common',when,mul));
+ add('mirror','复写纸','重复最后一个大于 1 的分红倍率一次','复','legend');
+ add('buildH','新城补贴','落子创立公司时获得 ¥450','新');
+ add('rentH','沿街商铺','每次落子扩张时获得 ¥120','铺');
+ add('orderH','金牌经纪','完成委托额外获得 300 DP','经');
+ add('comboH','节拍器','第 2 张起的连续经营奖励翻倍','拍','rare');
+ add('cashH','现金回流','每次获得并购分红时，额外获得基础分红的 10% 现金','流','rare');
+ add('grantH','年度津贴','从下一财年起，每年额外获得 ¥1,600','津');
+ add('shieldH','成本管控','真人每轮基础运营费减免 25%','控','rare');
+ add('saleH','内部折扣','董事会后续采购价格降低 25%','折');
+}
+expandH()
 </script>
 </body>
 </html>

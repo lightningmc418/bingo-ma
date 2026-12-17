@@ -1,6 +1,6 @@
 {
   "name": "bingo-ma",
-  "version": "0.50.0",
+  "version": "0.70.0",
   "description": "宾果 / M&A —— Acquire Roguelike 桌游",
   "private": true,
   "scripts": {

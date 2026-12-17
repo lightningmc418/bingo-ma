@@ -1,6 +1,7 @@
 .workbuddy/
 bingo-ma-repo/
-_smoke.js
+node_modules/
+acquire-rogue.html
 preview/
 keystore/
 uber-apk-signer.jar

@@ -8,16 +8,14 @@
 | 🪟 Windows | `Releases` 页下载 exe 安装包 |
 | 🤖 Android | `Releases` 页下载 apk |
 
-> 当前版本 **v0.60**：本地多人 · 创意工坊 · 拟物棋盘 · 竖屏全面适配
+[在线游玩](https://lightningmc418.github.io/bingo-ma/) · [下载安装包](https://github.com/lightningmc418/bingo-ma/releases/latest)
 
-## 玩法核心
+## v0.70.0 资本博弈
 
-- **10×8 中盘**（经典模式 12×9），落子建链、并购、控股分红
-- 每通过一个财年的 **DP 目标线** 进入董事会采购遗物，构筑流派人各有志
-- **主动技能**：敌意收购 / 断贷施压（一次性，招反垄断调查；竖屏在玩家卡内快捷施放）
-- **银行系统**：信贷、理财、公司债，负债滚存与强制平仓；入口在行动区「结束出牌」旁
-- **通关条件**：让所有对手在同一财年内全部破产；净资产达标另解锁「富可敌国」成就
-- **24 个成就**：从「第一桶金」到「高朋满座」，全部有真实触发条件
+- 肉鸽模式开局三选一天赋，连续八个财年达标或同年淘汰全部 AI 即获胜。八年通关后可继续无尽挑战。
+- 第 3、6、8 年进入监管挑战。市场新闻会提前预告，点击行情栏可查看持续效果。
+- 连击与并购分红倍率、60 件遗物、年度路线选择。点击对手头像查看详情。
+- 肉鸽只保存本局最新进度，失败结束本局。经典模式保留手动存档。新版本使用独立存档。
 
 ## 本地多人（最多 8 座位）
 
@@ -44,21 +42,21 @@ Mod JSON 格式示例（完整字段见 [mods/mod-vegas.json](mods/mod-vegas.jso
 }
 ```
 
-## 界面
+## 开发和测试
 
-- **拟物风**：皮革桌面、木框棋盘、纸砖纹理；三级立体层次——空格是凹槽、落子是凸起砖、成链是更厚的楼群
-- **横竖屏全自适应**：竖屏顶栏三行重排、连点购股不回顶、银行并排按钮、技能按钮进玩家卡
-- **行列表刻字**、可落子格内壁金线呼吸提示
-
-## 开发
+使用 Python 3 与 Node.js 24。在仓库根目录运行以下命令。
 
 ```bash
-# 源码在 src/（HTML/CSS 壳 + 24 个 JS 模块），acquire-rogue.html 是构建产物
-python tools/build_game.py       # 拼接 src/ → acquire-rogue.html（含语法校验，自动嵌入 mods/）
-python tools/publish.py          # 构建并更新网页版
-python tools/publish.py v0.60    # 构建并更新网页版 + CI 出安装包
-python tools/sign_release.py --latest   # CI 完成后签名 apk
+python tools/build_game.py
+npm install --no-save --no-package-lock jsdom@31.2.0
+node _smoke.js
+node _preview_test.js
+node _season_test.js
+node _mod_test.js
+node _tut_test.js
 ```
+
+编辑 src 目录下的模块。发布前将构建生成的 acquire-rogue.html 同步到 index.html 和 app/src/index.html。
 
 ## 双端打包（Tauri 2）
 
