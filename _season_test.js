@@ -9,7 +9,7 @@ function test(ok,label){if(!ok)throw Error(label);console.log('PASS',++n,label)}
 function clear(){document.querySelectorAll('.overlay').forEach(o=>o.remove())}
 const fresh=seed=>{clear();const h=planH(seed);h.trait=traitsH()[0];hideHome();newRun('rookie',1,null,h)};
 deskWrite('skip',true);$('#hmStart').click();document.querySelectorAll('.mode-card')[1].click();
-test(document.querySelectorAll('[data-t]').length===3,'开局三选一');$('[data-t]').click();
+test(document.querySelectorAll('[data-t]').length===3,'开局三选一');[...document.querySelectorAll('[data-t]')].find(b=>!b.textContent.includes('情报网')).click();
 test(!!RUN.h&&RUN.year===1,'开局完成');
 test(RELICS.length===60&&new Set(RELICS.map(r=>r.id)).size===60,'60 件独立遗物');
 test($('.rivalH')&&$('.rivalH').textContent.includes('¥'),'对手现金');$('.rivalH').click();

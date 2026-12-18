@@ -12,8 +12,11 @@ function applyLayout(){
 
   const portrait = h > w * 1.02;
   const mode = portrait ? 'portrait' : (w >= 1180 ? 'wide' : (w >= 940 ? 'mid' : 'compact'));
-  body.classList.remove('l-wide', 'l-mid', 'l-compact', 'l-portrait');
-  body.classList.add('l-' + mode);
+  const modeChanged = !body.classList.contains('l-' + mode);
+  if (modeChanged) {
+    body.classList.remove('l-wide', 'l-mid', 'l-compact', 'l-portrait');
+    body.classList.add('l-' + mode);
+  }
 
   // 高度分级：横屏矮屏单独一档（手机横屏 390~480）
   body.classList.toggle('short', !portrait && h < 660);
@@ -33,7 +36,7 @@ function applyLayout(){
   root.style.setProperty('--aside-r', R + 'px');
   fitBoard();
   // 布局模式变化后重渲染一次，让依赖 body 类的文案（如手牌标题）跟上
-  if (S.players && S.players.length) renderAll();
+  if (modeChanged && S.players && S.players.length) renderAll();
 }
 function initLayout(){
   applyLayout();

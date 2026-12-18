@@ -1275,6 +1275,20 @@ body.lesson .overlay{padding-top:90px}body.lesson .modal{max-height:calc(100dvh 
 body.lesson .tutMark{outline:3px solid #ffac38!important;outline-offset:-2px;box-shadow:0 0 12px #ffc656!important}
 body.lesson .main .tutMark{z-index:3}body.lesson .turnbanner,body.lesson #toastwrap{display:none}
 @media(max-width:600px){#lesson{font-size:12px;padding:7px;gap:6px}}
+
+/* 隐藏封面时停止绘制，竖屏只保留少量飘动的星光。 */
+#home.hide .city *,#home.hide .hm-title{animation-play-state:paused!important}
+@media (orientation:portrait) and (max-width:900px){
+  #home{transition:none}
+  body:has(.overlay) #home .city *{animation-play-state:paused!important}
+  #home.hide{display:none}
+  #home .hm-title{animation:none;background:none;color:#f4d999;text-shadow:0 2px #735331}
+  #home .city g rect,#home .city>path,.auraF{animation:none!important}
+  #home .city>circle[style]:nth-child(4n+1),
+  #home .city>circle[style]:nth-child(4n+2),
+  #home .city>circle[style]:nth-child(4n+3){display:none}
+  .modal{animation:none}
+}
 </style>
 </head>
 <body>
