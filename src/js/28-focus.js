@@ -44,8 +44,8 @@ function focusSheetG(page){
 }
 function refreshFocusG(){
  if(!window.focusReadyG)return;
- document.body.classList.toggle('focusG',!TUT.active);
- if(TUT.active)return;
+ document.body.classList.add('focusG');
+
  const p=CP(),buy=!p.isAI&&S.phase==='buy';
  document.body.classList.toggle('buyG',buy);
  document.body.classList.toggle('aiG',p.isAI);

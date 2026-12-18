@@ -8,7 +8,7 @@ function showModeSelect(){
   m.innerHTML = `<div class="m-title">选择开局</div>
     <div class="m-sub">${tdone
       ? '肉鸽一命闯八年，淘汰全部对手可提前通关。经典模式可自由存读档。'
-      : '第一次来？先玩「新手教程」，沈万山手把手教你 5 分钟入门。教程毕业前，肉鸽模式处于锁定状态。'}</div>
+      : '第一次来？先玩「新手教程」，沈万山带你两轮入门。教程毕业前，肉鸽模式处于锁定状态。'}</div>
     <div class="mode-grid" id="modeGrid"></div>
     <div class="m-close"><button class="btn" id="skipIntro">${tdone?"重玩教程":"跳过教程"}</button> <button class="btn" id="mdBack">返回</button></div>`;
   const grid = m.querySelector('#modeGrid');
@@ -19,8 +19,8 @@ function showModeSelect(){
     tc.style.setProperty('--mc', '#c9a24a');
     tc.innerHTML = `<div class="md-tag">✦ 建议先玩</div>
       <div class="md-name">新手教程</div>
-      <div class="md-desc">在原版并购 12×9 棋盘上，沈万山手把手教你：落子建链、购股、并购、安全线。约 5 分钟，毕业即解锁肉鸽模式。</div>
-      <div class="md-stats"><span>棋盘 <b>12×9</b></span><span>规则 <b>原版</b></span><span>时长 <b>≈5 分钟</b></span><span>奖励 <b>解锁肉鸽</b></span></div>
+      <div class="md-desc">跟沈万山完成第一个练习财年。选天赋、接委托、抢分红，最后去董事会买一件遗物。</div>
+      <div class="md-stats"><span>棋盘 <b>10×8</b></span><span>规则 <b>肉鸽</b></span><span>时长 <b>≈3 分钟</b></span><span>奖励 <b>解锁肉鸽</b></span></div>
       <div class="md-go">开始教程</div>`;
     tc.onclick = () => { ov.remove(); startTutorial(); };
     grid.appendChild(tc);

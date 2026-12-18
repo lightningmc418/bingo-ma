@@ -15,6 +15,10 @@ function planH(seed){
  const d=sampleH(REGS.filter(r=>![a,b,c].includes(r)&&!(r.costMul&&c.costMul)),1,h)[0];
  h.bosses[3]=a;h.bosses[6]=b;
  h.bosses[8]={...c,...d,id:'last',name:'终局 · '+c.name+'＋'+d.name,desc:c.desc+'；'+d.desc,noHostile:[c,d].some(r=>r.id==='noHostile')};
+ for(const [year,r] of Object.entries(h.bosses))if(r.dpCap){
+ const cap=4000+1000*(Number(year)-3);
+ h.bosses[year]={...r,dpCap:cap,desc:r.desc.replace('¥4,000',cap.toLocaleString('en-US'))}
+ }
  return h
 }
 function traitsH(){
@@ -57,6 +61,7 @@ function startTraitsH(){
 }
 function priceH(id){return Math.round(chainPrice(id)*(traitH('deal')?1.1:1))}
 function recordH(win=false){
+ if(TUT.active)return;
  if(!RUN.h)return;
  const r=deskRead('record',{});r.best=Math.max(r.best||0,RUN.year);
  if(win&&!RUN.h.won){r.wins=(r.wins||0)+1;RUN.h.won=true}

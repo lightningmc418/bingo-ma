@@ -1270,6 +1270,11 @@ body.focusG .app{background:#0c302c;--line:#d6c29230}
 .deskBox small{display:block;margin-top:6px}
 @media(max-width:760px){.focusG .app #newsBar{height:auto;gap:6px;flex-wrap:wrap;padding:3px 10px}.focusG .app #newsBar .rivalsH{flex-basis:100%;gap:10px}.rivalH{font-size:12px}.rivalH .brokerD,.l-portrait .rivalH .brokerD{width:24px;height:24px}.marketH{margin-left:auto;padding:5px;font-size:11px}.alertH{width:85vw}.alertH span{font-size:13px}}
 @media(orientation:landscape) and (max-height:510px){.focusG .app #newsBar .rivalsH{flex-basis:0;flex-grow:1}.focusG .app #newsBar{flex-wrap:nowrap}}
+#lesson{display:flex;align-items:center;gap:14px;position:relative;z-index:405;background:#f8dfac;color:#173d33;padding:12px 4vw;font:15px/1.5 sans-serif}#lesson b,#lesson button{flex:none}#lesson button{margin-left:auto;background:#183e36;color:#fff3da;border:0;border-radius:4px;padding:6px 12px;cursor:pointer}
+body.lesson .overlay{padding-top:90px}body.lesson .modal{max-height:calc(100dvh - 115px);overflow:auto}
+body.lesson .tutMark{outline:3px solid #ffac38!important;outline-offset:-2px;box-shadow:0 0 12px #ffc656!important}
+body.lesson .main .tutMark{z-index:3}body.lesson .turnbanner,body.lesson #toastwrap{display:none}
+@media(max-width:600px){#lesson{font-size:12px;padding:7px;gap:6px}}
 </style>
 </head>
 <body>
@@ -1345,7 +1350,7 @@ body.focusG .app{background:#0c302c;--line:#d6c29230}
       <button class="hm-btn" id="hmRules">规 则</button>
       <button class="hm-btn" id="configD">存档设置</button>
     </div>
-    <div class="hm-foot">v0.70.0　 /　 <button id="hmAbout">关于宾果</button></div>
+    <div class="hm-foot">0.71 · 本地测试　 /　 <button id="hmAbout">关于宾果</button></div>
   </div>
 </div>
 

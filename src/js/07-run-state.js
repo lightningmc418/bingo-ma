@@ -76,7 +76,7 @@ function myNet(){
 function targetFor(year){
   if (RUN.mode && RUN.mode.classic) return 0;
   const mul = (RUN.mode && RUN.mode.targetMul) || 1;
-  return Math.round(6000 * Math.pow(1.38, year - 1) * mul / 500) * 500;
+  return Math.round(6000 * Math.pow(RUN.h?({rookie:1.17,normal:1.205,debt:1.22,hell:1.285}[RUN.mode.id]||1.205):1.38, year - 1) * mul / 500) * 500;
 }
 function relicPrice(r){
   const base = RARITY_PRICE[(r && r.rarity) || 'common'];
@@ -102,6 +102,10 @@ function startYear(){
   S.everFounded = new Set();
 
   RUN.reg = RUN.h&&!RUN.h.endless ? RUN.h.bosses[RUN.year]||null : (!RUN.classic && RUN.year % 3 === 0) ? REGS[Math.floor(rollH() * REGS.length)] : null;
+  if(RUN.h&&RUN.reg?.dpCap){
+    const cap=4000+1000*(RUN.year-3);
+    RUN.reg={...RUN.reg,dpCap:cap,desc:RUN.reg.desc.replace('¥4,000',cap.toLocaleString('en-US'))};
+  }
   const HUMCOL = ['#D8B45F', '#4a7fb5', '#5c8a4a', '#b03a2e', '#7d5aa0', '#a06a8f', '#3e7a3e', '#c9a24a'];
   const POOL = ['沈万山', '吕慕白', '顾北辰', '孟千棠', '陆云舟', '宋知远', '韩清野', '白景舟', '苏鸿儒', '唐书白'];
   for (let i = POOL.length - 1; i > 0; i--) { const j = Math.floor(rollH() * (i + 1)); [POOL[i], POOL[j]] = [POOL[j], POOL[i]]; }

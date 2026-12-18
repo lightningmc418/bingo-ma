@@ -10,6 +10,13 @@
 
 [在线游玩](https://lightningmc418.github.io/bingo-ma/) · [下载安装包](https://github.com/lightningmc418/bingo-ma/releases/latest)
 
+## v0.71.0 网页版
+
+- 新手教程改为两轮实操，练习创立公司、购股、并购和年度结算。
+- 肉鸽入门、稳健开局、负债开局、地狱开局的年度目标增速分别为 17%、20.5%、22%、28.5%。后期监管的单次分红上限随财年提高。
+- 本次仅更新网页版和源码，Windows 和 Android 安装包仍为 v0.70.0。
+- 用 Node.js 运行 `node simulate.js index.html 1002 results.jsonl 67542191` 可复测四档难度，每档 1,002 局。模拟胜率仅代表脚本策略。
+
 ## v0.70.0 资本博弈
 
 - 肉鸽模式开局三选一天赋，连续八个财年达标或同年淘汰全部 AI 即获胜。八年通关后可继续无尽挑战。

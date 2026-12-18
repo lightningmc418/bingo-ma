@@ -3,7 +3,7 @@
 let _drag = null, _suppressClick = false;
 function initDrag(){
   document.addEventListener('pointerdown', e => {
-    if (!isHumanTurn() || S.busy || S.over || S.phase !== 'play') return;
+    if (TUT.active || !isHumanTurn() || S.busy || S.over || S.phase !== 'play') return;
     const t = e.target.closest && e.target.closest('.htile');
     if (!t || t.classList.contains('dead') || t.disabled) return;
     const k = t.dataset.k; if (!k) return;

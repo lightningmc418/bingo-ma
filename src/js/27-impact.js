@@ -1,7 +1,7 @@
 /* 纯表现层。所有计分、现金及持股已经由引擎结算。 */
 function fullMotionF(){
  return window.deskReady && !!document.body.animate && !deskRead('fast',false) &&
- !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches && !TUT.active
+ !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
 function strikeF(n,final=false){
  if(!deskRead('sound',true)||!window.AudioContext)return;

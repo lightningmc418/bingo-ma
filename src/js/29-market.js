@@ -14,7 +14,7 @@ function eventDurationH(t){
  return t.mod?'持续 '+(t.turns||1)+' 轮':t.grant?'立即到账':t.mergerMul?'本年下一次真人分红':'至财年结束'
 }
 function flashH(label,title,text,kind='boss',duration='本财年'){
- if(!window.deskReady||!window.deskPlaying||TUT.active)return;
+ if(!window.deskReady||(!window.deskPlaying&&!TUT.active))return;
  document.querySelector('.alertH')?.remove();
  const box=document.createElement('button');box.className='alertH '+kind;
  box.setAttribute('role','status');box.setAttribute('aria-live','polite');
@@ -27,7 +27,7 @@ function flashH(label,title,text,kind='boss',duration='本财年'){
  setTimeout(()=>box.remove(),4000)
 }
 function marketH(){
- if(!window.focusReadyG||TUT.active||!S.players.length)return;
+ if(!window.focusReadyG||!S.players.length)return;
  const w=$('#newsBar');
  w.querySelectorAll('.nw,.rivalsH,.marketH').forEach(e=>e.remove());
  const rivals=document.createElement('div');rivals.className='rivalsH';

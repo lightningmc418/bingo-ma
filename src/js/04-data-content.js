@@ -35,6 +35,7 @@ function achSave(o){
   try { localStorage.setItem(ACH_KEY, JSON.stringify(o)); } catch (e) {}
 }
 function unlock(id){
+  if(window.lessonRunning)return;
   const a = ACHIEVEMENTS.find(x => x.id === id);
   if (!a) return;
   const got = achLoad();

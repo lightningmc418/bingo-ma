@@ -43,7 +43,7 @@ function showShop(){
   let bought = resume?.bought||0, rerolls = resume?.rerolls||0;
   const MAXBUY = 2;
   const rerollCost = () => 500 + 350 * rerolls + 150 * (RUN.year - 1);
-  let offers = resume?resume.ids.map(id=>RELIC_MAP[id]):drawOffers(RELICS.filter(r => !RUN.relics.includes(r.id)), 3);
+  let offers = TUT.active?['market','premium','boardroom'].map(id=>RELIC_MAP[id]):resume?resume.ids.map(id=>RELIC_MAP[id]):drawOffers(RELICS.filter(r => !RUN.relics.includes(r.id)), 3);
 
   const ov = document.createElement('div'); ov.className = 'overlay';
   const m = document.createElement('div'); m.className = 'modal';
@@ -160,6 +160,7 @@ function showShop(){
   m.querySelector('#skipShop').onclick = () => {
     ov.remove();
     if (bought === 0) { FH().cash += 300; S.carryCash = FH().cash; addLog('未采购，保留现金 +¥300'); }
+    if(TUT.active)return lessonWin();
     beginNextYear();
   };
 }

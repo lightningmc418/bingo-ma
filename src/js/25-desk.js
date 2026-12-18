@@ -13,8 +13,8 @@ function pairTip(id){return combinations().filter(x=>x.ids.includes(id)).map(x=>
  const other=x.ids.find(i=>i!==id);
  return `<div class="pair">${hasRelic(other)?'可激活':'搭配 '+RELIC_MAP[other].name} · ${x.name}<br>${x.kind==='maj'?'多数股':x.kind?'少数股':'全部'}分红 DP ×${x.mul}</div>`
 }).join('')}
-function deskRead(k,f){try{return JSON.parse(localStorage.getItem('bingoH.'+k))??f}catch{return f}}
-function deskWrite(k,v){try{localStorage.setItem('bingoH.'+k,JSON.stringify(v));return true}catch{return false}}
+function deskRead(k,f){try{return JSON.parse(localStorage.getItem('bingo71.'+k))??f}catch{return f}}
+function deskWrite(k,v){try{localStorage.setItem('bingo71.'+k,JSON.stringify(v));return true}catch{return false}}
 function refreshDesk(){
  if(!window.deskReady)return;
  document.querySelector('.alertH')?.remove();
