@@ -56,7 +56,7 @@ jobs:
         working-directory: app
         run: npx tauri android build --apk
       - name: 上传未签名 APK 到 Release（用 tools/sign_release.py 本地正式签名后分发）
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           files: |
